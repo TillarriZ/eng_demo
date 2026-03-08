@@ -1,6 +1,31 @@
-# Vista App — Install & VPS Hosting Guide
+# Vista App — Install & Hosting Guide
 
-This project is a **Next.js 16** app (React 19, TypeScript, Tailwind CSS 4). Below: how to install dependencies and run it locally, then how to host it on a VPS.
+This project is a **Next.js 16** app (React 19, TypeScript, Tailwind CSS 4). Below: how to host quickly with Vercel, run locally, and (optionally) host on a VPS.
+
+---
+
+## 0. Host on Vercel (easiest)
+
+1. **Log in to Vercel** (one-time):
+   ```bash
+   npx vercel login
+   ```
+   Follow the link to log in in your browser.
+
+2. **Deploy** from the app folder:
+   ```bash
+   cd vista-app
+   npm run build    # ensure build works
+   npx vercel       # deploy; follow prompts to link/create project
+   ```
+   For production URL immediately:
+   ```bash
+   npx vercel --prod
+   ```
+
+3. Your app will get a URL like `https://vista-app-xxx.vercel.app`. Connect a custom domain in the Vercel dashboard if needed.
+
+**Optional:** Push your repo to GitHub and import the project in [vercel.com](https://vercel.com) → New Project → Import. Vercel will auto-deploy on every push; set the **Root Directory** to `vista-app`.
 
 ---
 

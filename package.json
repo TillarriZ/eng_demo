@@ -1,0 +1,10 @@
+{
+  "name": "vista-ai-hf",
+  "private": true,
+  "scripts": {
+    "dev": "cd vista-app && npm run dev",
+    "build": "cd vista-app && npm run build",
+    "start": "cd vista-app && npm run start",
+    "lint": "cd vista-app && npm run lint"
+  }
+}
