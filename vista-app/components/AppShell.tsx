@@ -34,11 +34,11 @@ const sidebarSections: { title: string; links: { href: string; label: string }[]
   {
     title: "Модули",
     links: [
-      { href: "/rca", label: "RCA" },
-      { href: "/copilot", label: "Employee CoPilot" },
-      { href: "/calculator", label: "HF-Calculator" },
-      { href: "/anomalies", label: "Real-time Anomaly Detector" },
-      { href: "/digital-twin", label: "Digital Twin & Strategic Simulator" },
+      { href: "/rca", label: "RCA (Анализ первопричин)" },
+      { href: "/copilot", label: "CoPilot (ассистент) сотрудника" },
+      { href: "/calculator", label: "Калькулятор ЧФ" },
+      { href: "/anomalies", label: "Детектор аномалий в реальном времени" },
+      { href: "/digital-twin", label: "Цифровой двойник и стратегический симулятор" },
     ],
   },
   {

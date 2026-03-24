@@ -405,7 +405,7 @@ export function AnimatedGraphViewsSection() {
           <AnimatedGraph
             nodesInit={HF_NODES}
             edges={HF_EDGES}
-            title="Граф компонентов Human Factor"
+            title="Граф компонентов человеческого фактора"
             desc="Узлы: компоненты HF, факторы, отклонения. Красные рёбра — проблемные. Клик по узлу: люди, подпадающие под признаки."
             peopleByNode={PEOPLE_BY_NODE_HF}
           />

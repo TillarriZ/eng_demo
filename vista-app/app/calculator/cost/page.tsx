@@ -90,7 +90,7 @@ export default function CalculatorCostPage() {
   return (
     <div className="space-y-6">
       <Link href="/calculator" className="text-sm text-[var(--accent)] hover:underline">
-        ← HF-Calculator
+        ← Калькулятор ЧФ
       </Link>
       <h1 className="text-xl font-bold text-slate-800">Расчёт стоимости</h1>
 
@@ -98,7 +98,7 @@ export default function CalculatorCostPage() {
         <CardBody className="space-y-8">
           {/* Блок 1 — как 31: параметры компании и инцидентов */}
           <div>
-            <h2 className="text-lg font-semibold text-slate-800 mb-1">Оцените систему Human Factor в компании</h2>
+            <h2 className="text-lg font-semibold text-slate-800 mb-1">Оцените систему человеческого фактора в компании</h2>
             <p className="text-slate-600 text-sm mb-4">Получите оценку финансовых потерь и план действий без интеграций.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -215,7 +215,7 @@ export default function CalculatorCostPage() {
 
           {/* Блок 2 — как 32: 10-балльные шкалы */}
           <div className="pt-6 border-t border-[var(--border)]">
-            <h2 className="text-lg font-semibold text-slate-800 mb-1">Оцените систему Human Factor в компании</h2>
+            <h2 className="text-lg font-semibold text-slate-800 mb-1">Оцените систему человеческого фактора в компании</h2>
             <p className="text-slate-600 text-sm mb-4">Оцените каждый пункт по 10-балльной шкале.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {SLIDER_FACTORS_LEFT.map((f) => (
@@ -232,8 +232,8 @@ export default function CalculatorCostPage() {
               ))}
             </div>
             <div className="mt-4 flex flex-wrap items-center gap-2">
-              <label className="text-sm text-slate-700">Укажите email для отправки отчёта</label>
-              <input type="email" placeholder="Email" className="border border-slate-300 rounded-lg px-3 py-2 text-sm w-48 focus:ring-2 focus:ring-[var(--accent)]" />
+              <label className="text-sm text-slate-700">Укажите эл. почту для отправки отчёта</label>
+              <input type="email" placeholder="Эл. почта" className="border border-slate-300 rounded-lg px-3 py-2 text-sm w-48 focus:ring-2 focus:ring-[var(--accent)]" />
             </div>
           </div>
 
@@ -285,7 +285,7 @@ export default function CalculatorCostPage() {
               <label className="text-sm text-slate-700">Ожидаемые результаты на выходе</label>
               <select value={expectedResults} onChange={(e) => setExpectedResults(e.target.value)} className="border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--accent)]">
                 <option value="">Выберите ожидаемые результаты</option>
-                <option value="full">Полный отчёт Human Factor</option>
+                <option value="full">Полный отчёт по человеческому фактору</option>
                 <option value="cost">Оценка стоимости потерь</option>
                 <option value="risks">Карта рисков</option>
                 <option value="recommendations">Рекомендации</option>

@@ -7,7 +7,7 @@ export default function CalculatorAnalyticsPage() {
   return (
     <div className="space-y-6">
       <Link href="/calculator" className="text-sm text-[var(--accent)] hover:underline">
-        ← HF-Calculator
+        ← Калькулятор ЧФ
       </Link>
       <h1 className="text-xl font-bold text-slate-800">Аналитика</h1>
       <p className="text-slate-600 text-sm">
@@ -25,7 +25,7 @@ export default function CalculatorAnalyticsPage() {
             <div className="bg-slate-50 rounded-lg p-4">
               <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">Суммарная оценка потерь (год)</p>
               <p className="text-xl font-bold text-slate-800 mt-1">4,2 – 7,1 млн руб.</p>
-              <p className="text-xs text-slate-500 mt-1">при текущих рисках HF</p>
+              <p className="text-xs text-slate-500 mt-1">при текущих рисках ЧФ</p>
             </div>
             <div className="bg-slate-50 rounded-lg p-4">
               <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">Стоимость одной ошибки</p>

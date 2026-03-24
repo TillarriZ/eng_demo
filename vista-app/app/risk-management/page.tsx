@@ -29,7 +29,7 @@ const MOCK_RISKS: RiskRow[] = [
   {
     id: "1",
     num: 1,
-    name: "Нехватка персонала ATC",
+    name: "Нехватка персонала УВД",
     riskNumber: "R-HF-001",
     status: "Активен",
     businessProcess: "Управление воздушным движением",

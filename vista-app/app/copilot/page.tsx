@@ -13,7 +13,7 @@ const sections = [
 export default function CoPilotPage() {
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-bold text-slate-800">Employee CoPilot</h1>
+      <h1 className="text-xl font-bold text-slate-800">CoPilot (ассистент) сотрудника</h1>
       <p className="text-slate-600 text-sm">
         Выберите раздел для перехода.
       </p>

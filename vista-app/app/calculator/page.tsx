@@ -4,7 +4,7 @@ import Card, { CardBody } from "@/components/ui/Card";
 export default function CalculatorPage() {
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-bold text-slate-800">HF-Calculator</h1>
+      <h1 className="text-xl font-bold text-slate-800">Калькулятор ЧФ</h1>
       <p className="text-slate-600 text-sm">
         Расчёт стоимости рисков человеческого фактора, построение графов процессов и аналитика по документации.
       </p>

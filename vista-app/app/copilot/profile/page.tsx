@@ -35,7 +35,7 @@ const allowancesValid = [
   { name: "Тип ВС Boeing 737", until: "до 06.2028" },
   { name: "CRM (управление ресурсами экипажа)", until: "до 03.2028" },
   { name: "MCC (многоэкипажное управление)", until: "до 03.2028" },
-  { name: "Английский язык ICAO уровень 4", until: "до 09.2028" },
+  { name: "Английский язык ИКАО уровень 4", until: "до 09.2028" },
   { name: "ВЛЭК 1 класса", until: "до 02.2028" },
   { name: "Допуск к полётам по приборам", until: "до 06.2028" },
   { name: "Подготовка по аварийно-спасательным работам", until: "до 08.2028" },
@@ -278,7 +278,7 @@ const developmentRecommendations = [
     text: "Регулярно пересматривать назначенные риски, выполнять запланированные мероприятия по снижению и контролировать сроки.",
   },
   {
-    source: "Личный уровень Human Factor (72%)",
+    source: "Личный уровень человеческого фактора (72%)",
     text: "Показатель в зоне оптимума. Поддерживать практики, связанные с надёжностью (CRM, брифинги, учёт усталости), и проходить плановый мониторинг.",
   },
   {
@@ -310,7 +310,7 @@ export default function CoPilotProfilePage() {
   return (
     <div className="space-y-6">
       <Link href="/copilot" className="text-sm text-[var(--accent)] hover:underline">
-        ← Employee CoPilot
+        ← CoPilot (ассистент) сотрудника
       </Link>
       <h1 className="text-xl font-bold text-slate-800">Профиль</h1>
 
@@ -374,7 +374,7 @@ export default function CoPilotProfilePage() {
               <div className="text-2xl font-bold text-[var(--accent)]">
                 {profileMetrics.humanFactorLevel.value}{profileMetrics.humanFactorLevel.unit}
               </div>
-              <div className="text-xs text-slate-500 mt-1">Личный уровень Human Factor</div>
+              <div className="text-xs text-slate-500 mt-1">Личный уровень человеческого фактора</div>
               <div className="text-xs text-slate-600 mt-0.5">{profileMetrics.humanFactorLevel.detail}</div>
             </CardBody>
           </Card>

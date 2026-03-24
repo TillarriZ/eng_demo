@@ -51,7 +51,7 @@ const OWNER_UNITS = [
 const RISKS_MANAGEMENT = [
   "Р-001 Усталость персонала",
   "Р-002 Ошибка оператора",
-  "Р-003 Нарушение процедур (SOP)",
+  "Р-003 Нарушение процедур (СОП)",
   "Р-004 Недостаток компетенций",
   "Р-005 Перегрузка / дефицит ресурсов",
   "Р-006 Конфликт в коллективе",
@@ -313,7 +313,7 @@ export default function ProfileModal({ onClose }: { onClose: () => void }) {
             onClick={onClose}
             className="block p-3 rounded-lg bg-[var(--accent-light)] border border-[var(--accent)] text-[var(--accent)] font-medium text-sm text-center hover:bg-[var(--green-pale)]"
           >
-            Открыть полный профиль: личные данные, допуски, история — Employee CoPilot →
+            Открыть полный профиль: личные данные, допуски, история — CoPilot (ассистент) сотрудника →
           </Link>
           <Input
             label="ФИО"

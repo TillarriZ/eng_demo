@@ -95,14 +95,20 @@ export default function VoluntaryNewPage() {
               <label className="block text-sm font-medium text-slate-700 mb-1">
                 Прикрепить файл или фото
               </label>
+              <label htmlFor="voluntary-file" className="block cursor-pointer">
+                <span className="inline-block px-4 py-2 rounded-lg text-sm font-medium bg-[var(--accent)] text-white hover:opacity-90">Выбери файл</span>
+              </label>
               <input
+                id="voluntary-file"
                 type="file"
                 multiple
                 accept="image/*,.pdf,.doc,.docx"
                 onChange={handleFileChange}
-                className="block w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-[var(--accent)] file:text-white file:cursor-pointer hover:file:opacity-90"
+                className="hidden"
               />
-              {files.length > 0 && (
+              {files.length === 0 ? (
+                <p className="mt-2 text-sm text-slate-500">Файлы не выбраны</p>
+              ) : (
                 <ul className="mt-2 space-y-1">
                   {files.map((f, i) => (
                     <li key={i} className="flex items-center gap-2 text-sm text-slate-600">

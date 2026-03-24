@@ -8,7 +8,7 @@ export default function CoPilotTrendsPage() {
   return (
     <div className="space-y-6">
       <Link href="/copilot" className="text-sm text-[var(--accent)] hover:underline">
-        ← Employee CoPilot
+        ← CoPilot (ассистент) сотрудника
       </Link>
       <h1 className="text-xl font-bold text-slate-800">Тренды компании</h1>
       <p className="text-slate-600 text-sm">
@@ -23,7 +23,7 @@ export default function CoPilotTrendsPage() {
               <li className="pl-3 border-l-2 border-[var(--accent)]">
                 <span className="font-medium text-slate-800">Где вы находитесь:</span>
                 {" "}
-                В 2021–2024 годах ваш тренд был выше среднего по вторым пилотам, по вторым пилотам B-777 и по отряду B-777 в целом. В последнем периоде (2024–2025) показатель снизился и оказался ниже среднего по всем этим группам. Текущий личный уровень Human Factor 7,2/10 по-прежнему в зоне оптимума, но динамика требует внимания.
+                В 2021–2024 годах ваш тренд был выше среднего по вторым пилотам, по вторым пилотам B-777 и по отряду B-777 в целом. В последнем периоде (2024–2025) показатель снизился и оказался ниже среднего по всем этим группам. Текущий личный уровень человеческого фактора 7,2/10 по-прежнему в зоне оптимума, но динамика требует внимания.
               </li>
               <li className="pl-3 border-l-2 border-slate-300">
                 <span className="font-medium text-slate-800">Плюсы:</span>

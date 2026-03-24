@@ -40,7 +40,7 @@ const BY_CATEGORY = [
   { name: "Неизвестно", count: 368 },
   { name: "Обучение", count: 347 },
   { name: "Нерегулярные", count: 309 },
-  { name: "Executive", count: 185 },
+  { name: "Корпоративные", count: 185 },
   { name: "Сельхоз", count: 170 },
 ];
 
@@ -89,9 +89,9 @@ export default function CalculatorGraphsResultPage() {
       <Link href="/calculator/graphs" className="text-sm text-[var(--accent)] hover:underline">
         ← Графы
       </Link>
-      <h1 className="text-xl font-bold text-slate-800">Результаты расчёта и дашборд HF</h1>
+      <h1 className="text-xl font-bold text-slate-800">Результаты расчёта и дашборд ЧФ</h1>
       <p className="text-slate-600 text-sm">
-        Сводка по событиям, фазам полёта, категориям и карта рисков (по аналогии с HF Анализ).
+        Сводка по событиям, фазам полёта, категориям и карта рисков (по аналогии с аналитикой ЧФ).
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -192,7 +192,7 @@ export default function CalculatorGraphsResultPage() {
         </Card>
         <Card>
           <CardHeader>
-            <h2 className="font-semibold text-slate-800 text-sm">По категории ICAO</h2>
+            <h2 className="font-semibold text-slate-800 text-sm">По категории ИКАО</h2>
           </CardHeader>
           <CardBody className="pt-0">
             <ul className="space-y-2 text-sm">
@@ -209,7 +209,7 @@ export default function CalculatorGraphsResultPage() {
 
       <Card>
         <CardHeader>
-          <h2 className="font-semibold text-slate-800 text-sm">Карта рисков (Impact × Likelihood)</h2>
+          <h2 className="font-semibold text-slate-800 text-sm">Карта рисков (Влияние × Вероятность)</h2>
         </CardHeader>
         <CardBody className="pt-0 overflow-x-auto">
           <div className="inline-grid grid-cols-6 gap-0.5 text-center text-xs">
@@ -253,7 +253,7 @@ export default function CalculatorGraphsResultPage() {
                 <th className="text-left p-2 font-medium text-slate-700">Страна</th>
                 <th className="text-left p-2 font-medium text-slate-700">Погибшие</th>
                 <th className="text-left p-2 font-medium text-slate-700">Кат.</th>
-                <th className="text-left p-2 font-medium text-slate-700">ICAO</th>
+                <th className="text-left p-2 font-medium text-slate-700">ИКАО</th>
               </tr>
             </thead>
             <tbody>

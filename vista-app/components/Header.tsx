@@ -7,9 +7,9 @@ import LogoVista from "./LogoVista";
 import ProfileModal from "./ProfileModal";
 
 const topNavItems: { href: string; label: string }[] = [
-  { href: "/products", label: "Products" },
-  { href: "/about", label: "About Us" },
-  { href: "/wiki", label: "Human Factor Wiki" },
+  { href: "/products", label: "Решения" },
+  { href: "/about", label: "О нас" },
+  { href: "/wiki", label: "Вики ЧФ" },
 ];
 
 function IconUser() {

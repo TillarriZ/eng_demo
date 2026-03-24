@@ -22,7 +22,7 @@ const BUSINESS_PROCESSES = [
   "Планирование полетов", "Выполнение полетов", "Планирование экипажей", "Техническое обслуживание ВС", "Наземное обслуживание", "Обслуживание пассажиров", "Обработка багажа", "Обработка авиагрузов", "Управление авиатопливом", "Аэропортовые операции", "Управление воздушным движением", "Координация слотов", "Метеорологический мониторинг", "Управление безопасностью полетов", "Оперативное управление полетами", "Управление полётами", "Техобслуживание", "Другое",
 ];
 const PROGRAMS = [
-  "Amadeus (RMS)", "Sabre (RMS)", "Galileo (RMS)", "Worldspan (RMS)", "Altea (Amadeus)", "Navitaire (NCR)", "AIMS (авиационная ERP)", "FlightPath (управление полетами)", "Skywise (Airbus)", "Boeing Analytics", "Employee CoPilot", "Wiki", "RCA", "Другое",
+  "Amadeus (RMS)", "Sabre (RMS)", "Galileo (RMS)", "Worldspan (RMS)", "Altea (Amadeus)", "Navitaire (NCR)", "AIMS (авиационная ERP)", "FlightPath (управление полетами)", "Skywise (Airbus)", "Boeing Analytics", "CoPilot (ассистент) сотрудника", "Wiki", "RCA", "Другое",
 ];
 const SHIFTS = [
   "Утренняя (08:00-16:00)", "Вечерняя (16:00-00:00)", "Ночная (00:00-08:00)", "Дневная (09:00-18:00)", "Разделенная смена", "Гибкий график", "Утренняя", "Дневная", "Вечерняя", "Ночная",
@@ -73,7 +73,7 @@ const HISTORY_ROWS: Array<{
         { label: "Дата/время", value: "29.02.2024, 14:30" },
         { label: "Подразделение", value: "Летные операции" },
         { label: "Описание", value: "Пропуск пунктов чек-листа при предполётной подготовке" },
-        { label: "Затронутые системы", value: "Система планирования полетов, SOP/чек-листы" },
+        { label: "Затронутые системы", value: "Система планирования полетов, СОП/чек-листы" },
         { label: "Метрики", value: "Соответствие процедурам" },
         { label: "Критичность", value: "2 - Высокий" },
         { label: "Смена", value: "Утренняя (08:00-16:00)" },
@@ -85,7 +85,7 @@ const HISTORY_ROWS: Array<{
         "Отвлечение при выполнении чек-листа → Снижение внимания к критичным пунктам",
         "Скрытый фактор: спешка из-за давления на время оборота ВС",
       ],
-      hfComponents: ["SOP/чек-листы и соблюдение процедур", "Коммуникации: брифинги/дебрифы", "Компетенции и обучение"],
+      hfComponents: ["СОП/чек-листы и соблюдение процедур", "Коммуникации: брифинги/дебрифы", "Компетенции и обучение"],
       costEstimate: { incident: "≈ 45 000 ₽ (задержка, перепроверка)", annual: "≈ 2,1 млн ₽ при 47 повторениях в год" },
       recurrence: {
         probability: "62% при сохранении текущих условий",
@@ -163,7 +163,7 @@ const HISTORY_ROWS: Array<{
         "Недостаточный cross-check → Пропуск неверного значения",
         "Скрытый фактор: высокая загрузка экипажа в предыдущие дни",
       ],
-      hfComponents: ["Управление усталостью и графиками (FRMS)", "Коммуникации: брифинги/дебрифы", "SOP/чек-листы"],
+      hfComponents: ["Управление усталостью и графиками (FRMS)", "Коммуникации: брифинги/дебрифы", "СОП/чек-листы"],
       costEstimate: { incident: "≈ 85 000 ₽ (пересчёт, задержка вылета)", annual: "≈ 1,5 млн ₽" },
       recurrence: {
         probability: "55%",
@@ -198,7 +198,7 @@ const HISTORY_ROWS: Array<{
         { label: "Связанные инциденты", value: "INC-2024-003, INC-2024-009, INC-2024-011" },
       ],
       causalRelationships: [
-        "Нехватка персонала ATC ↔ Коммуникационные задержки (r=0,84)",
+        "Нехватка персонала УВД ↔ Коммуникационные задержки (r=0,84)",
         "Усталость экипажа ↔ Процедурные ошибки (r=0,76)",
         "Скрытый фактор: метеоусловия и дефицит слотов de-icing",
       ],
@@ -210,15 +210,15 @@ const HISTORY_ROWS: Array<{
       },
       riskModels: ["Bow-Tie", "Fishbone", "Корреляционный анализ"],
       hypotheses: [
-        "Комплексный эффект: ATC + метео + de-icing создаёт каскад задержек",
+        "Комплексный эффект: УВД + метео + de-icing создаёт каскад задержек",
         "Недостаточная заблаговременность планирования при неблагоприятной погоде",
       ],
       measures: [
-        "Увеличить штат ATC в пиковые периоды",
+        "Увеличить штат УВД в пиковые периоды",
         "Внедрить мониторинг стресса персонала",
         "Оптимизировать очередь de-icing и slot-swap",
       ],
-      achievedChanges: "Согласовано увеличение смен ATC на 2 чел. с 01.04.2024. Пилотный мониторинг стресса запущен.",
+      achievedChanges: "Согласовано увеличение смен УВД на 2 чел. с 01.04.2024. Пилотный мониторинг стресса запущен.",
     },
   },
   {
@@ -270,7 +270,7 @@ const ASSESSMENT_CATEGORIES = [
   "Качество данных",
   "Управление изменениями",
   "Компетенции, обучение и тренажеры",
-  "SOP/чек-листы и соблюдение процедур",
+  "СОП/чек-листы и соблюдение процедур",
   "Лидерство, ритуалы безопасности и культура обучения",
   "Коммуникации: брифинги/дебрифы",
   "Планирование работ, JSA/TRA и Permit-to-Work",
@@ -327,7 +327,7 @@ export default function RCAPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-bold text-slate-800">RCA — Root Cause Analysis</h1>
+      <h1 className="text-xl font-bold text-slate-800">RCA — Анализ первопричин</h1>
 
       {/* Плашка: Поиск причинно-следственных связей */}
       <Card>
@@ -410,8 +410,11 @@ export default function RCAPage() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1">Файл инцидента</label>
-                  <input type="file" multiple accept=".pdf,.doc,.docx,.csv,.json,.xml,.txt,.jpg,.png" onChange={(e) => e.target.files?.length && setFiles((p) => [...p, ...Array.from(e.target.files!)])} className="block w-full text-sm text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-sm file:bg-[var(--accent)] file:text-white file:cursor-pointer" />
-                  {files.length > 0 && <ul className="mt-1 text-xs text-slate-500">{files.map((f, i) => <li key={i}>{f.name}</li>)}</ul>}
+                  <label htmlFor="rca-incident-file" className="block cursor-pointer">
+                    <span className="inline-block px-3 py-2 rounded-lg text-sm font-medium bg-[var(--accent)] text-white hover:opacity-90">Выбери файл</span>
+                  </label>
+                  <input id="rca-incident-file" type="file" multiple accept=".pdf,.doc,.docx,.csv,.json,.xml,.txt,.jpg,.png" onChange={(e) => e.target.files?.length && setFiles((p) => [...p, ...Array.from(e.target.files!)])} className="hidden" />
+                  {files.length === 0 ? <p className="mt-1 text-xs text-slate-500">Файлы не выбраны</p> : <ul className="mt-1 text-xs text-slate-500">{files.map((f, i) => <li key={i}>{f.name}</li>)}</ul>}
                 </div>
               </div>
 
@@ -546,7 +549,7 @@ export default function RCAPage() {
                 <div className="rounded-lg bg-slate-50 border border-slate-200 p-4 space-y-4 text-sm">
                   <div>
                     <p className="font-medium text-slate-700 mb-1">AI Анализ в реальном времени</p>
-                    <p className="text-slate-600">Обнаружена корреляция: Нехватка персонала ATC ↔ Коммуникационные задержки (r = 0.84) | Усталость экипажа ↔ Процедурные ошибки (r = 0.76)</p>
+                    <p className="text-slate-600">Обнаружена корреляция: Нехватка персонала УВД ↔ Коммуникационные задержки (r = 0.84) | Усталость экипажа ↔ Процедурные ошибки (r = 0.76)</p>
                   </div>
                   <div>
                     <p className="font-medium text-slate-700 mb-1">Аномалия в логах</p>
@@ -566,7 +569,7 @@ export default function RCAPage() {
                       <li>Человеческий фактор становится доминирующим в 78% случаев критических задержек</li>
                       <li>Стресс-уровень персонала значительно влияет на качество координации между службами</li>
                       <li>Усталость экипажа напрямую коррелирует с процедурными ошибками при выполнении операций</li>
-                      <li>Нехватка персонала ATC является критическим фактором коммуникационных задержек</li>
+                      <li>Нехватка персонала УВД является критическим фактором коммуникационных задержек</li>
                     </ul>
                   </div>
                   <div>
@@ -574,13 +577,13 @@ export default function RCAPage() {
                     <ul className="list-disc list-inside text-slate-600 space-y-0.5">
                       <li>Создать систему оценки качества коммуникации между службами</li>
                       <li>Реализовать отслеживание времени реакции экипажа на критические ситуации</li>
-                      <li>Настроить автоматические уведомления при нехватке персонала ATC &gt; 20%</li>
+                      <li>Настроить автоматические уведомления при нехватке персонала УВД &gt; 20%</li>
                       <li>Внедрить систему мониторинга уровня стресса персонала в реальном времени</li>
                     </ul>
                   </div>
                   <div className="pt-2 border-t border-slate-200">
                     <p className="font-medium text-slate-700 mb-1">Отчет о задержке (имитация)</p>
-                    <p className="text-slate-600">Рейс SY-2407, Варязиск → Солнечск, 09.07.2025. Задержка 3ч 15м. Первопричина: комплексные факторы (нехватка ATC, усталость экипажа, сбои коммуникации). Рекомендации: увеличить штат ATC, внедрить мониторинг стресса, оптимизировать смены.</p>
+                    <p className="text-slate-600">Рейс SY-2407, Варязиск → Солнечск, 09.07.2025. Задержка 3ч 15м. Первопричина: комплексные факторы (нехватка УВД, усталость экипажа, сбои коммуникации). Рекомендации: увеличить штат УВД, внедрить мониторинг стресса, оптимизировать смены.</p>
                   </div>
                 </div>
               </div>
@@ -607,7 +610,7 @@ export default function RCAPage() {
         {openResults && (
           <CardBody className="pt-0 border-t border-[var(--border)] space-y-6">
             <h3 className="text-base font-semibold text-slate-800">Отчет по инциденту №BBB</h3>
-            <p className="text-sm text-slate-600">Human Factor · Root Cause · Рекомендации</p>
+            <p className="text-sm text-slate-600">Человеческий фактор · Первопричина · Рекомендации</p>
 
             {/* Bow-Tie: Приемлемый/Контролируемый слева, центральное событие, Контролируемый/Неприемлемый справа */}
             <div className="rounded-lg border-2 border-slate-200 bg-slate-50/50 p-4 overflow-x-auto">

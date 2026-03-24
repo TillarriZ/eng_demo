@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Vista AI-Human Factor",
-  description: "Интеллектуальный обзор деятельности компании. Выявление и прогнозирование рисков Human Factor. Предотвращение негативных последствий.",
+  description: "Интеллектуальный обзор деятельности компании. Выявление и прогнозирование рисков человеческого фактора. Предотвращение негативных последствий.",
 };
 
 export default function RootLayout({

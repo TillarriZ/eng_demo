@@ -5,7 +5,7 @@ import Button from "@/components/ui/Button";
 export default function WikiPage() {
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-bold text-slate-800">Wiki</h1>
+      <h1 className="text-xl font-bold text-slate-800">Вики</h1>
       <p className="text-slate-600">
         База знаний, инструкции, правила, технологии операций.
       </p>

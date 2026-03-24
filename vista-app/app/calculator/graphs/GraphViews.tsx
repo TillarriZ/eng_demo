@@ -228,7 +228,7 @@ export function GraphViewsSection() {
       </Card>
       <Card>
         <CardBody>
-          <h3 className="font-medium text-slate-800 mb-3">Граф компонентов Human Factor</h3>
+          <h3 className="font-medium text-slate-800 mb-3">Граф компонентов человеческого фактора</h3>
           <HFComponentsGraph />
         </CardBody>
       </Card>

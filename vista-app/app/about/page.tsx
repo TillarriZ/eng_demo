@@ -3,7 +3,7 @@ import Card, { CardBody } from "@/components/ui/Card";
 export default function AboutPage() {
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-bold text-slate-800">About Us</h1>
+      <h1 className="text-xl font-bold text-slate-800">О нас</h1>
       <Card>
         <CardBody>
           <p className="text-slate-600">

@@ -35,7 +35,7 @@ const trainingData = [
   { label: "MCC", value: 95 },
   { label: "Сертификация ATPL", value: 92 },
   { label: "ВЛЭК 1 кл.", value: 100 },
-  { label: "Англ. ICAO 4", value: 88 },
+  { label: "Англ. ИКАО 4", value: 88 },
   { label: "Допуск ИПП", value: 94 },
   { label: "Опасные грузы", value: 96 },
 ];

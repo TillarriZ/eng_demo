@@ -2,12 +2,12 @@ import Link from "next/link";
 import Card, { CardBody } from "@/components/ui/Card";
 
 const modules = [
-  { href: "/rca", title: "RCA" },
-  { href: "/copilot", title: "Employee CoPilot" },
-  { href: "/calculator", title: "HF-Calculator" },
-  { href: "/anomalies", title: "Real-time Anomaly Detector" },
-  { href: "/digital-twin", title: "Digital Twin & Strategic Simulator" },
-  { href: "/analytics", title: "Analytics" },
+  { href: "/rca", title: "RCA (Анализ первопричин)" },
+  { href: "/copilot", title: "CoPilot (ассистент) сотрудника" },
+  { href: "/calculator", title: "Калькулятор ЧФ" },
+  { href: "/anomalies", title: "Детектор аномалий в реальном времени" },
+  { href: "/digital-twin", title: "Цифровой двойник и стратегический симулятор" },
+  { href: "/analytics", title: "Аналитика" },
 ];
 
 export default function HomePage() {

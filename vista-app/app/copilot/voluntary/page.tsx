@@ -6,7 +6,7 @@ export default function CoPilotVoluntaryPage() {
   return (
     <div className="space-y-6">
       <Link href="/copilot" className="text-sm text-[var(--accent)] hover:underline">
-        ← Employee CoPilot
+        ← CoPilot (ассистент) сотрудника
       </Link>
       <h1 className="text-xl font-bold text-slate-800">Добровольные сообщения</h1>
       <Card accent>

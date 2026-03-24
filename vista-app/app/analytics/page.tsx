@@ -162,7 +162,7 @@ const BY_CATEGORY = [
   { name: "Неизвестно", count: 368 },
   { name: "Обучение", count: 347 },
   { name: "Нерегулярные", count: 309 },
-  { name: "Executive", count: 185 },
+  { name: "Корпоративные", count: 185 },
 ];
 const BY_ICAO = [
   { cat: "UNK", count: 459 },
@@ -199,7 +199,7 @@ export default function AnalyticsPage() {
     <div className="space-y-6">
       <h1 className="text-xl font-bold text-slate-800">Аналитика</h1>
       <p className="text-slate-600 text-sm">
-        Анализ и отчётность по рискам Human Factor: события, фазы полёта, категории, карта рисков.
+        Анализ и отчётность по рискам человеческого фактора: события, фазы полёта, категории, карта рисков.
       </p>
 
       {/* КПИ, затем строка: События по фазе полёта | Матрица рисков (низ матрицы = низ графика фазы), затем тренды */}
@@ -319,7 +319,7 @@ export default function AnalyticsPage() {
               <div className="text-[11px] text-slate-600 space-y-2">
                 <p><strong className="text-slate-700">Ось I (вертикаль)</strong> — влияние/тяжесть последствий риска (1 — минимальное, 5 — критическое). <strong className="text-slate-700">Ось L (горизонталь)</strong> — вероятность (1–5). Число в ячейке — количество реализовавшихся рисков в данной ячейке (I×L). Цвет ячейки — по уровню риска (1–25); красная зона требует немедленного внимания.</p>
                 <p><strong className="text-slate-700">Цвета</strong> — от светлых (низкий риск) к тёмно-зелёным и красным (высокий). Красная зона (16–25) требует немедленного внимания.</p>
-                <p><strong className="text-slate-700">Связь с данными по сайту.</strong> Квадраты 1–5 (левый нижний угол) соответствуют низкой тяжести и вероятности — например рутинные сбои в офисном блоке или единичные отклонения. Ячейки 6–12 (средняя зона) — типичные риски Human Factor по подразделениям: усталость и нехватка персонала в диспетчерских службах (см. Реестр рисков), сбои коммуникации между службами, ошибки при вводе данных в системах планирования. Оранжевые и высокие зелёные (12–15) — риски наземного обслуживания и летной службы (квалификация, передача смены, давление на сокращение времени). Квадраты 16–25 (правый верхний угол) — критические комбинации «высокая вероятность × тяжёлые последствия»: нехватка персонала ATC, усталость экипажа и диспетчеров, нарушение процедур при заправке, неверные решения в нестандартных ситуациях. Эти же направления отражены в Мониторе (показатели HF по подразделениям), в трендах проф. надёжности (летная служба, наземное обслуживание, диспетчерские службы, офисный блок) и в разделе RCA при анализе инцидентов.</p>
+                <p><strong className="text-slate-700">Связь с данными по сайту.</strong> Квадраты 1–5 (левый нижний угол) соответствуют низкой тяжести и вероятности — например рутинные сбои в офисном блоке или единичные отклонения. Ячейки 6–12 (средняя зона) — типичные риски человеческого фактора по подразделениям: усталость и нехватка персонала в диспетчерских службах (см. Реестр рисков), сбои коммуникации между службами, ошибки при вводе данных в системах планирования. Оранжевые и высокие зелёные (12–15) — риски наземного обслуживания и летной службы (квалификация, передача смены, давление на сокращение времени). Квадраты 16–25 (правый верхний угол) — критические комбинации «высокая вероятность × тяжёлые последствия»: нехватка персонала УВД, усталость экипажа и диспетчеров, нарушение процедур при заправке, неверные решения в нестандартных ситуациях. Эти же направления отражены в Мониторе (показатели HF по подразделениям), в трендах проф. надёжности (летная служба, наземное обслуживание, диспетчерские службы, офисный блок) и в разделе RCA при анализе инцидентов.</p>
               </div>
             </CardBody>
           </Card>
@@ -332,9 +332,9 @@ export default function AnalyticsPage() {
           </CardHeader>
           <CardBody className="pt-0">
             <div className="text-[11px] text-slate-600 space-y-2">
-              <p><strong className="text-slate-700">Назначение радара.</strong> График показывает оценки по 12 факторам Human Factor (невнимательность, недостаток знаний, стресс, усталость и др.) для семи подразделений. По оси от центра до края — шкала 0–10: чем дальше точка от центра, тем выше проявление фактора. Кривые можно включать и отключать по клику на легенде.</p>
+              <p><strong className="text-slate-700">Назначение радара.</strong> График показывает оценки по 12 факторам человеческого фактора (невнимательность, недостаток знаний, стресс, усталость и др.) для семи подразделений. По оси от центра до края — шкала 0–10: чем дальше точка от центра, тем выше проявление фактора. Кривые можно включать и отключать по клику на легенде.</p>
               <p><strong className="text-slate-700">Подразделения.</strong> <strong className="text-slate-700">Летная служба</strong> — показатели не более 6 по всем факторам, кроме «Усталость» (допустимо до 8). <strong className="text-slate-700">Наземное обслуживание</strong> и <strong className="text-slate-700">Бортпроводники</strong> — средние и повышенные значения в своих диапазонах. <strong className="text-slate-700">Техническое обслуживание</strong>, <strong className="text-slate-700">Диспетчеризация</strong>, <strong className="text-slate-700">Офисный блок</strong>, <strong className="text-slate-700">Менеджмент</strong> — распределены по разным диапазонам для сравнения.</p>
-              <p><strong className="text-slate-700">Использование.</strong> Сопоставление кривых помогает выявить подразделения с высокими значениями по усталости, стрессу или недопониманию и приоритизировать меры (обучение, режим труда и отдыха, коммуникации). Данные согласованы с Реестром рисков и трендами проф. надёжности в разделе Employee CoPilot.</p>
+              <p><strong className="text-slate-700">Использование.</strong> Сопоставление кривых помогает выявить подразделения с высокими значениями по усталости, стрессу или недопониманию и приоритизировать меры (обучение, режим труда и отдыха, коммуникации). Данные согласованы с Реестром рисков и трендами проф. надёжности в разделе CoPilot (ассистент) сотрудника.</p>
             </div>
           </CardBody>
         </Card>
@@ -351,39 +351,39 @@ export default function AnalyticsPage() {
               <p className="text-xs text-slate-500 mb-1">Тип ВС</p>
               <select className="border border-slate-300 rounded px-2 py-1 text-sm">
                 <option>Все</option>
-                <option>Jet</option>
-                <option>Piston</option>
-                <option>Turboprop</option>
+                <option>Реактивный</option>
+                <option>Поршневой</option>
+                <option>Турбовинтовой</option>
               </select>
             </div>
             <div className="flex gap-4">
               <label className="flex items-center gap-1 text-sm text-slate-700">
                 <input type="checkbox" checked={fatal} onChange={(e) => setFatal(e.target.checked)} className="rounded" />
-                Fatal
+                С летальным исходом
               </label>
               <label className="flex items-center gap-1 text-sm text-slate-700">
                 <input type="checkbox" checked={nonFatal} onChange={(e) => setNonFatal(e.target.checked)} className="rounded" />
-                Non fatal
+                Без летального исхода
               </label>
             </div>
             <div className="flex gap-4">
               <label className="flex items-center gap-1 text-sm text-slate-700">
                 <input type="checkbox" checked={land} onChange={(e) => setLand(e.target.checked)} className="rounded" />
-                Land
+                На суше
               </label>
               <label className="flex items-center gap-1 text-sm text-slate-700">
                 <input type="checkbox" checked={water} onChange={(e) => setWater(e.target.checked)} className="rounded" />
-                Water
+                На воде
               </label>
             </div>
             <div className="flex gap-4">
               <label className="flex items-center gap-1 text-sm text-slate-700">
                 <input type="checkbox" defaultChecked className="rounded" />
-                Airplane
+                Самолёт
               </label>
               <label className="flex items-center gap-1 text-sm text-slate-700">
                 <input type="checkbox" defaultChecked className="rounded" />
-                Helicopter
+                Вертолёт
               </label>
             </div>
           </div>
@@ -441,7 +441,7 @@ export default function AnalyticsPage() {
         </Card>
         <Card>
           <CardHeader>
-            <h2 className="font-semibold text-slate-800 text-sm">По категории ICAO</h2>
+            <h2 className="font-semibold text-slate-800 text-sm">По категории ИКАО</h2>
           </CardHeader>
           <CardBody className="pt-0">
             <ul className="space-y-2 text-sm">
@@ -469,7 +469,7 @@ export default function AnalyticsPage() {
                 <th className="text-left p-2 font-medium text-slate-700">Тип</th>
                 <th className="text-left p-2 font-medium text-slate-700">Страна</th>
                 <th className="text-left p-2 font-medium text-slate-700">Погибшие</th>
-                <th className="text-left p-2 font-medium text-slate-700">ICAO</th>
+                <th className="text-left p-2 font-medium text-slate-700">ИКАО</th>
               </tr>
             </thead>
             <tbody>
@@ -497,10 +497,10 @@ export default function AnalyticsPage() {
         </CardHeader>
         <CardBody className="pt-0">
           <ul className="text-sm text-slate-700 space-y-2">
-            <li>• <strong>Карта происшествий (Accident Map):</strong> добавить интерактивную карту мира с плотностью инцидентов по регионам.</li>
-            <li>• <strong>Распределение рисков по группам:</strong> scatter-диаграмма «группы персонала × время» с типами (ошибки, нарушения, неверные решения) для приоритизации HF-мер.</li>
-            <li>• <strong>Final report publicly released:</strong> stacked bar по годам (да/нет) для отслеживания прозрачности отчётности.</li>
-            <li>• <strong>Экспорт:</strong> выгрузка в Excel/PDF и настройка алертов по порогам (события, погибшие, категория ICAO).</li>
+            <li>• <strong>Карта происшествий:</strong> добавить интерактивную карту мира с плотностью инцидентов по регионам.</li>
+            <li>• <strong>Распределение рисков по группам:</strong> точечная диаграмма «группы персонала × время» с типами (ошибки, нарушения, неверные решения) для приоритизации мер по человеческому фактору.</li>
+            <li>• <strong>Опубликован ли итоговый отчёт:</strong> столбчатая диаграмма по годам (да/нет) для отслеживания прозрачности отчётности.</li>
+            <li>• <strong>Экспорт:</strong> выгрузка в Excel/PDF и настройка алертов по порогам (события, погибшие, категория ИКАО).</li>
             <li>• <strong>Связь с RCA:</strong> переход к анализу причин по клику на строку инцидента или категорию.</li>
           </ul>
         </CardBody>

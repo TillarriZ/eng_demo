@@ -165,7 +165,7 @@ const SAMPLE_TASKS: TaskDetail[] = [
   },
   {
     id: "T5",
-    name: "ATC-слот вылета",
+    name: "УВД-слот вылета",
     resource: "Диспетчерская смена 1",
     status: "Назначено",
     slot: "07:00–07:30",
@@ -220,9 +220,9 @@ export default function DigitalTwinPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-bold text-slate-800">Digital Twin & Strategic Simulator</h1>
+      <h1 className="text-xl font-bold text-slate-800">Цифровой двойник и стратегический симулятор</h1>
       <p className="text-slate-600 text-sm">
-        Выберите раздел для работы с Human Factor оптимизацией, симулятором или монитором.
+        Выберите раздел для работы с оптимизацией человеческого фактора, симулятором или монитором.
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -233,7 +233,7 @@ export default function DigitalTwinPage() {
             panel === "hf" ? "border-[var(--accent)] bg-[var(--accent-light)]" : "border-slate-200 hover:border-slate-300 bg-white"
           }`}
         >
-          <span className="font-semibold text-slate-800">Human Factor оптимизация</span>
+          <span className="font-semibold text-slate-800">Оптимизация ресурсов ЧФ</span>
         </button>
         <button
           type="button"
@@ -258,7 +258,7 @@ export default function DigitalTwinPage() {
       {panel === "hf" && (
         <Card className="border-l-4 border-l-[var(--accent)]">
           <CardHeader className="flex flex-row items-center justify-between">
-            <h2 className="font-semibold text-slate-800">Human Factor оптимизация</h2>
+            <h2 className="font-semibold text-slate-800">Оптимизация ресурсов ЧФ</h2>
             <div className="flex items-center gap-2">
               <Button variant="secondary" size="sm" onClick={() => setHfSettingsOpen(true)}>
                 Настройки модуля
@@ -268,7 +268,7 @@ export default function DigitalTwinPage() {
           </CardHeader>
           <CardBody className="pt-0 space-y-6">
             <p className="text-sm text-slate-600">
-              AI-модуль разрабатывает сценарии для RMS (распределение ресурсов) на основе данных по Human Factor. Ниже — базовая часть распределения задач (по лучшим практикам RMS в авиации).
+              AI-модуль разрабатывает сценарии для RMS (распределение ресурсов) на основе данных по человеческому фактору. Ниже — базовая часть распределения задач (по лучшим практикам RMS в авиации).
             </p>
 
             {/* Базовая часть: распределение задач (RMS-стиль) */}
@@ -492,7 +492,7 @@ export default function DigitalTwinPage() {
                       regulatoryCompliance: "100%",
                       reserveCoverage: "Расширенный",
                       implementationSteps: [
-                        "Утвердить привлечение дополнительных ресурсов: +2 диспетчера ATC в окне 06:00–10:00, +1 наземная бригада 11:00–14:00.",
+                        "Утвердить привлечение дополнительных ресурсов: +2 диспетчера УВД в окне 06:00–10:00, +1 наземная бригада 11:00–14:00.",
                         "Оформить смены/подмены или привлечение внешнего персонала; заложить бюджет 32 000 в текущий период.",
                         "Обновить слоты в Flight Information System и синхронизировать с RMS.",
                         "Назначить ответственного за мониторинг выполнения сценария и отчёт по покрытию рейсов.",
@@ -670,7 +670,7 @@ export default function DigitalTwinPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-slate-800">Настройки модуля Human Factor оптимизация</h3>
+              <h3 className="text-lg font-semibold text-slate-800">Настройки модуля «Оптимизация ресурсов ЧФ»</h3>
               <button type="button" onClick={() => setHfSettingsOpen(false)} className="p-1 rounded hover:bg-slate-100 text-slate-500">✕</button>
             </div>
             <div className="p-6 space-y-6">
@@ -940,7 +940,7 @@ export default function DigitalTwinPage() {
                 <RiskMatrix maxWidth="280px" />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-slate-700 mb-2">Показатели Human Factor (%)</h3>
+                <h3 className="text-sm font-semibold text-slate-700 mb-2">Показатели человеческого фактора (%)</h3>
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   {[
                     { label: "Внешние факторы", val: 34 },
@@ -973,7 +973,7 @@ export default function DigitalTwinPage() {
             </div>
             <div>
               <h3 className="text-sm font-semibold text-slate-700 mb-2">Аномалии и сигналы</h3>
-              <p className="text-xs text-slate-600 mb-3">Связь сигналов и аномалий с компонентами Human Factor</p>
+              <p className="text-xs text-slate-600 mb-3">Связь сигналов и аномалий с компонентами человеческого фактора</p>
               <AnomaliesSignalsSankey />
             </div>
             <div className="p-4 rounded-lg bg-[#f6f6f6] border border-[#e6e6e6]">

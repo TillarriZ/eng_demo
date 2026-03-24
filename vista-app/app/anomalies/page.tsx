@@ -57,19 +57,19 @@ type EmployeeProfile = {
 const EMPLOYEE_PROFILES: Record<string, EmployeeProfile> = {
   "363893": {
     name: "Иванов Иван Иванович",
-    position: "Senior Manager",
+    position: "Старший менеджер",
     department: "Департамент X",
     manager: "Петров П.П.",
     permits: ["Допуск А — до 31.12.2025", "Допуск Б — до 30.06.2025", "СОУТ — до 01.01.2026"],
     certificates: ["Сертификат N-12345 — до 15.08.2025", "АТТ — до 20.09.2025", "Переподготовка — до 10.10.2025"],
     achievementsLastYear: ["Управление командой (Q2)", "Кризисные ситуации (Q3)", "Работа в команде (Q4)", "Внедрение процедур (Q1)"],
-    errorsLastYear: ["10.05.2024 — отклонение от SOP", "24.07.2024 — конфликт с подрядчиком", "15.08.2024 — нарушение сроков отчёта"],
+    errorsLastYear: ["10.05.2024 — отклонение от СОП", "24.07.2024 — конфликт с подрядчиком", "15.08.2024 — нарушение сроков отчёта"],
     workloadLast3Days: [
-      { date: "День 1", task: "Task 1.1", hours: 6, status: "Выполнена" },
-      { date: "День 1", task: "Task 2.1", hours: 2, status: "В процессе" },
-      { date: "День 2", task: "Task 1.1", hours: 4, status: "Выполнена" },
-      { date: "День 2", task: "Task 3.1", hours: 5, status: "Ожидает" },
-      { date: "День 3", task: "Task 2.1", hours: 3, status: "В процессе" },
+      { date: "День 1", task: "Задача 1.1", hours: 6, status: "Выполнена" },
+      { date: "День 1", task: "Задача 2.1", hours: 2, status: "В процессе" },
+      { date: "День 2", task: "Задача 1.1", hours: 4, status: "Выполнена" },
+      { date: "День 2", task: "Задача 3.1", hours: 5, status: "Ожидает" },
+      { date: "День 3", task: "Задача 2.1", hours: 3, status: "В процессе" },
     ],
   },
   "4832412": {
@@ -166,19 +166,19 @@ const EMPLOYEE_PROFILES: Record<string, EmployeeProfile> = {
 };
 
 const EARLY_WARNING_ITEMS: { id: string; label: string; date: string; time: string; desc: string }[] = [
-  { id: "delay", label: "Delay", date: "10.02.2025", time: "14:33", desc: "Задержка рейса SY-2407 из-за нехватки диспетчеров ATC в пиковом окне." },
-  { id: "exec", label: "Exec Error", date: "10.02.2025", time: "11:02", desc: "Ошибка при выполнении процедуры регистрации багажа (сбой в системе)." },
-  { id: "conflict", label: "Conflict", date: "09.02.2025", time: "16:45", desc: "Конфликт при согласовании слота между службой полётов и УВД." },
-  { id: "deadline", label: "Deadline Miss", date: "09.02.2025", time: "09:00", desc: "Пропущен срок подачи отчёта по инциденту №BBB." },
-  { id: "sop", label: "SOP Violation", date: "08.02.2025", time: "07:22", desc: "Отклонение от SOP при смене диспетчера (передача без чек-листа)." },
-  { id: "overload", label: "Overload", date: "10.02.2025", time: "06:00–10:00", desc: "Перегрузка сектора УВД в утреннем пике, время реакции +45%." },
+  { id: "delay", label: "Задержка", date: "10.02.2025", time: "14:33", desc: "Задержка рейса SY-2407 из-за нехватки диспетчеров УВД в пиковом окне." },
+  { id: "exec", label: "Ошибка исполнения", date: "10.02.2025", time: "11:02", desc: "Ошибка при выполнении процедуры регистрации багажа (сбой в системе)." },
+  { id: "conflict", label: "Конфликт", date: "09.02.2025", time: "16:45", desc: "Конфликт при согласовании слота между службой полётов и УВД." },
+  { id: "deadline", label: "Пропуск срока", date: "09.02.2025", time: "09:00", desc: "Пропущен срок подачи отчёта по инциденту №BBB." },
+  { id: "sop", label: "Нарушение СОП", date: "08.02.2025", time: "07:22", desc: "Отклонение от СОП при смене диспетчера (передача без чек-листа)." },
+  { id: "overload", label: "Перегрузка", date: "10.02.2025", time: "06:00–10:00", desc: "Перегрузка сектора УВД в утреннем пике, время реакции +45%." },
 ];
 
 const AI_BOT_INITIAL = 'Зафиксированы новые сигналы "Опоздание", "Конфликт", "Нарушение". Направить дополнительную информацию?';
 const BOT_MESSAGE_DELAY_MS = 1500;
 const AI_BOT_REPORT_ITEMS = [
   { signal: "Опоздание", employeeId: "5001001", name: "Волков А.С.", department: "Лётная служба", position: "КВС", criticality: "Средняя", measures: "Обр. внимание, проф. прогноз" },
-  { signal: "Конфликт", employeeId: "363893", name: "Иванов И.И.", department: "Департамент X", position: "Senior Manager", criticality: "Средняя", measures: "Команда, медиация" },
+  { signal: "Конфликт", employeeId: "363893", name: "Иванов И.И.", department: "Департамент X", position: "Старший менеджер", criticality: "Средняя", measures: "Команда, медиация" },
   { signal: "Нарушение", employeeId: "4832412", name: "Петров П.П.", department: "Департамент Y", position: "Специалист по планированию", criticality: "Высокая", measures: "Проф. прогноз, разбор инцидента" },
 ];
 
@@ -247,7 +247,7 @@ export default function AnomaliesPage() {
             <CardHeader>
               <h2 className="font-semibold text-slate-800 text-sm flex items-center gap-2">
                 <svg className="w-5 h-5 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
-                Early Warning
+                Раннее предупреждение
               </h2>
             </CardHeader>
             <CardBody>
@@ -282,7 +282,7 @@ export default function AnomaliesPage() {
             <CardHeader>
               <h2 className="font-semibold text-slate-800 text-sm flex items-center gap-2">
                 <svg className="w-5 h-5 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-                AI-bot
+                ИИ-бот
               </h2>
             </CardHeader>
             <CardBody>
@@ -297,7 +297,7 @@ export default function AnomaliesPage() {
                 }}
                 className="w-full p-3 rounded-lg bg-slate-100 border border-slate-200 text-left text-xs text-slate-700 hover:bg-slate-200 transition-colors flex items-center gap-2"
               >
-                <span className="font-medium text-slate-500 text-[10px]">AI-bot</span>
+                <span className="font-medium text-slate-500 text-[10px]">ИИ-бот</span>
                 <span>Чат с ботом</span>
               </button>
             </CardBody>
@@ -344,7 +344,7 @@ export default function AnomaliesPage() {
             <CardHeader>
               <h2 className="font-semibold text-slate-800 text-sm flex items-center gap-2">
                 <svg className="w-5 h-5 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
-                Root-Cause Ассистент
+                Ассистент по поиску причин
               </h2>
             </CardHeader>
             <CardBody className="space-y-2">
@@ -354,11 +354,11 @@ export default function AnomaliesPage() {
                   href="/rca#results"
                   className="block p-2 rounded-lg bg-slate-100 border border-slate-200 text-xs text-slate-700 hover:bg-slate-200 transition-colors"
                 >
-                  <span className="font-medium text-slate-600">Анализ</span> «причина → следствие» по нарушению SOP NXXX готов
+                  <span className="font-medium text-slate-600">Анализ</span> «причина → следствие» по нарушению СОП NXXX готов
                 </Link>
               ))}
               <Link href="/digital-twin" className="block mt-2 text-[var(--accent)] text-xs font-medium hover:underline">
-                Digital Twin & Strategic Simulator
+                Цифровой двойник и стратегический симулятор
               </Link>
             </CardBody>
           </Card>
@@ -368,7 +368,7 @@ export default function AnomaliesPage() {
         <div className="lg:col-span-9 flex flex-col gap-4 min-h-0">
           <Card className="overflow-hidden flex-shrink-0 border-2 border-slate-200">
             <CardHeader className="flex flex-row items-center justify-between gap-4 flex-wrap">
-              <h2 className="font-semibold text-slate-800">Data Stream</h2>
+              <h2 className="font-semibold text-slate-800">Поток данных</h2>
               <div className="flex items-center gap-3 flex-wrap">
                 <input
                   type="search"
@@ -516,7 +516,7 @@ export default function AnomaliesPage() {
                 </div>
               ) : (
                 <div className="flex flex-col items-center justify-center py-12 text-center text-slate-400">
-                  <p className="text-sm mb-1">Выберите запись в таблице Data Stream</p>
+                  <p className="text-sm mb-1">Выберите запись в таблице «Поток данных»</p>
                   <p className="text-xs">Клик по строке или ID откроет профиль сотрудника</p>
                 </div>
               )}
@@ -538,7 +538,7 @@ export default function AnomaliesPage() {
         >
           <div className="bg-white rounded-xl shadow-xl w-full max-w-lg max-h-[85vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-3 border-b border-slate-200">
-              <h3 className="font-semibold text-slate-800 text-sm">Переписка с AI-bot</h3>
+              <h3 className="font-semibold text-slate-800 text-sm">Переписка с ИИ-ботом</h3>
               <button
                 type="button"
                 onClick={() => {
@@ -563,13 +563,13 @@ export default function AnomaliesPage() {
                     <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-pulse" style={{ animationDelay: "0.15s" }} />
                     <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-pulse" style={{ animationDelay: "0.3s" }} />
                   </span>
-                  <span className="font-medium text-slate-500">AI-bot печатает...</span>
+                  <span className="font-medium text-slate-500">ИИ-бот печатает...</span>
                 </div>
               )}
               {aiChatMessages.map((m, i) => (
                 <div key={i} className="space-y-1">
                   <div className={`text-xs p-2 rounded-lg ${m.role === "user" ? "bg-[var(--accent-light)] ml-4" : "bg-slate-100 mr-4"}`}>
-                    {m.role === "bot" && <span className="font-medium text-slate-500">AI-bot: </span>}
+                    {m.role === "bot" && <span className="font-medium text-slate-500">ИИ-бот: </span>}
                     {m.text}
                     {m.role === "bot" && m.reportId && (
                       <div className="mt-2">
