@@ -4,18 +4,19 @@ import Card, { CardBody } from "@/components/ui/Card";
 import CoPilotChat from "@/components/CoPilotChat";
 
 const sections = [
-  { href: "/copilot/profile", title: "Профиль", description: "Личные данные, траектория проф. надёжности, возможности развития" },
-  { href: "/copilot/search", title: "Поиск информации", description: "Правила, инструкции, технологии операций" },
-  { href: "/copilot/voluntary", title: "Добровольные сообщения", description: "Just Culture & Hazard Reporting" },
-  { href: "/copilot/trends", title: "Тренды компании", description: "Аналитика надёжности по командам и группам" },
+  { href: "/copilot/profile", title: "Profile", description: "Personal data, professional reliability trajectory, and growth opportunities" },
+  { href: "/copilot/search", title: "Search for Information", description: "Rules, procedures, and operating guidance" },
+  { href: "/copilot/voluntary", title: "Voluntary Safety Reporting System (VSRS)", description: "Just Culture & Hazard Reporting" },
+  { href: "/copilot/trends", title: "Company Trends", description: "Reliability analytics by teams and groups" },
+  { href: "/copilot/cbta", title: "CBTA", description: "Competency-Based Training & Assessment workspaces by role" },
 ];
 
 export default function CoPilotPage() {
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-bold text-slate-800">CoPilot (ассистент) сотрудника</h1>
+      <h1 className="text-xl font-bold text-slate-800">Employee CoPilot Assistant</h1>
       <p className="text-slate-600 text-sm">
-        Выберите раздел для перехода.
+        Select a section to continue.
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {sections.map((s) => (
