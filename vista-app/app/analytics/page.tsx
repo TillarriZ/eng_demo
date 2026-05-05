@@ -5,25 +5,28 @@ import Card, { CardBody, CardHeader } from "@/components/ui/Card";
 import RiskMatrix from "@/components/RiskMatrix";
 import ReliabilityTrendsChart from "@/app/copilot/trends/ReliabilityTrendsChart";
 
-// Радар «Инциденты и причины» для Аналитики: 12 осей, 7 кривых по подразделениям (разные диапазоны)
+// Analytics radar "Incidents and causes": 12 axes, 7 curves by department (different ranges)
 const ANALYTICS_RADAR_LABELS = [
-  "Невнимательность",
-  "Недостаток знаний",
-  "Недостаток ресурсов",
-  "Стресс",
-  "Пробел в командном взаимодействии",
-  "Самонадеянность",
-  "Привычка/Автоматизм",
-  "Недооценка ситуации",
-  "Давление со стороны",
-  "Усталость",
-  "Недопонимание",
-  "Физиологические факторы",
+  "Inattention",
+  "Lack of knowledge",
+  "Resource shortage",
+  "Stress",
+  "Teamwork gap",
+  "Overconfidence",
+  "Habit/automation",
+  "Underestimating the situation",
+  "External pressure",
+  "Fatigue",
+  "Miscommunication",
+  "Physiological factors",
 ];
 
 function polarToXY(cx: number, cy: number, r: number, angleDeg: number) {
   const rad = ((angleDeg - 90) * Math.PI) / 180;
-  return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  // Keep SVG coordinates deterministic across SSR/CSR to avoid hydration drift.
+  const x = cx + r * Math.cos(rad);
+  const y = cy + r * Math.sin(rad);
+  return { x: Number(x.toFixed(3)), y: Number(y.toFixed(3)) };
 }
 
 function radarPath(values: number[], cx: number, cy: number, maxR: number, scale: number) {
@@ -37,15 +40,15 @@ function radarPath(values: number[], cx: number, cy: number, maxR: number, scale
     .join(" ") + " Z";
 }
 
-// Летная служба: показатели не более 6, по усталости (индекс 9) могут быть 8. Остальные кривые — в разных диапазонах.
+// Flight operations: indicators are capped at 6, except fatigue (index 9) can reach 8. Other curves use different ranges.
 const ANALYTICS_RADAR_SERIES: { key: string; label: string; color: string; values: number[] }[] = [
-  { key: "flight", label: "Летная служба", color: "#dc2626", values: [4, 3, 5, 4, 3, 6, 4, 5, 3, 8, 4, 5] },
-  { key: "ground", label: "Наземное обслуживание", color: "var(--risk-orange)", values: [5, 6, 4, 5, 6, 4, 5, 4, 6, 5, 5, 4] },
-  { key: "cabin", label: "Бортпроводники", color: "#2563eb", values: [6, 5, 6, 7, 6, 5, 6, 6, 5, 7, 6, 6] },
-  { key: "maint", label: "Техническое обслуживание", color: "var(--accent)", values: [3, 4, 6, 3, 4, 5, 4, 3, 4, 4, 5, 4] },
-  { key: "dispatch", label: "Диспетчеризация", color: "#7c3aed", values: [5, 5, 4, 6, 5, 5, 6, 5, 5, 6, 5, 5] },
-  { key: "office", label: "Офисный блок", color: "#0d9488", values: [2, 3, 2, 3, 2, 3, 2, 2, 3, 2, 2, 3] },
-  { key: "mgmt", label: "Менеджмент", color: "#475569", values: [4, 4, 4, 5, 4, 4, 5, 4, 4, 5, 4, 4] },
+  { key: "flight", label: "Flight operations", color: "#dc2626", values: [4, 3, 5, 4, 3, 6, 4, 5, 3, 8, 4, 5] },
+  { key: "ground", label: "Ground operations", color: "var(--risk-orange)", values: [5, 6, 4, 5, 6, 4, 5, 4, 6, 5, 5, 4] },
+  { key: "cabin", label: "Cabin crew", color: "#2563eb", values: [6, 5, 6, 7, 6, 5, 6, 6, 5, 7, 6, 6] },
+  { key: "maint", label: "Maintenance", color: "var(--accent)", values: [3, 4, 6, 3, 4, 5, 4, 3, 4, 4, 5, 4] },
+  { key: "dispatch", label: "Dispatch", color: "#7c3aed", values: [5, 5, 4, 6, 5, 5, 6, 5, 5, 6, 5, 5] },
+  { key: "office", label: "Office operations", color: "#0d9488", values: [2, 3, 2, 3, 2, 3, 2, 2, 3, 2, 2, 3] },
+  { key: "mgmt", label: "Management", color: "#475569", values: [4, 4, 4, 5, 4, 4, 5, 4, 4, 5, 4, 4] },
 ];
 
 function AnalyticsRadarChart() {
@@ -106,7 +109,7 @@ function AnalyticsRadarChart() {
           );
         })}
       </svg>
-      <p className="text-xs text-slate-500 mt-3 mb-2 text-center">Нажмите на подразделение, чтобы выделить или скрыть кривую:</p>
+      <p className="text-xs text-slate-500 mt-3 mb-2 text-center">Click a department to highlight or hide its curve:</p>
       <div className="flex flex-wrap justify-center gap-x-3 gap-y-2 text-xs">
         {ANALYTICS_RADAR_SERIES.map((s) => {
           const isSelected = selected.has(s.key);
@@ -135,34 +138,34 @@ const EVENTS_BY_YEAR = [252, 248, 241, 236];
 const FATALITIES_BY_YEAR = [248, 245, 238, 231];
 const GROUND_BY_YEAR = [18, 14, 12, 10];
 const BY_COUNTRY = [
-  { name: "США", count: 2095 },
-  { name: "Бразилия", count: 274 },
-  { name: "Канада", count: 226 },
-  { name: "Мексика", count: 128 },
-  { name: "Россия", count: 98 },
+  { name: "USA", count: 2095 },
+  { name: "Brazil", count: 274 },
+  { name: "Canada", count: 226 },
+  { name: "Mexico", count: 128 },
+  { name: "Russia", count: 98 },
 ];
 const BY_CONTINENT = [
-  { name: "Северная Америка", count: 2049 },
-  { name: "Европа", count: 525 },
-  { name: "Южная Америка", count: 525 },
-  { name: "Азия", count: 183 },
-  { name: "Африка", count: 168 },
+  { name: "North America", count: 2049 },
+  { name: "Europe", count: 525 },
+  { name: "South America", count: 525 },
+  { name: "Asia", count: 183 },
+  { name: "Africa", count: 168 },
 ];
 const BY_PHASE = [
-  { phase: "Наземная", count: 67 },
-  { phase: "Взлёт", count: 446 },
-  { phase: "Набор высоты", count: 242 },
-  { phase: "Маршрут", count: 966 },
-  { phase: "Заход", count: 380 },
-  { phase: "Посадка", count: 13 },
-  { phase: "Прочее", count: 124 },
+  { phase: "Ground", count: 67 },
+  { phase: "Takeoff", count: 446 },
+  { phase: "Climb", count: 242 },
+  { phase: "Cruise", count: 966 },
+  { phase: "Approach", count: 380 },
+  { phase: "Landing", count: 13 },
+  { phase: "Other", count: 124 },
 ];
 const BY_CATEGORY = [
-  { name: "Частные", count: 368 },
-  { name: "Неизвестно", count: 368 },
-  { name: "Обучение", count: 347 },
-  { name: "Нерегулярные", count: 309 },
-  { name: "Корпоративные", count: 185 },
+  { name: "Private", count: 368 },
+  { name: "Unknown", count: 368 },
+  { name: "Training", count: 347 },
+  { name: "Non-scheduled", count: 309 },
+  { name: "Corporate", count: 185 },
 ];
 const BY_ICAO = [
   { cat: "UNK", count: 459 },
@@ -175,9 +178,9 @@ const BY_ICAO = [
   { cat: "FUEL", count: 140 },
 ];
 const INCIDENTS = [
-  { date: "15.10.2023", type: "Cessna 208", country: "Франция", fatalities: 1, icao: "UNK" },
-  { date: "12.10.2023", type: "Piper PA-46", country: "США", fatalities: 2, icao: "LOC-I" },
-  { date: "08.10.2023", type: "Boeing 737", country: "Россия", fatalities: 0, icao: "RE" },
+  { date: "15.10.2023", type: "Cessna 208", country: "France", fatalities: 1, icao: "UNK" },
+  { date: "12.10.2023", type: "Piper PA-46", country: "USA", fatalities: 2, icao: "LOC-I" },
+  { date: "08.10.2023", type: "Boeing 737", country: "Russia", fatalities: 0, icao: "RE" },
 ];
 
 export default function AnalyticsPage() {
@@ -197,18 +200,18 @@ export default function AnalyticsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-bold text-slate-800">Аналитика</h1>
+      <h1 className="text-xl font-bold text-slate-800">Analytics</h1>
       <p className="text-slate-600 text-sm">
-        Анализ и отчётность по рискам человеческого фактора: события, фазы полёта, категории, карта рисков.
+        Human factors risk analytics and reporting: events, flight phases, categories, and risk mapping.
       </p>
 
-      {/* КПИ, затем строка: События по фазе полёта | Матрица рисков (низ матрицы = низ графика фазы), затем тренды */}
+      {/* KPIs, then row: events by flight phase | risk matrix, then trends */}
       <div className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <Card className="bg-white border-slate-200">
             <CardBody className="py-3 flex flex-col">
               <p className="text-xl font-bold text-slate-800">977</p>
-              <p className="text-xs font-medium text-slate-600">События на земле и в воздухе</p>
+              <p className="text-xs font-medium text-slate-600">Ground and flight events</p>
               <div className="flex items-end gap-1 h-[4.5rem] mt-1 shrink-0">
                 {EVENTS_BY_YEAR.map((v, i) => (
                   <div key={i} className="flex-1 flex flex-col items-center justify-end gap-0.5 min-w-0 h-full">
@@ -222,7 +225,7 @@ export default function AnalyticsPage() {
           <Card className="bg-white border-slate-200">
             <CardBody className="py-3 flex flex-col">
               <p className="text-xl font-bold text-slate-800">923</p>
-              <p className="text-xs font-medium text-slate-600">Инциденты на земле</p>
+              <p className="text-xs font-medium text-slate-600">Ground incidents</p>
               <div className="flex items-end gap-1 h-[4.5rem] mt-1 shrink-0">
                 {FATALITIES_BY_YEAR.map((v, i) => (
                   <div key={i} className="flex-1 flex flex-col items-center justify-end gap-0.5 min-w-0 h-full">
@@ -236,7 +239,7 @@ export default function AnalyticsPage() {
           <Card className="bg-white border-slate-200">
             <CardBody className="py-3 flex flex-col">
               <p className="text-xl font-bold text-slate-800">54</p>
-              <p className="text-xs font-medium text-slate-600">Инциденты в воздухе</p>
+              <p className="text-xs font-medium text-slate-600">In-flight incidents</p>
               <div className="flex items-end gap-1 h-[4.5rem] mt-1 shrink-0">
                 {GROUND_BY_YEAR.map((v, i) => (
                   <div key={i} className="flex-1 flex flex-col items-center justify-end gap-0.5 min-w-0 h-full">
@@ -249,11 +252,11 @@ export default function AnalyticsPage() {
           </Card>
         </div>
 
-        {/* Профессиональная надёжность (слева) | Матрица рисков (справа, половина экрана) */}
+        {/* Professional reliability (left) | risk matrix (right) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           <Card className="flex flex-col min-h-0">
             <CardHeader className="py-2 flex-shrink-0">
-              <h2 className="font-semibold text-slate-800 text-sm">Профессиональная надёжность: тренды</h2>
+              <h2 className="font-semibold text-slate-800 text-sm">Professional reliability: trends</h2>
             </CardHeader>
             <CardBody className="pt-0 flex-1 min-h-0">
               <ReliabilityTrendsChart />
@@ -261,7 +264,7 @@ export default function AnalyticsPage() {
           </Card>
           <Card className="flex flex-col">
             <CardHeader className="py-2">
-              <h2 className="font-semibold text-slate-800 text-sm">Матрица рисков</h2>
+              <h2 className="font-semibold text-slate-800 text-sm">Risk matrix</h2>
             </CardHeader>
             <CardBody className="pt-0 flex-1 flex flex-col min-h-0">
               <div className="flex-1 flex flex-col min-h-0">
@@ -271,21 +274,21 @@ export default function AnalyticsPage() {
           </Card>
         </div>
 
-        {/* Радар «Инциденты и причины» — под Профессиональной надёжностью, над Событиями по фазе полёта */}
+        {/* Radar "Incidents and causes" */}
         <Card>
           <CardHeader className="py-2">
-            <h2 className="font-semibold text-slate-800 text-sm">Радар «Инциденты и причины» по подразделениям</h2>
+            <h2 className="font-semibold text-slate-800 text-sm">Radar "Incidents and causes" by department</h2>
           </CardHeader>
           <CardBody className="pt-0">
             <AnalyticsRadarChart />
           </CardBody>
         </Card>
 
-        {/* События по фазе полёта (слева) | Пояснение к матрице рисков (справа) */}
+        {/* Events by flight phase (left) | risk matrix explanation (right) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
           <Card className="flex flex-col">
             <CardHeader className="py-2">
-              <h2 className="font-semibold text-slate-800 text-sm">События по фазе полёта</h2>
+              <h2 className="font-semibold text-slate-800 text-sm">Events by flight phase</h2>
             </CardHeader>
             <CardBody className="pt-0 pb-3">
               <div className="flex items-end gap-2" style={{ maxHeight: "140px" }}>
@@ -298,92 +301,92 @@ export default function AnalyticsPage() {
                 ))}
               </div>
               <div className="mt-4 pt-3 border-t border-slate-200">
-                <h3 className="text-xs font-semibold text-slate-700 mb-2">Причины и гипотезы по количеству событий по фазам</h3>
+                <h3 className="text-xs font-semibold text-slate-700 mb-2">Reasons and hypotheses by event count across phases</h3>
                 <ul className="space-y-2 text-[11px] text-slate-600">
-                  <li><strong className="text-slate-700">Наземная (67).</strong> Меньше событий за счёт контролируемой среды и времени на проверки. Гипотеза: рост возможен при дефиците персонала наземного обслуживания, нарушении процедур заправки/загрузки и передаче смены.</li>
-                  <li><strong className="text-slate-700">Взлёт (446).</strong> Высокая концентрация событий из‑за перехода от наземных к лётным процедурам, давления по времени и плотности операций. Гипотезы: усталость экипажа, ошибки в чек-листах, недопонимание с диспетчерской службой, отказы при разгоне/отрыве.</li>
-                  <li><strong className="text-slate-700">Набор высоты (242).</strong> Умеренный уровень: режим стабилизируется. Возможные причины: ошибки в навигации/эшелонировании, сбои связи с УВД, остаточный стресс после взлёта.</li>
-                  <li><strong className="text-slate-700">Маршрут (966).</strong> Наибольшее число событий — длительная фаза, накопление усталости, монотония, возможные технические и метеофакторы. Гипотезы: LOC-I, отклонения от маршрута, ошибки диспетчера, усталость, неверные решения в нестандартных ситуациях.</li>
-                  <li><strong className="text-slate-700">Заход (380).</strong> Второй пик: высокая рабочая нагрузка, точность захода, взаимодействие с землёй. Причины: давление времени, ошибки при чтении подходов, сбои коммуникации экипаж–УВД, погодные условия.</li>
-                  <li><strong className="text-slate-700">Посадка (13).</strong> Мало событий в выборке за счёт короткой длительности фазы и фокуса экипажа. Гипотеза: часть инцидентов классифицируется как «Заход» или «Прочее».</li>
-                  <li><strong className="text-slate-700">Прочее (124).</strong> События вне стандартных фаз (руление, ожидание, неклассифицированные). Гипотеза: улучшение классификации и учёта по фазам снизит долю «Прочее» и уточнит распределение.</li>
+                  <li><strong className="text-slate-700">Ground (67).</strong> Fewer events due to a controlled environment and enough time for checks. Hypothesis: numbers may rise with ground crew shortages, fueling/loading procedure violations, and weak shift handovers.</li>
+                  <li><strong className="text-slate-700">Takeoff (446).</strong> High event concentration due to the transition from ground to flight procedures, time pressure, and dense operations. Hypotheses: crew fatigue, checklist errors, dispatcher miscommunication, and acceleration/liftoff failures.</li>
+                  <li><strong className="text-slate-700">Climb (242).</strong> Moderate level as operations begin to stabilize. Possible causes: navigation/level assignment errors, ATC communication disruptions, and residual stress after takeoff.</li>
+                  <li><strong className="text-slate-700">Cruise (966).</strong> Highest event count because this is the longest phase with accumulated fatigue, monotony, and potential technical/weather factors. Hypotheses: LOC-I cases, route deviations, dispatcher errors, fatigue, and poor decisions in non-standard situations.</li>
+                  <li><strong className="text-slate-700">Approach (380).</strong> Second peak driven by high workload, approach precision demands, and ground coordination. Causes: time pressure, procedure-reading errors, crew-ATC communication issues, and weather conditions.</li>
+                  <li><strong className="text-slate-700">Landing (13).</strong> Few events in the sample due to short phase duration and strong crew focus. Hypothesis: some incidents are classified under "Approach" or "Other."</li>
+                  <li><strong className="text-slate-700">Other (124).</strong> Events outside standard phases (taxi, holding, unclassified). Hypothesis: better phase classification and reporting will reduce the "Other" share and improve distribution accuracy.</li>
                 </ul>
               </div>
             </CardBody>
           </Card>
           <Card className="flex flex-col">
             <CardHeader className="py-2">
-              <h2 className="font-semibold text-slate-800 text-sm">Пояснение к матрице рисков</h2>
+              <h2 className="font-semibold text-slate-800 text-sm">Risk matrix explanation</h2>
             </CardHeader>
             <CardBody className="pt-0">
               <div className="text-[11px] text-slate-600 space-y-2">
-                <p><strong className="text-slate-700">Ось I (вертикаль)</strong> — влияние/тяжесть последствий риска (1 — минимальное, 5 — критическое). <strong className="text-slate-700">Ось L (горизонталь)</strong> — вероятность (1–5). Число в ячейке — количество реализовавшихся рисков в данной ячейке (I×L). Цвет ячейки — по уровню риска (1–25); красная зона требует немедленного внимания.</p>
-                <p><strong className="text-slate-700">Цвета</strong> — от светлых (низкий риск) к тёмно-зелёным и красным (высокий). Красная зона (16–25) требует немедленного внимания.</p>
-                <p><strong className="text-slate-700">Связь с данными по сайту.</strong> Квадраты 1–5 (левый нижний угол) соответствуют низкой тяжести и вероятности — например рутинные сбои в офисном блоке или единичные отклонения. Ячейки 6–12 (средняя зона) — типичные риски человеческого фактора по подразделениям: усталость и нехватка персонала в диспетчерских службах (см. Реестр рисков), сбои коммуникации между службами, ошибки при вводе данных в системах планирования. Оранжевые и высокие зелёные (12–15) — риски наземного обслуживания и летной службы (квалификация, передача смены, давление на сокращение времени). Квадраты 16–25 (правый верхний угол) — критические комбинации «высокая вероятность × тяжёлые последствия»: нехватка персонала УВД, усталость экипажа и диспетчеров, нарушение процедур при заправке, неверные решения в нестандартных ситуациях. Эти же направления отражены в Мониторе (показатели HF по подразделениям), в трендах проф. надёжности (летная служба, наземное обслуживание, диспетчерские службы, офисный блок) и в разделе RCA при анализе инцидентов.</p>
+                <p><strong className="text-slate-700">I-axis (vertical)</strong> shows impact/severity of consequences (1 = minimal, 5 = critical). <strong className="text-slate-700">L-axis (horizontal)</strong> shows probability (1-5). The number in each cell is the count of realized risks in that cell (I x L). Cell color represents risk level (1-25); the red zone requires immediate attention.</p>
+                <p><strong className="text-slate-700">Color scale</strong> runs from light shades (low risk) to dark green and red (high risk). The red zone (16-25) requires immediate attention.</p>
+                <p><strong className="text-slate-700">How this ties to platform data.</strong> Cells 1-5 (bottom-left) represent low severity and low probability, such as routine office disruptions or isolated deviations. Cells 6-12 (middle zone) represent typical human-factor risks by department: fatigue and staffing shortages in dispatch services (see Risk Register), cross-team communication failures, and data-entry errors in planning systems. Orange and high-green cells (12-15) mostly reflect ground operations and flight operations risks (qualification gaps, weak shift handovers, time-pressure shortcuts). Cells 16-25 (top-right) represent critical combinations of high probability and severe consequences: ATC staffing shortages, crew/dispatcher fatigue, fueling procedure violations, and poor decisions in non-standard scenarios. These same vectors are reflected in the Monitor (HF indicators by department), in professional reliability trends (flight, ground, dispatch, office operations), and in incident RCA analysis.</p>
               </div>
             </CardBody>
           </Card>
         </div>
 
-        {/* Пояснения к радару «Инциденты и причины» — после пояснений к матрице рисков */}
+        {/* Radar "Incidents and causes" explanation */}
         <Card>
           <CardHeader className="py-2">
-            <h2 className="font-semibold text-slate-800 text-sm">Пояснения к радару «Инциденты и причины» по подразделениям</h2>
+            <h2 className="font-semibold text-slate-800 text-sm">Radar "Incidents and causes" explanation by department</h2>
           </CardHeader>
           <CardBody className="pt-0">
             <div className="text-[11px] text-slate-600 space-y-2">
-              <p><strong className="text-slate-700">Назначение радара.</strong> График показывает оценки по 12 факторам человеческого фактора (невнимательность, недостаток знаний, стресс, усталость и др.) для семи подразделений. По оси от центра до края — шкала 0–10: чем дальше точка от центра, тем выше проявление фактора. Кривые можно включать и отключать по клику на легенде.</p>
-              <p><strong className="text-slate-700">Подразделения.</strong> <strong className="text-slate-700">Летная служба</strong> — показатели не более 6 по всем факторам, кроме «Усталость» (допустимо до 8). <strong className="text-slate-700">Наземное обслуживание</strong> и <strong className="text-slate-700">Бортпроводники</strong> — средние и повышенные значения в своих диапазонах. <strong className="text-slate-700">Техническое обслуживание</strong>, <strong className="text-slate-700">Диспетчеризация</strong>, <strong className="text-slate-700">Офисный блок</strong>, <strong className="text-slate-700">Менеджмент</strong> — распределены по разным диапазонам для сравнения.</p>
-              <p><strong className="text-slate-700">Использование.</strong> Сопоставление кривых помогает выявить подразделения с высокими значениями по усталости, стрессу или недопониманию и приоритизировать меры (обучение, режим труда и отдыха, коммуникации). Данные согласованы с Реестром рисков и трендами проф. надёжности в разделе CoPilot (ассистент) сотрудника.</p>
+              <p><strong className="text-slate-700">Radar purpose.</strong> The chart shows scores for 12 human-factor drivers (inattention, lack of knowledge, stress, fatigue, etc.) across seven departments. The scale from center to edge is 0-10: the farther a point is from center, the stronger the factor. Curves can be toggled on/off by clicking the legend.</p>
+              <p><strong className="text-slate-700">Departments.</strong> <strong className="text-slate-700">Flight operations</strong> stays at 6 or below across all factors except <strong className="text-slate-700">Fatigue</strong> (allowed up to 8). <strong className="text-slate-700">Ground operations</strong> and <strong className="text-slate-700">Cabin crew</strong> show medium to elevated values in their ranges. <strong className="text-slate-700">Maintenance</strong>, <strong className="text-slate-700">Dispatch</strong>, <strong className="text-slate-700">Office operations</strong>, and <strong className="text-slate-700">Management</strong> use different ranges for comparison.</p>
+              <p><strong className="text-slate-700">How to use it.</strong> Comparing curves helps identify departments with high fatigue, stress, or miscommunication signals and prioritize interventions (training, work-rest balance, communication workflows). The data aligns with the Risk Register and professional reliability trends in the employee CoPilot assistant section.</p>
             </div>
           </CardBody>
         </Card>
       </div>
 
-      {/* Фильтры */}
+      {/* Filters */}
       <Card>
         <CardHeader>
-          <h2 className="font-semibold text-slate-800 text-sm">Фильтры</h2>
+          <h2 className="font-semibold text-slate-800 text-sm">Filters</h2>
         </CardHeader>
         <CardBody className="pt-0">
           <div className="flex flex-wrap gap-6">
             <div>
-              <p className="text-xs text-slate-500 mb-1">Тип ВС</p>
+              <p className="text-xs text-slate-500 mb-1">Aircraft type</p>
               <select className="border border-slate-300 rounded px-2 py-1 text-sm">
-                <option>Все</option>
-                <option>Реактивный</option>
-                <option>Поршневой</option>
-                <option>Турбовинтовой</option>
+                <option>All</option>
+                <option>Jet</option>
+                <option>Piston</option>
+                <option>Turboprop</option>
               </select>
             </div>
             <div className="flex gap-4">
               <label className="flex items-center gap-1 text-sm text-slate-700">
                 <input type="checkbox" checked={fatal} onChange={(e) => setFatal(e.target.checked)} className="rounded" />
-                С летальным исходом
+                Fatal
               </label>
               <label className="flex items-center gap-1 text-sm text-slate-700">
                 <input type="checkbox" checked={nonFatal} onChange={(e) => setNonFatal(e.target.checked)} className="rounded" />
-                Без летального исхода
+                Non-fatal
               </label>
             </div>
             <div className="flex gap-4">
               <label className="flex items-center gap-1 text-sm text-slate-700">
                 <input type="checkbox" checked={land} onChange={(e) => setLand(e.target.checked)} className="rounded" />
-                На суше
+                On land
               </label>
               <label className="flex items-center gap-1 text-sm text-slate-700">
                 <input type="checkbox" checked={water} onChange={(e) => setWater(e.target.checked)} className="rounded" />
-                На воде
+                On water
               </label>
             </div>
             <div className="flex gap-4">
               <label className="flex items-center gap-1 text-sm text-slate-700">
                 <input type="checkbox" defaultChecked className="rounded" />
-                Самолёт
+                Airplane
               </label>
               <label className="flex items-center gap-1 text-sm text-slate-700">
                 <input type="checkbox" defaultChecked className="rounded" />
-                Вертолёт
+                Helicopter
               </label>
             </div>
           </div>
@@ -393,7 +396,7 @@ export default function AnalyticsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
-            <h2 className="font-semibold text-slate-800 text-sm">По стране происхождения</h2>
+            <h2 className="font-semibold text-slate-800 text-sm">By country of origin</h2>
           </CardHeader>
           <CardBody className="pt-0 max-h-48 overflow-y-auto">
             <ul className="space-y-1 text-sm">
@@ -408,7 +411,7 @@ export default function AnalyticsPage() {
         </Card>
         <Card>
           <CardHeader>
-            <h2 className="font-semibold text-slate-800 text-sm">По континенту</h2>
+            <h2 className="font-semibold text-slate-800 text-sm">By continent</h2>
           </CardHeader>
           <CardBody className="pt-0 max-h-48 overflow-y-auto">
             <ul className="space-y-1 text-sm">
@@ -426,7 +429,7 @@ export default function AnalyticsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
-            <h2 className="font-semibold text-slate-800 text-sm">По категории</h2>
+            <h2 className="font-semibold text-slate-800 text-sm">By category</h2>
           </CardHeader>
           <CardBody className="pt-0">
             <ul className="space-y-2 text-sm">
@@ -441,7 +444,7 @@ export default function AnalyticsPage() {
         </Card>
         <Card>
           <CardHeader>
-            <h2 className="font-semibold text-slate-800 text-sm">По категории ИКАО</h2>
+            <h2 className="font-semibold text-slate-800 text-sm">By ICAO category</h2>
           </CardHeader>
           <CardBody className="pt-0">
             <ul className="space-y-2 text-sm">
@@ -456,20 +459,20 @@ export default function AnalyticsPage() {
         </Card>
       </div>
 
-      {/* Таблица инцидентов */}
+      {/* Incident table */}
       <Card>
         <CardHeader>
-          <h2 className="font-semibold text-slate-800 text-sm">Список инцидентов</h2>
+          <h2 className="font-semibold text-slate-800 text-sm">Incident list</h2>
         </CardHeader>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50">
-                <th className="text-left p-2 font-medium text-slate-700">Дата</th>
-                <th className="text-left p-2 font-medium text-slate-700">Тип</th>
-                <th className="text-left p-2 font-medium text-slate-700">Страна</th>
-                <th className="text-left p-2 font-medium text-slate-700">Погибшие</th>
-                <th className="text-left p-2 font-medium text-slate-700">ИКАО</th>
+                <th className="text-left p-2 font-medium text-slate-700">Date</th>
+                <th className="text-left p-2 font-medium text-slate-700">Type</th>
+                <th className="text-left p-2 font-medium text-slate-700">Country</th>
+                <th className="text-left p-2 font-medium text-slate-700">Fatalities</th>
+                <th className="text-left p-2 font-medium text-slate-700">ICAO</th>
               </tr>
             </thead>
             <tbody>
@@ -486,22 +489,22 @@ export default function AnalyticsPage() {
           </table>
         </div>
         <CardBody className="border-t border-slate-200 pt-2">
-          <p className="text-xs text-slate-500">Всего погибших: 2317 (сводка)</p>
+          <p className="text-xs text-slate-500">Total fatalities: 2317 (summary)</p>
         </CardBody>
       </Card>
 
-      {/* Рекомендации */}
+      {/* Recommendations */}
       <Card className="border-l-4 border-l-[var(--accent)]">
         <CardHeader>
-          <h2 className="font-semibold text-slate-800 text-sm">Рекомендации по разделу Аналитика</h2>
+          <h2 className="font-semibold text-slate-800 text-sm">Recommendations for the Analytics section</h2>
         </CardHeader>
         <CardBody className="pt-0">
           <ul className="text-sm text-slate-700 space-y-2">
-            <li>• <strong>Карта происшествий:</strong> добавить интерактивную карту мира с плотностью инцидентов по регионам.</li>
-            <li>• <strong>Распределение рисков по группам:</strong> точечная диаграмма «группы персонала × время» с типами (ошибки, нарушения, неверные решения) для приоритизации мер по человеческому фактору.</li>
-            <li>• <strong>Опубликован ли итоговый отчёт:</strong> столбчатая диаграмма по годам (да/нет) для отслеживания прозрачности отчётности.</li>
-            <li>• <strong>Экспорт:</strong> выгрузка в Excel/PDF и настройка алертов по порогам (события, погибшие, категория ИКАО).</li>
-            <li>• <strong>Связь с RCA:</strong> переход к анализу причин по клику на строку инцидента или категорию.</li>
+            <li>- <strong>Incident map:</strong> add an interactive world map with regional incident density.</li>
+            <li>- <strong>Risk distribution by group:</strong> add a scatter chart for "staff group x time" with event types (errors, violations, poor decisions) to prioritize human-factor actions.</li>
+            <li>- <strong>Final report status:</strong> add a year-by-year bar chart (published/not published) to track reporting transparency.</li>
+            <li>- <strong>Export:</strong> support Excel/PDF export and threshold-based alerts (events, fatalities, ICAO category).</li>
+            <li>- <strong>RCA linkage:</strong> enable drill-down to root-cause analysis by clicking an incident row or category.</li>
           </ul>
         </CardBody>
       </Card>

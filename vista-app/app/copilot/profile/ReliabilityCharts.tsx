@@ -5,256 +5,256 @@ import Link from "next/link";
 import Button from "@/components/ui/Button";
 
 const RADAR_LABELS = [
-  "Невнимательность",
-  "Недостаток знаний",
-  "Недостаток ресурсов",
-  "Стресс",
-  "Пробел в командном взаимодействии",
-  "Самонадеянность",
-  "Привычка/Автоматизм",
-  "Недооценка ситуации",
-  "Давление со стороны",
-  "Усталость",
-  "Недопонимание",
-  "Физиологические факторы",
+  "Inattention",
+  "Knowledge gap",
+  "Resource shortage",
+  "Stress",
+  "Crew coordination gap",
+  "Overconfidence",
+  "Habit/automation bias",
+  "Situational underestimation",
+  "External pressure",
+  "Fatigue",
+  "Miscommunication",
+  "Physiological factors",
 ];
 
-// Значения 0–10 по 12 направлениям: красная до 4, оранжевая до 6, синяя до 8
+// Values 0-10 across 12 dimensions: red up to 4, orange up to 6, blue up to 8
 const radarRed = [2, 1, 3, 2, 1, 3, 2, 2, 1, 3, 2, 2];
 const radarOrange = [4, 5, 3, 4, 5, 4, 5, 4, 3, 5, 4, 5];
 const radarBlue = [6, 7, 5, 6, 7, 6, 7, 6, 5, 7, 6, 7];
 
-// Тренд за 7 лет 4 мес: высокая → спад → выравнивание → плато → спад
+// 7 years 4 months trend: high -> decline -> recovery -> plateau -> decline
 const trendYears = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
 const trendValues = [7.5, 6.5, 6, 7, 7, 7, 6.5, 5.5];
 
-// Обучение: % успешности по программам, сертификация, допуски
+// Training: success rates by programs, certification, approvals
 const trainingData = [
-  { label: "Тип ВС B-777", value: 98 },
+  { label: "B-777 Type", value: 98 },
   { label: "CRM", value: 100 },
   { label: "MCC", value: 95 },
-  { label: "Сертификация ATPL", value: 92 },
-  { label: "ВЛЭК 1 кл.", value: 100 },
-  { label: "Англ. ИКАО 4", value: 88 },
-  { label: "Допуск ИПП", value: 94 },
-  { label: "Опасные грузы", value: 96 },
+  { label: "ATPL Certification", value: 92 },
+  { label: "Class 1 Medical", value: 100 },
+  { label: "ICAO English 4", value: 88 },
+  { label: "IFR Approval", value: 94 },
+  { label: "Dangerous Goods", value: 96 },
 ];
 
-// Периоды работы второго пилота B777
+// B-777 first officer operating phases
 type AudioPeriod =
-  | "Брифинг"
-  | "Подготовка кабины"
-  | "Взлёт"
-  | "Набор высоты"
-  | "Посадка"
-  | "Завершение рейса / чек-лист"
-  | "Дебрифинг"
-  | "Тренажёр"
-  | "Тренинг по обучению";
+  | "Briefing"
+  | "Cockpit preparation"
+  | "Takeoff"
+  | "Climb"
+  | "Landing"
+  | "End-of-flight / checklist"
+  | "Debriefing"
+  | "Simulator"
+  | "Training session";
 
 export type AudioAnomalyDetails = {
-  deviationType: "Построение предложений" | "Интонации" | "Скорость речи";
+  deviationType: "Sentence structure" | "Intonation" | "Speech rate";
   period: AudioPeriod;
   hypotheses: string[];
   comparisonData: string[];
   recommendations: string[];
 };
 
-// Детали по каждой аномалии (индекс = позиция в сетке)
+// Details for each anomaly (index = grid position)
 const audioAnomalyDetails: Record<number, AudioAnomalyDetails> = {
   3: {
-    deviationType: "Интонации",
-    period: "Подготовка кабины",
+    deviationType: "Intonation",
+    period: "Cockpit preparation",
     hypotheses: [
-      "Накануне — ночной рейс (прилёт 03:45), сон 4.5 ч.",
-      "Снижение тонуса голоса, монотонность — возможная связь с усталостью",
-      "Показатель «Усталость» по психотестированию: 6.2/10 (выше нормы)",
+      "Previous duty was a night flight (arrival 03:45), with only 4.5 hours of sleep.",
+      "Lower voice energy and monotone delivery suggest fatigue impact.",
+      "Psychometric fatigue score: 6.2/10 (above norm).",
     ],
     comparisonData: [
-      "Базовая запись того же периода 2 недели назад — норма",
-      "Сравнение с типовым паттерном при достаточном отдыхе (>7 ч сна)",
-      "Нагрузка при получении допуска: 12 рейсов за 14 дней",
+      "Baseline recording from the same phase two weeks earlier was normal.",
+      "Compared with the standard pattern after sufficient rest (>7h sleep).",
+      "Recent workload before approval: 12 flights in 14 days.",
     ],
     recommendations: [
-      "Увеличить межрейсовый отдых после ночных секторов",
-      "Краткий чек-лист перед подготовкой кабины — восстановление фокуса",
-      "При повторении — консультация по режиму сна и усталости",
+      "Increase turnaround rest after night sectors.",
+      "Use a short pre-cockpit checklist to restore focus.",
+      "If repeated, schedule a fatigue and sleep-regimen consultation.",
     ],
   },
   8: {
-    deviationType: "Построение предложений",
-    period: "Набор высоты",
+    deviationType: "Sentence structure",
+    period: "Climb",
     hypotheses: [
-      "Маленький перерыв между рейсами (8 ч) — недостаточное восстановление",
-      "Фрагментированная речь, пропуски в стандартных фразах",
-      "Связь с нагрузкой: 3 ночных рейса подряд в предыдущие сутки",
+      "Short gap between flights (8h) likely caused incomplete recovery.",
+      "Fragmented speech with omitted standard phrase elements.",
+      "Pattern aligns with prior workload: 3 consecutive night flights.",
     ],
     comparisonData: [
-      "Показатели психологического тестирования: внимание 5.8/10",
-      "Сравнение с CRM-протоколом «Читай- backs» — отклонение от эталона",
-      "Данные планирования: перерыв 8 ч между DHD и следующим рейсом",
+      "Psychometric attention score: 5.8/10.",
+      "CRM read-back protocol comparison shows non-standard phrasing.",
+      "Planning data confirms an 8-hour break between DHD and next flight.",
     ],
     recommendations: [
-      "Напомнить о достаточном межрейсовом отдыхе (min 12 ч для ночных)",
-      "Повторение CRM-модуля по коммуникации в критических фазах",
-      "Рассмотреть ротацию при накопленной нагрузке",
+      "Reinforce adequate between-flight rest (minimum 12h for night duty).",
+      "Repeat CRM communication module for critical flight phases.",
+      "Consider rotation when cumulative fatigue is high.",
     ],
   },
   13: {
-    deviationType: "Интонации",
-    period: "Посадка",
+    deviationType: "Intonation",
+    period: "Landing",
     hypotheses: [
-      "Перед сессией — прохождение медкомиссии (стресс-фактор)",
-      "Повышенная напряжённость в голосе, учащение пауз",
-      "Период совпал с истечением допуска и процедурой продления",
+      "Medical check completed before session (possible stress trigger).",
+      "Increased vocal tension and more frequent pauses.",
+      "Timing coincided with approval expiry and renewal process.",
     ],
     comparisonData: [
-      "Сравнение с записями посадок в стабильный период — норма",
-      "Нагрузка при получении допуска: подготовка к проверке, медосмотр",
-      "Психотестирование: стресс 5.5/10 за неделю до сессии",
+      "Landing recordings from stable periods are normal.",
+      "Approval workload included check preparation and medical review.",
+      "Psychometric stress level one week before session: 5.5/10.",
     ],
     recommendations: [
-      "Избегать планирования критических фаз сразу после медкомиссии",
-      "Краткий брифинг с КВС при известных стресс-факторах",
-      "При необходимости — разбор с психологом по управлению стрессом",
+      "Avoid assigning critical phases immediately after medical checks.",
+      "Run a short captain briefing when stress factors are known.",
+      "If needed, review stress-management techniques with a psychologist.",
     ],
   },
   20: {
-    deviationType: "Построение предложений",
-    period: "Взлёт",
+    deviationType: "Sentence structure",
+    period: "Takeoff",
     hypotheses: [
-      "Сжатый временной интервал между брифингом и вылетом",
-      "Фрагментированные доклады при выполнении взлётного чек-листа",
-      "Показатель «Недооценка ситуации» по радару: 4.2/10",
+      "Compressed timeline between briefing and departure.",
+      "Fragmented callouts during takeoff checklist execution.",
+      "Radar metric for situational underestimation: 4.2/10.",
     ],
     comparisonData: [
-      "Сравнение с эталонными записями взлёта — отклонение в структуре фраз",
-      "Перерыв между рейсами: 10 ч (ночной сектор перед этим)",
-      "Психотестирование: внимание 6.1/10",
+      "Reference takeoff recordings show phrase-structure deviation.",
+      "Rest break between flights: 10h (following a night sector).",
+      "Psychometric attention score: 6.1/10.",
     ],
     recommendations: [
-      "Заложить буферное время между брифингом и вылетом при ночных секторах",
-      "Повторение процедур взлётного чек-листа с акцентом на чёткость докладов",
-      "При повторении — разбор с инструктором",
+      "Add schedule buffer between briefing and departure after night sectors.",
+      "Repeat takeoff checklist procedures with emphasis on clear callouts.",
+      "If repeated, conduct a focused review with an instructor.",
     ],
   },
   21: {
-    deviationType: "Скорость речи",
-    period: "Набор высоты",
+    deviationType: "Speech rate",
+    period: "Climb",
     hypotheses: [
-      "Ускоренный темп речи (≈180 сл/мин при норме 120–140) — возможная реакция на повышение рабочей нагрузки при переходе в крейсер",
-      "Накануне — короткий перерыв между рейсами (9 ч), сон 5 ч — связь с усталостью и компенсаторным «торопливым» темпом",
-      "Показатель «Стресс» по психотестированию: 5.4/10; нагрузка при получении допуска: 4 проверки за 2 месяца",
+      "Speech tempo accelerated (~180 wpm vs 120-140 norm), likely due to increased workload during climb.",
+      "Short prior rest (9h break, 5h sleep) indicates fatigue-linked compensatory haste.",
+      "Psychometric stress score: 5.4/10; approval workload was 4 checks in 2 months.",
     ],
     comparisonData: [
-      "Сравнение с эталонной скоростью речи для фаз набора высоты (120–140 сл/мин) — превышение на 28%",
-      "Базовая запись того же периода при достаточном отдыхе — норма",
-      "Медицинский осмотр пройден за 3 дня до сессии — без замечаний; связь с адаптацией после медкомиссии",
+      "Compared with climb-phase reference speech rate (120-140 wpm), exceeds norm by 28%.",
+      "Baseline recording from same phase with proper rest is normal.",
+      "Medical exam 3 days before session had no findings; possible adaptation factor.",
     ],
     recommendations: [
-      "Тренировка осознанного темпа речи в критических фазах (набор, заход) — напоминание «говори медленнее» в брифинге",
-      "Увеличить межрейсовый отдых при накопленной нагрузке и после медкомиссии",
-      "При повторении — разбор с инструктором и при необходимости консультация по техникам саморегуляции",
+      "Train conscious speech pacing in critical phases (climb/approach), with a 'slow down speech' briefing cue.",
+      "Increase between-flight rest under cumulative load and after medical checks.",
+      "If repeated, review with an instructor and consider self-regulation coaching.",
     ],
   },
   26: {
-    deviationType: "Интонации",
-    period: "Брифинг",
+    deviationType: "Intonation",
+    period: "Briefing",
     hypotheses: [
-      "Ранний вылет (06:15) — возможный недостаток сна",
-      "Сниженная энергетика голоса в начале брифинга",
-      "Сравнение с дневными брифингами — выраженное отличие",
+      "Early departure (06:15) may indicate insufficient sleep.",
+      "Reduced vocal energy at briefing start.",
+      "Clear contrast versus daytime briefing recordings.",
     ],
     comparisonData: [
-      "Запись брифинга при вылете 14:00 — норма",
-      "Фактический сон: 5.5 ч (по данным приложения)",
-      "Психотестирование: усталость 5.9/10",
+      "Briefing recording for a 14:00 departure is normal.",
+      "Actual sleep: 5.5h (from app data).",
+      "Psychometric fatigue score: 5.9/10.",
     ],
     recommendations: [
-      "Рекомендовать ранний отбой при ранних вылетах",
-      "Краткая «разминка» коммуникации перед брифингом",
-      "При систематических отклонениях — оценка режима сна",
+      "Recommend earlier sleep before early departures.",
+      "Use a short communication warm-up before briefing.",
+      "If systematic, assess the sleep regimen in detail.",
     ],
   },
   32: {
-    deviationType: "Построение предложений",
-    period: "Завершение рейса / чек-лист",
+    deviationType: "Sentence structure",
+    period: "End-of-flight / checklist",
     hypotheses: [
-      "Третий сектор за день — накопленная усталость",
-      "Пропуски в стандартных фразах чек-листа после посадки",
-      "Связь с длительностью смены: 11 ч 40 мин",
+      "Third sector of the day indicates cumulative fatigue.",
+      "Omissions in standard post-landing checklist phrases.",
+      "Likely linked to long duty length: 11h 40m.",
     ],
     comparisonData: [
-      "Сравнение с первым сектором того же дня — норма",
-      "Данные по нагрузке: 3 сектора, 2 промежуточных посадки",
-      "Психотестирование: усталость 6.5/10",
+      "First sector on same day was within normal pattern.",
+      "Workload data: 3 sectors with 2 intermediate landings.",
+      "Psychometric fatigue score: 6.5/10.",
     ],
     recommendations: [
-      "Усилить взаимный контроль в чек-листе при многосекторных сменах",
-      "Использовать письменный чек-лист для минимизации пропусков",
-      "При планировании — учитывать накопленную нагрузку к концу смены",
+      "Increase cross-check discipline on multi-sector duty days.",
+      "Use written checklist support to minimize omissions.",
+      "Account for cumulative load during end-of-shift planning.",
     ],
   },
   33: {
-    deviationType: "Построение предложений",
-    period: "Посадка",
+    deviationType: "Sentence structure",
+    period: "Landing",
     hypotheses: [
-      "Второй сектор, короткий перерыв между рейсами (55 мин) — неполное восстановление фокуса",
-      "Неточности в докладе при заходе, пропуск одного пункта в чек-листе",
-      "Показатель «Внимание» по психотестированию: 5.6/10",
+      "Second sector with short turnaround (55 min) likely reduced focus recovery.",
+      "Approach report had inaccuracies and one checklist omission.",
+      "Psychometric attention score: 5.6/10.",
     ],
     comparisonData: [
-      "Сравнение с эталонной последовательностью докладов при заходе — отклонение",
-      "Данные планирования: 2 рейса в тот день, перерыв 55 мин",
-      "Медицинский осмотр пройден за неделю — без замечаний",
+      "Reference approach callout sequence shows deviation.",
+      "Planning data: 2 flights that day with a 55-minute break.",
+      "Medical exam one week earlier showed no remarks.",
     ],
     recommendations: [
-      "Увеличить минимальный перерыв между секторами при многорейсовых сменах",
-      "Повторение процедур доклада при заходе — чек-лист по памяти",
-      "При повторении — разбор с КВС по взаимному контролю в критических фазах",
+      "Increase minimum sector turnaround on multi-flight shifts.",
+      "Repeat approach callout procedures with memory checklist drills.",
+      "If repeated, debrief with captain on mutual control in critical phases.",
     ],
   },
   35: {
-    deviationType: "Интонации",
-    period: "Дебрифинг",
+    deviationType: "Intonation",
+    period: "Debriefing",
     hypotheses: [
-      "Конец смены с тремя секторами — накопленная усталость к вечеру",
-      "Снижение модуляции голоса, «плоская» интонация при обсуждении полёта",
-      "Перерыв между вторым и третьим сектором — 1 ч 20 мин (сжатый график)",
+      "End of a 3-sector duty day suggests evening fatigue accumulation.",
+      "Reduced voice modulation and flatter intonation in debrief discussion.",
+      "Break between second and third sector was only 1h 20m (compressed schedule).",
     ],
     comparisonData: [
-      "Сравнение с дебрифингами после 1–2 секторов — норма",
-      "Длительность смены: 10 ч 50 мин, прилёт 22:35",
-      "Психотестирование: усталость 6.3/10 в конце дня",
+      "Debriefs after 1-2 sectors are normally stable.",
+      "Duty duration: 10h 50m, arrival at 22:35.",
+      "Psychometric fatigue at end of day: 6.3/10.",
     ],
     recommendations: [
-      "Учитывать многосекторность при планировании качества дебрифинга",
-      "Краткий структурированный чек-лист для вечернего разбора",
-      "При повторении — пересмотр распределения секторов в смене",
+      "Consider multi-sector load when planning debrief quality.",
+      "Use a short structured checklist for late-evening debriefs.",
+      "If repeated, revisit sector allocation within the duty day.",
     ],
   },
   40: {
-    deviationType: "Интонации",
-    period: "Тренинг по обучению",
+    deviationType: "Intonation",
+    period: "Training session",
     hypotheses: [
-      "Отработка нового модуля CRM — адаптация к материалу",
-      "Повышенная осторожность в формулировках, неуверенность в интонации",
-      "Первый раз в роли стажёра на тренинге",
+      "New CRM module practice phase, still adapting to content.",
+      "Cautious phrasing and uncertain intonation pattern.",
+      "First session as trainee in this role.",
     ],
     comparisonData: [
-      "Сравнение с записями опытных инструкторов — типичный паттерн новичка",
-      "Оценка тренера: «требуется практика презентации»",
-      "Психотестирование: стресс 5.2/10 (новая роль)",
+      "Compared with experienced instructor recordings, this matches a novice pattern.",
+      "Trainer assessment: 'presentation practice required.'",
+      "Psychometric stress level: 5.2/10 (new role adaptation).",
     ],
     recommendations: [
-      "Дополнительные сессии по презентации и ведению брифингов",
-      "Парная работа с опытным инструктором на тренингах",
-      "Обратная связь после каждого тренинга — накопление опыта",
+      "Add extra sessions on presentation and briefing facilitation.",
+      "Pair with an experienced instructor during training blocks.",
+      "Collect structured feedback after each session to build experience.",
     ],
   },
 };
 
-// Аудио: состояние по записям — норма (true) / аномалия (false) по сессиям
+// Audio recording status: normal (true) / anomaly (false) by session
 const audioSessions = [
   true, true, true, false, true, true, true, true, false, true, true, true,
   true, false, true, true, true, true, true, true, false, false, true, true,
@@ -288,7 +288,7 @@ export function RadarChart() {
   return (
     <div className="overflow-x-auto">
       <svg viewBox={`0 0 ${size} ${size}`} className="w-full max-w-[400px] mx-auto" style={{ minWidth: 320 }}>
-        {/* Сетка: 5 колец (0, 2, 4, 6, 8, 10) */}
+        {/* Grid: 5 rings (0, 2, 4, 6, 8, 10) */}
         {[0, 2, 4, 6, 8, 10].map((v) => {
           const r = (v / scale) * maxR;
           return (
@@ -303,7 +303,7 @@ export function RadarChart() {
             />
           );
         })}
-        {/* 12 осей */}
+        {/* 12 axes */}
         {RADAR_LABELS.map((_, i) => {
           const angle = (i * 360) / 12;
           const end = polarToXY(cx, cy, maxR, angle);
@@ -319,7 +319,7 @@ export function RadarChart() {
             />
           );
         })}
-        {/* Подписи направлений (снаружи) */}
+        {/* Axis labels */}
         {RADAR_LABELS.map((label, i) => {
           const angle = (i * 360) / 12;
           const r = maxR + 28;
@@ -338,7 +338,7 @@ export function RadarChart() {
             </text>
           );
         })}
-        {/* Три кривые */}
+        {/* Three curves */}
         <path
           d={radarPath(radarRed, cx, cy, maxR, scale)}
           fill="none"
@@ -362,9 +362,9 @@ export function RadarChart() {
         />
       </svg>
       <div className="flex flex-wrap justify-center gap-4 mt-2 text-xs">
-        <span className="flex items-center gap-1"><span className="w-3 h-0.5 bg-red-600 rounded" /> Ошибки, нарушения, серьёзные отклонения</span>
-        <span className="flex items-center gap-1"><span className="w-3 h-0.5 rounded" style={{ background: "var(--risk-orange)" }} /> Дневные рейсы</span>
-        <span className="flex items-center gap-1"><span className="w-3 h-0.5 bg-blue-600 rounded" /> Ночные рейсы</span>
+        <span className="flex items-center gap-1"><span className="w-3 h-0.5 bg-red-600 rounded" /> Errors, violations, and severe deviations</span>
+        <span className="flex items-center gap-1"><span className="w-3 h-0.5 rounded" style={{ background: "var(--risk-orange)" }} /> Day flights</span>
+        <span className="flex items-center gap-1"><span className="w-3 h-0.5 bg-blue-600 rounded" /> Night flights</span>
       </div>
     </div>
   );
@@ -391,7 +391,7 @@ export function TrendChart() {
   return (
     <div className="overflow-x-auto">
       <svg viewBox={`0 0 ${width} ${height}`} className="w-full" style={{ minWidth: 300 }}>
-        {/* Зона оптимального порога 4–8 */}
+        {/* Optimal threshold zone 4-8 */}
         <rect
           x={padding.left}
           y={zoneY1}
@@ -400,7 +400,7 @@ export function TrendChart() {
           fill="var(--accent-light)"
           opacity={0.5}
         />
-        {/* Горизонтальные линии сетки */}
+        {/* Horizontal grid lines */}
         {[0, 2, 4, 6, 8, 10].map((v) => (
           <line
             key={v}
@@ -413,27 +413,27 @@ export function TrendChart() {
             strokeDasharray="4,2"
           />
         ))}
-        {/* Метки по оси Y */}
+        {/* Y-axis labels */}
         {[0, 4, 8, 10].map((v) => (
           <text key={v} x={padding.left - 6} y={yScale(v)} textAnchor="end" dominantBaseline="middle" className="fill-slate-500 text-xs">{v}</text>
         ))}
-        {/* Метки по оси X — годы */}
+        {/* X-axis labels (years) */}
         {trendYears.map((y, i) => (
           <text key={y} x={xScale(i)} y={height - 8} textAnchor="middle" className="fill-slate-500 text-xs">{y}</text>
         ))}
-        {/* Кривая тренда */}
+        {/* Trend line */}
         <path d={pathPoints} fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         {trendValues.map((v, i) => (
           <circle key={i} cx={xScale(i)} cy={yScale(v)} r="3" fill="var(--accent)" />
         ))}
-        {/* Подпись зоны */}
-        <text x={padding.left + chartW - 4} y={zoneY1 + 10} textAnchor="end" className="fill-slate-500 text-[10px]">оптимум 4–8</text>
+        {/* Zone label */}
+        <text x={padding.left + chartW - 4} y={zoneY1 + 10} textAnchor="end" className="fill-slate-500 text-[10px]">optimal 4-8</text>
       </svg>
     </div>
   );
 }
 
-/** Столбчатый график: опущен ниже для читаемости % над столбцами; подписи под столбцами вынесены отдельно */
+/** Bar chart with separated value and label areas for readability */
 export function TrainingBarChart() {
   const width = 400;
   const svgHeight = 200;
@@ -485,7 +485,7 @@ export function TrainingBarChart() {
   );
 }
 
-/** Модальное окно с деталями отклонения по аудио */
+/** Modal with audio anomaly details */
 function AudioAnomalyModal({
   details,
   sessionIndex,
@@ -508,7 +508,7 @@ function AudioAnomalyModal({
       >
         <div className="px-4 py-3 border-b border-slate-200 flex justify-between items-center">
           <h3 className="text-base font-semibold text-slate-800">
-            Отклонение в записи — сессия {row}×{col}
+            Recording deviation - session {row}x{col}
           </h3>
           <Button variant="ghost" size="sm" onClick={onClose}>
             ×
@@ -516,15 +516,15 @@ function AudioAnomalyModal({
         </div>
         <div className="p-4 overflow-y-auto sidebar-scroll space-y-4 text-sm">
           <div>
-            <p className="font-medium text-slate-700 mb-0.5">Тип отклонения</p>
+            <p className="font-medium text-slate-700 mb-0.5">Deviation Type</p>
             <p className="text-slate-600">{details.deviationType}</p>
           </div>
           <div>
-            <p className="font-medium text-slate-700 mb-0.5">Период работы (второй пилот B777)</p>
+            <p className="font-medium text-slate-700 mb-0.5">Operating Phase (B-777 First Officer)</p>
             <p className="text-slate-600">{details.period}</p>
           </div>
           <div>
-            <p className="font-medium text-slate-700 mb-1">Гипотезы</p>
+            <p className="font-medium text-slate-700 mb-1">Hypotheses</p>
             <ul className="list-disc list-inside text-slate-600 space-y-0.5">
               {details.hypotheses.map((h, i) => (
                 <li key={i}>{h}</li>
@@ -532,7 +532,7 @@ function AudioAnomalyModal({
             </ul>
           </div>
           <div>
-            <p className="font-medium text-slate-700 mb-1">Сравнение с данными</p>
+            <p className="font-medium text-slate-700 mb-1">Data Comparison</p>
             <ul className="list-disc list-inside text-slate-600 space-y-0.5">
               {details.comparisonData.map((c, i) => (
                 <li key={i}>{c}</li>
@@ -540,7 +540,7 @@ function AudioAnomalyModal({
             </ul>
           </div>
           <div>
-            <p className="font-medium text-slate-700 mb-1">Рекомендации</p>
+            <p className="font-medium text-slate-700 mb-1">Recommendations</p>
             <ul className="list-disc list-inside text-slate-600 space-y-0.5">
               {details.recommendations.map((r, i) => (
                 <li key={i}>{r}</li>
@@ -553,7 +553,7 @@ function AudioAnomalyModal({
   );
 }
 
-/** График по аудио: красные квадратики кликабельны — показывают детали отклонений */
+/** Audio map: clickable red cells reveal anomaly details */
 export function AudioStateChart() {
   const [selectedAnomaly, setSelectedAnomaly] = useState<number | null>(null);
   const cellSize = 11;
@@ -589,21 +589,21 @@ export function AudioStateChart() {
                 onClick={isClickable ? () => setSelectedAnomaly(i) : undefined}
               />
               {isClickable && (
-                <title>Нажмите для просмотра деталей отклонения</title>
+                <title>Click to view anomaly details</title>
               )}
             </g>
           );
         })}
         <text x={3} y={height / 2} textAnchor="middle" dominantBaseline="middle" className="fill-slate-500" style={{ fontSize: 7 }} transform={`rotate(-90 3 ${height / 2})`}>
-          Записи
+          Recordings
         </text>
         <text x={36 + (cols * cellSize) / 2} y={height - 4} textAnchor="middle" className="fill-slate-500" style={{ fontSize: 7 }}>
-          Сессии — время
+          Sessions - timeline
         </text>
       </svg>
       <div className="flex flex-wrap justify-center gap-2 mt-1 text-[10px] text-slate-600">
-        <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded bg-[var(--accent)]" /> Норма</span>
-        <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded bg-red-600" /> Аномалии — нажмите для деталей</span>
+        <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded bg-[var(--accent)]" /> Normal</span>
+        <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded bg-red-600" /> Anomalies - click for details</span>
       </div>
       {selectedAnomaly !== null && audioAnomalyDetails[selectedAnomaly] && (
         <AudioAnomalyModal
@@ -620,27 +620,27 @@ export function TrajectoryConclusion() {
   return (
     <div className="space-y-4">
       <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-white)] p-4 text-sm text-slate-700">
-        <h4 className="font-semibold text-slate-800 mb-2">Заключение</h4>
+        <h4 className="font-semibold text-slate-800 mb-2">Conclusion</h4>
         <p className="mb-2">
-          Радар инцидентов и причин показывает умеренные значения по ошибкам и нарушениям (красная кривая в пределах 1–3).
-          Проявления в дневных рейсах (оранжевая) и ночных (синяя) укладываются в ожидаемый диапазон; по направлениям «Усталость»
-          и «Физиологические факторы» ночные показатели выше — рекомендуется контроль режима отдыха.
+          The incident-and-cause radar shows moderate values for errors and violations (red curve mostly in the 1-3 range).
+          Day-flight (orange) and night-flight (blue) patterns are generally within expected limits; however, Fatigue and
+          Physiological Factors are higher in night sessions, so stronger rest management is recommended.
         </p>
         <p className="mb-2">
-          Обучение: высокий % успешности по программам и допускам; сертификация и ВЛЭК пройдены. По аудиоанализу записей
-          большинство сессий в норме, отдельные эпизоды с проявлениями отклонений — целесообразен разбор с психологом/супервизором.
+          Training results remain strong across programs and approvals, with certification and medical checks completed.
+          Audio review shows most sessions are normal, while isolated deviations should be reviewed with a psychologist or supervisor.
         </p>
         <p>
-          Тренд профессиональной надёжности за 7 лет 4 мес.: после начального высокого уровня — кратковременное снижение с последующим
-          выходом в зону оптимума (4–8) и стабилизацией. В последний период наблюдается снижение показателя; целесообразна детализация
-          причин и при необходимости корректирующие мероприятия (обучение, нагрузка, ротация).
+          Over the 7-year-4-month timeline, professional reliability started high, dipped briefly, then stabilized in the
+          optimal 4-8 zone. The latest period shows renewed decline, so root-cause analysis and corrective measures
+          (training, workload adjustment, and rotation) are advisable.
         </p>
       </div>
       <Link
         href="/copilot/trends"
         className="block p-4 rounded-lg border-2 border-[var(--accent)] bg-[var(--accent-light)] text-center font-medium text-slate-800 hover:bg-[var(--green-pale)] transition-colors"
       >
-        Изучить показатели и возможные риски →
+        Review indicators and potential risks -&gt;
       </Link>
     </div>
   );

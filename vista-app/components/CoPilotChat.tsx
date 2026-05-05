@@ -20,25 +20,25 @@ type Message = {
 
 const B777_REPORT = {
   strengths: [
-    "Отличная коммуникация в экипаже (CRM) — чёткие доклады, взаимный контроль",
-    "Высокое качество выполнения процедур FO preflight flow и before start",
-    "Хорошая работа с CDU (legs, engine pages), корректная настройка навигации",
-    "Уверенное управление системой при отказе — без лишнего стресса",
-    "Соблюдение чек-листов и проверок перед взлётом и посадкой",
-    "Правильная работа с TCAS, погодным радаром, индикаторами",
+    "Excellent crew communication (CRM) - clear reports, mutual control",
+    "High quality of FO preflight flow and before start procedures",
+    "Good work with CDU (legs, engine pages), correct navigation settings",
+    "Confidently manage system failures without unnecessary stress",
+    "Compliance with checklists and checks before takeoff and landing",
+    "Correct operation with TCAS, weather radar, indicators",
   ],
   improvements: [
-    "Рекомендуется усилить тренировку ручной посадки в сложных метеоусловиях (B777 IOE требует 2 фактических автопосадки в первых 100 часах, но ручной режим тоже важен)",
-    "Внимание к управлению рабочей нагрузкой при быстрой смене сценариев — иногда запаздывание с переключением внимания между дисплеями",
-    "Закрепление процедур по ECAM/EICAS при множественных отказах — рекомендуется дополнительная сессия в тренажёре",
-    "Улучшить краткость и структурированность радиообмена в загруженном пространстве",
-    "Консолидация: 100 часов линейных полётов в течение 120 дней после завершения подготовки — важно не растягивать срок",
+    "It is recommended to increase manual landing training in difficult weather conditions (B777 IOE requires 2 actual auto landings in the first 100 hours, but manual mode is also important)",
+    "Attention to managing workload when rapidly changing scenarios - sometimes lags with attention switching between displays",
+    "Reinforcement of ECAM/EICAS procedures for multiple failures - additional simulator session recommended",
+    "Improve brevity and structure of radio communications in busy spaces",
+    "Consolidation: 100 hours of line flights within 120 days after completion of training - it is important not to stretch the deadline",
   ],
 };
 
 const DAILY_QUESTION = {
-  question: "Какой минимальный уровень кислорода в маске должен быть проверен во время preflight flow второго пилота на B777?",
-  answer: "100%. Кислород тестируется до 100% (Oxygen tested to 100 percent) в рамках FO's Preflight Flow. Это стандартная процедура перед вылетом.",
+  question: "What is the minimum mask oxygen level that must be checked during a co-pilot's preflight flow on a B777?",
+  answer: "100%. Oxygen tested to 100 percent as part of FO's Preflight Flow. This is standard procedure before departure.",
 };
 
 function ReportModal({
@@ -59,17 +59,17 @@ function ReportModal({
       >
         <div className="px-6 py-4 border-b border-slate-200 flex justify-between items-center">
           <h2 className="text-lg font-bold text-slate-800">
-            Отчёт по результатам тренажёрной проверки B777 (второй пилот)
+            Report by results gym checks B777 (second pilot)
           </h2>
           <Button variant="ghost" size="sm" onClick={onClose}>
-            Закрыть ×
+            Close ×
           </Button>
         </div>
         <div className="p-6 overflow-y-auto sidebar-scroll flex-1 space-y-6">
           <section>
             <h3 className="font-semibold text-slate-800 mb-2 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-green-500" />
-              Сильные стороны
+              Strong sides
             </h3>
             <ul className="space-y-1.5 text-sm text-slate-700">
               {data.strengths.map((s, i) => (
@@ -83,7 +83,7 @@ function ReportModal({
           <section>
             <h3 className="font-semibold text-slate-800 mb-2 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-amber-500" />
-              Моменты, на которые важно обратить внимание
+              Moments, on which important reverse attention
             </h3>
             <ul className="space-y-1.5 text-sm text-slate-700">
               {data.improvements.map((s, i) => (
@@ -116,7 +116,7 @@ export default function CoPilotChat() {
   useEffect(() => {
     if (step !== "init" || messages.length > 0) return;
     if (fromWikiHints) {
-      // Переход из Wiki: через 1 сек показываем сценарий «да/нет»
+      //Transition from Wiki: after 1 second we show the “yes/no” scenario
       const t = setTimeout(() => {
         setMessages((m) => {
           if (m.length > 0) return m;
@@ -124,7 +124,7 @@ export default function CoPilotChat() {
             {
               id: "wiki-1",
               sender: "ai" as const,
-              text: "Тебе нужна помощь по ситуации? найти в документации? Ответь: да/нет",
+              text: "Do you need help with a situation? found in the documentation? Answer: yes/no",
               timestamp: new Date(),
             },
           ];
@@ -133,7 +133,7 @@ export default function CoPilotChat() {
       }, 1000);
       return () => clearTimeout(t);
     }
-    // Прямой заход в Employee CoPilot: сообщение про тренажёр через 2 секунды
+    //Direct entry into Employee CoPilot: message about the simulator in 2 seconds
     const t = setTimeout(() => {
       setMessages((m) => {
         if (m.length > 0) return m;
@@ -141,7 +141,7 @@ export default function CoPilotChat() {
           {
             id: "1",
             sender: "ai" as const,
-            text: "На прошлой неделе ты успешно прошёл тренажёр. Поздравляю! В системе появилась информация о результатах. Я могу проанализировать для тебя и сделать отчёт по сильным сторонам и по моментам, которые желательно подтянуть. Сделать?",
+            text: "Last week you successfully completed the simulator. Congratulations! Information about the results appeared in the system. I can analyze for you and make a report on your strengths and points that you would like to improve. Do?",
             timestamp: new Date(),
           },
         ];
@@ -167,22 +167,22 @@ export default function CoPilotChat() {
     setInput("");
 
     if (step === "wiki_waiting") {
-      if (/^да\.?\s*$/i.test(trimmed)) {
+      if (/^yes\.?\s*$/i.test(trimmed)) {
         const linkMsg: Message = {
           id: `ai-${Date.now()}`,
           sender: "ai",
-          text: "Перейди в Поиск информации",
+          text: "Go to Information Search",
           type: "link",
-          linkData: { href: "/copilot/search", label: "Поиск информации" },
+          linkData: { href: "/copilot/search", label: "Search for information" },
           timestamp: new Date(),
         };
         setTimeout(() => setMessages((m) => [...m, linkMsg]), 500);
         setStep("init");
-      } else if (/^нет\.?\s*$/i.test(trimmed)) {
+      } else if (/^No\.?\s*$/i.test(trimmed)) {
         const simulatorMsg: Message = {
           id: `ai-${Date.now()}`,
           sender: "ai",
-          text: "Тогда рекомендую пройти тренажёр по процедурам и сценариям — это поможет закрепить навыки и подготовиться к нестандартным ситуациям. Результаты тренажёра потом появятся здесь, и я смогу подготовить для тебя персональный разбор.",
+          text: "Then I recommend taking a training course on procedures and scenarios - this will help you consolidate your skills and prepare for non-standard situations. The results of the simulator will then appear here, and I can prepare a personal analysis for you.",
           timestamp: new Date(),
         };
         setTimeout(() => setMessages((m) => [...m, simulatorMsg]), 500);
@@ -191,7 +191,7 @@ export default function CoPilotChat() {
         const aiReply: Message = {
           id: `ai-${Date.now()}`,
           sender: "ai",
-          text: "Ответь, пожалуйста, «да» или «нет»: нужна ли помощь по ситуации или поиск в документации?",
+          text: "Please answer “yes” or “no”: do you need help with the situation or search in the documentation?",
           timestamp: new Date(),
         };
         setTimeout(() => setMessages((m) => [...m, aiReply]), 400);
@@ -199,11 +199,11 @@ export default function CoPilotChat() {
       return;
     }
 
-    if (step === "waiting_yes" && /^да\.?\s*$/i.test(trimmed)) {
+    if (step === "waiting_yes" && /^yes\.?\s*$/i.test(trimmed)) {
       const reportMsg: Message = {
         id: `ai-${Date.now()}`,
         sender: "ai",
-        text: "📋 Отчёт по результатам тренажёрной проверки B777 — нажми, чтобы открыть",
+        text: "📋 B777 simulator test report - click to open",
         type: "report",
         reportData: B777_REPORT,
         timestamp: new Date(),
@@ -215,11 +215,11 @@ export default function CoPilotChat() {
       return;
     }
 
-    if (step === "waiting_mode" && /каждый день|ежедневно|ежедн/i.test(trimmed)) {
+    if (step === "waiting_mode" && /every day|daily|daily/i.test(trimmed)) {
       const quizMsg: Message = {
         id: `ai-${Date.now()}`,
         sender: "ai",
-        text: "Принял. Сегодня первый вопрос.",
+        text: "Accepted. First question today.",
         type: "question",
         questionData: DAILY_QUESTION,
         timestamp: new Date(),
@@ -235,7 +235,7 @@ export default function CoPilotChat() {
       const aiReply: Message = {
         id: `ai-${Date.now()}`,
         sender: "ai",
-        text: "Напиши «Да», если хочешь получить отчёт.",
+        text: "Write \"Yes\" if you want to receive the report.",
         timestamp: new Date(),
       };
       setTimeout(() => setMessages((m) => [...m, aiReply]), 400);
@@ -245,7 +245,7 @@ export default function CoPilotChat() {
       const aiReply: Message = {
         id: `ai-${Date.now()}`,
         sender: "ai",
-        text: "Могу присылать один вопрос в день. Напиши «каждый день», чтобы получать ежедневные вопросы.",
+        text: "I can send you one question per day. Write “every day” to receive daily questions.",
         timestamp: new Date(),
       };
       setTimeout(() => setMessages((m) => [...m, aiReply]), 400);
@@ -258,7 +258,7 @@ export default function CoPilotChat() {
       const followUp: Message = {
         id: `ai-${Date.now()}`,
         sender: "ai",
-        text: "Могу подготовить короткий тест из вопросов и ответов и присылать в день по одному вопросу. Либо напиши в каком режиме хочешь получать.",
+        text: "I can prepare a short test of questions and answers and send one question per day. Or write in what mode you want to receive.",
         timestamp: new Date(),
       };
       setMessages((m) => [...m, followUp]);
@@ -274,7 +274,7 @@ export default function CoPilotChat() {
   return (
     <>
       <div className="space-y-3">
-        <h2 className="text-base font-semibold text-slate-800">Быстрый чат с AI</h2>
+        <h2 className="text-base font-semibold text-slate-800">Fast chat with AI</h2>
         <Card>
           <CardBody className="p-0">
             <div className="h-[360px] overflow-y-auto p-4 space-y-4 sidebar-scroll">
@@ -311,7 +311,7 @@ export default function CoPilotChat() {
                       <div className="space-y-2">
                         <p className="font-medium">{msg.text}</p>
                         <div className="rounded-lg border border-slate-200 bg-white p-3 text-slate-700 text-sm">
-                          <p className="font-medium text-slate-800 mb-1">Вопрос:</p>
+                          <p className="font-medium text-slate-800 mb-1">Question:</p>
                           <p>{msg.questionData.question}</p>
                           <button
                             onClick={() =>
@@ -320,8 +320,8 @@ export default function CoPilotChat() {
                             className="mt-2 text-[var(--accent)] hover:underline text-xs font-medium"
                           >
                             {revealedQuestions.has(msg.id)
-                              ? "Правильный ответ:"
-                              : "Показать ответ"}
+                              ? "Correct answer:"
+                              : "Show answer"}
                           </button>
                           {revealedQuestions.has(msg.id) && (
                             <p className="mt-1 text-slate-600">
@@ -343,11 +343,11 @@ export default function CoPilotChat() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && sendMessage()}
-                placeholder="Напишите сообщение..."
+                placeholder="Write a message..."
                 className="flex-1"
               />
               <Button onClick={sendMessage} disabled={!input.trim()}>
-                Отправить
+                Send
               </Button>
             </div>
           </CardBody>

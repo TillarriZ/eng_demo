@@ -11,7 +11,7 @@ import {
 
 function formatDate(iso: string) {
   const d = new Date(iso);
-  return d.toLocaleString("ru-RU", {
+  return d.toLocaleString("en-GB", {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -24,7 +24,7 @@ function ResultBlock({ result }: { result: { summary: string; references: Search
   return (
     <>
       <p className="text-slate-700 text-sm mb-4">{result.summary}</p>
-      <p className="text-xs font-medium text-slate-600 mb-2">Инструкции и разделы:</p>
+      <p className="text-xs font-medium text-slate-600 mb-2">Relevant Instructions and Sections:</p>
       <ul className="space-y-2">
         {result.references.map((ref, i) => (
           <li key={i}>
@@ -58,16 +58,16 @@ export default function SearchHistoryPage() {
   return (
     <div className="space-y-6">
       <Link href="/copilot/search" className="text-sm text-[var(--accent)] hover:underline">
-        ← Поиск информации
+        ← Search for Information
       </Link>
-      <h1 className="text-xl font-bold text-slate-800">История запросов</h1>
+      <h1 className="text-xl font-bold text-slate-800">Query History</h1>
       <p className="text-slate-600 text-sm">
-        Ранее выполненные поисковые запросы и сохранённые ответы. Откройте запись, чтобы увидеть результат.
+        Previously completed search queries and saved responses. Open an entry to view its result.
       </p>
       {items.length === 0 ? (
         <Card>
           <CardBody>
-            <p className="text-slate-600 text-sm">Пока нет сохранённых запросов. Выполните поиск на странице «Поиск информации».</p>
+            <p className="text-slate-600 text-sm">No saved queries yet. Run a search in the "Search for Information" section.</p>
           </CardBody>
         </Card>
       ) : (

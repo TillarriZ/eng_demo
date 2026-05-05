@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* Новая палитра */
+/* New palette */
   --green-main: #638e59;
   --green-light: #79a471;
   --green-lighter: #8db881;
@@ -14,7 +14,7 @@
   --gray-light: #e6e6e6;
   --orange-dirty: #e4ba6a;
 
-  /* Семантика для интерфейса */
+/* Semantics for the interface */
   --background: var(--bg-white);
   --foreground: #0f172a;
   --header: var(--green-darkest);

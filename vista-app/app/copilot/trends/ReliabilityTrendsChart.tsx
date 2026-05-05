@@ -5,22 +5,22 @@ import { useState, useCallback } from "react";
 const years = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
 
 const SERIES_DEFAULT: { key: string; label: string; color: string; values: number[] }[] = [
-  { key: "company", label: "Общий тренд в компании", color: "#64748b", values: [6.2, 6, 5.8, 6.2, 6.3, 6.2, 6, 5.8] },
-  { key: "pilots", label: "Тренд Летной службы", color: "#2563eb", values: [6.5, 6.3, 6.1, 6.5, 6.6, 6.5, 6.2, 6] },
-  { key: "b777", label: "Тренд Наземного обслуживания", color: "#0d9488", values: [6.6, 6.4, 6.2, 6.6, 6.7, 6.6, 6.2, 5.9] },
-  { key: "second", label: "Тренд офисного блока", color: "#ea580c", values: [6.4, 6.2, 6, 6.4, 6.5, 6.4, 6, 5.6] },
-  { key: "secondB777", label: "Тренд диспетчерских служб", color: "#7c3aed", values: [6.55, 6.35, 6.1, 6.55, 6.65, 6.5, 6.1, 5.75] },
-  { key: "you", label: "Тренд менеджмента", color: "var(--accent)", values: [7.5, 6.5, 6, 7, 7, 7, 6.5, 5.5] },
+  { key: "company", label: "Company-wide trend", color: "#64748b", values: [6.2, 6, 5.8, 6.2, 6.3, 6.2, 6, 5.8] },
+  { key: "pilots", label: "Flight operations trend", color: "#2563eb", values: [6.5, 6.3, 6.1, 6.5, 6.6, 6.5, 6.2, 6] },
+  { key: "b777", label: "Ground handling trend", color: "#0d9488", values: [6.6, 6.4, 6.2, 6.6, 6.7, 6.6, 6.2, 5.9] },
+  { key: "second", label: "Office operations trend", color: "#ea580c", values: [6.4, 6.2, 6, 6.4, 6.5, 6.4, 6, 5.6] },
+  { key: "secondB777", label: "Dispatch services trend", color: "#7c3aed", values: [6.55, 6.35, 6.1, 6.55, 6.65, 6.5, 6.1, 5.75] },
+  { key: "you", label: "Management trend", color: "var(--accent)", values: [7.5, 6.5, 6, 7, 7, 7, 6.5, 5.5] },
 ];
 
-// Вариант для Employee CoPilot — Тренды компании (только подписи, данные те же)
+// Employee CoPilot variant: same data with role-specific labels
 const SERIES_COPILOT: { key: string; label: string; color: string; values: number[] }[] = [
-  { key: "company", label: "Общий тренд в компании", color: "#64748b", values: [6.2, 6, 5.8, 6.2, 6.3, 6.2, 6, 5.8] },
-  { key: "pilots", label: "Тренд Летной службы", color: "#2563eb", values: [6.5, 6.3, 6.1, 6.5, 6.6, 6.5, 6.2, 6] },
-  { key: "b777", label: "Тренд отряда В-777", color: "#0d9488", values: [6.6, 6.4, 6.2, 6.6, 6.7, 6.6, 6.2, 5.9] },
-  { key: "second", label: "Тренд вторых пилотов", color: "#ea580c", values: [6.4, 6.2, 6, 6.4, 6.5, 6.4, 6, 5.6] },
-  { key: "secondB777", label: "Тренд вторых пилотов В-777", color: "#7c3aed", values: [6.55, 6.35, 6.1, 6.55, 6.65, 6.5, 6.1, 5.75] },
-  { key: "you", label: "Мой тренд", color: "var(--accent)", values: [7.5, 6.5, 6, 7, 7, 7, 6.5, 5.5] },
+  { key: "company", label: "Company-wide trend", color: "#64748b", values: [6.2, 6, 5.8, 6.2, 6.3, 6.2, 6, 5.8] },
+  { key: "pilots", label: "Flight operations trend", color: "#2563eb", values: [6.5, 6.3, 6.1, 6.5, 6.6, 6.5, 6.2, 6] },
+  { key: "b777", label: "B-777 fleet trend", color: "#0d9488", values: [6.6, 6.4, 6.2, 6.6, 6.7, 6.6, 6.2, 5.9] },
+  { key: "second", label: "First officer trend", color: "#ea580c", values: [6.4, 6.2, 6, 6.4, 6.5, 6.4, 6, 5.6] },
+  { key: "secondB777", label: "B-777 first officer trend", color: "#7c3aed", values: [6.55, 6.35, 6.1, 6.55, 6.65, 6.5, 6.1, 5.75] },
+  { key: "you", label: "My trend", color: "var(--accent)", values: [7.5, 6.5, 6, 7, 7, 7, 6.5, 5.5] },
 ];
 
 
@@ -59,7 +59,7 @@ export default function ReliabilityTrendsChart({ compact = false, fullWidth = fa
 
   const legendCompact = (
     <div className="flex flex-col gap-y-1.5 text-xs shrink-0">
-      <p className="text-slate-500 mb-0.5 text-[10px]">Нажмите на тренд:</p>
+      <p className="text-slate-500 mb-0.5 text-[10px]">Click a trend:</p>
       {SERIES.map((s) => {
         const isSelected = selected.has(s.key);
         return (
@@ -157,7 +157,7 @@ export default function ReliabilityTrendsChart({ compact = false, fullWidth = fa
           </g>
         );
       })}
-      <text x={padding.left + chartW - 4} y={zoneY1 + 10} textAnchor="end" className="fill-slate-500 text-[10px]">оптимум 4–8</text>
+      <text x={padding.left + chartW - 4} y={zoneY1 + 10} textAnchor="end" className="fill-slate-500 text-[10px]">optimal range 4-8</text>
     </svg>
   );
 
@@ -166,7 +166,7 @@ export default function ReliabilityTrendsChart({ compact = false, fullWidth = fa
       <div className="w-full flex flex-nowrap items-stretch gap-4">
         <div className="flex-1 min-w-0">{chartSvg}</div>
         <div className="shrink-0 w-[280px] min-w-[260px] flex flex-col border-l border-slate-200 pl-4">
-          <p className="text-[10px] text-slate-500 mb-2">Нажмите на тренд:</p>
+          <p className="text-[10px] text-slate-500 mb-2">Click a trend:</p>
           <div className="flex flex-col gap-1.5 text-xs">
             {SERIES.map((s) => {
               const isSelected = selected.has(s.key);
@@ -203,7 +203,7 @@ export default function ReliabilityTrendsChart({ compact = false, fullWidth = fa
   return (
     <div className="overflow-x-auto">
       {chartSvg}
-      <p className="text-xs text-slate-500 mt-3 mb-2">Нажмите на тренд, чтобы выделить или скрыть:</p>
+      <p className="text-xs text-slate-500 mt-3 mb-2">Click a trend to highlight or hide it:</p>
       <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
         {SERIES.map((s) => {
           const isSelected = selected.has(s.key);

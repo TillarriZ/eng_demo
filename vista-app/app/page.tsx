@@ -2,12 +2,12 @@ import Link from "next/link";
 import Card, { CardBody } from "@/components/ui/Card";
 
 const modules = [
-  { href: "/rca", title: "RCA (Анализ первопричин)" },
-  { href: "/copilot", title: "CoPilot (ассистент) сотрудника" },
-  { href: "/calculator", title: "Калькулятор ЧФ" },
-  { href: "/anomalies", title: "Детектор аномалий в реальном времени" },
-  { href: "/digital-twin", title: "Цифровой двойник и стратегический симулятор" },
-  { href: "/analytics", title: "Аналитика" },
+  { href: "/rca", title: "RCA (Root Cause Analysis)" },
+  { href: "/copilot", title: "CoPilot (assistant) employee" },
+  { href: "/calculator", title: "Human Factor Calculator" },
+  { href: "/anomalies", title: "Real-time anomaly detector" },
+  { href: "/digital-twin", title: "Digital twin and strategy simulator" },
+  { href: "/analytics", title: "Analytics" },
 ];
 
 export default function HomePage() {
@@ -16,10 +16,10 @@ export default function HomePage() {
       <Card className="max-w-2xl mx-auto">
         <CardBody className="text-center">
           <h1 className="text-2xl font-bold text-slate-800 mb-4">
-            Добро пожаловать в Vista AI-Human Factor
+            Good welcome V Vista AI-Human Factor
           </h1>
           <p className="text-slate-600 mb-6">
-            Выберите модуль для перехода.
+            Select module for transition.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
             {modules.map((m) => (

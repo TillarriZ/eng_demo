@@ -3,16 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import Card, { CardBody } from "@/components/ui/Card";
-import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 
 const TOPICS = [
-  "Безопасность полётов",
-  "Условия на перроне / наземное обслуживание",
-  "Рабочая среда и эргономика",
-  "Документация и процедуры",
-  "Техническое состояние ВС",
-  "Другое",
+  "Flight safety",
+  "Apron conditions / ground handling",
+  "Work environment and ergonomics",
+  "Documentation and procedures",
+  "Aircraft technical condition",
+  "Other",
 ];
 
 export default function VoluntaryNewPage() {
@@ -40,16 +39,16 @@ export default function VoluntaryNewPage() {
     return (
       <div className="space-y-6">
         <Link href="/copilot/voluntary" className="text-sm text-[var(--accent)] hover:underline">
-          ← Добровольные сообщения
+          ← Voluntary Safety Reporting System (VSRS)
         </Link>
         <Card accent>
           <CardBody>
-            <h2 className="font-semibold text-slate-800 mb-2">Сообщение отправлено</h2>
+            <h2 className="font-semibold text-slate-800 mb-2">Message Submitted</h2>
             <p className="text-slate-600 text-sm mb-4">
-              Ваше сообщение принято. Ответ будет направлен в течение установленного срока.
+              Your message has been received. A response will be provided within the standard timeframe.
             </p>
             <Link href="/copilot/voluntary">
-              <Button variant="secondary">Вернуться к разделу</Button>
+              <Button variant="secondary">Back to Section</Button>
             </Link>
           </CardBody>
         </Card>
@@ -60,14 +59,14 @@ export default function VoluntaryNewPage() {
   return (
     <div className="space-y-6">
       <Link href="/copilot/voluntary" className="text-sm text-[var(--accent)] hover:underline">
-        ← Добровольные сообщения
+        ← Voluntary Safety Reporting System (VSRS)
       </Link>
-      <h1 className="text-xl font-bold text-slate-800">Отправить сообщение</h1>
+      <h1 className="text-xl font-bold text-slate-800">Submit Message</h1>
       <Card>
         <CardBody>
           <form onSubmit={handleSubmit} className="space-y-4 max-w-xl">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Тема</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Topic</label>
               <select
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
@@ -81,11 +80,11 @@ export default function VoluntaryNewPage() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Сообщение</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Message</label>
               <textarea
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Опишите ситуацию или предложение..."
+                placeholder="Describe the issue or suggestion..."
                 rows={5}
                 required
                 className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:border-transparent resize-y"
@@ -93,10 +92,10 @@ export default function VoluntaryNewPage() {
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">
-                Прикрепить файл или фото
+                Attach file or photo
               </label>
               <label htmlFor="voluntary-file" className="block cursor-pointer">
-                <span className="inline-block px-4 py-2 rounded-lg text-sm font-medium bg-[var(--accent)] text-white hover:opacity-90">Выбери файл</span>
+                <span className="inline-block px-4 py-2 rounded-lg text-sm font-medium bg-[var(--accent)] text-white hover:opacity-90">Choose File</span>
               </label>
               <input
                 id="voluntary-file"
@@ -107,7 +106,7 @@ export default function VoluntaryNewPage() {
                 className="hidden"
               />
               {files.length === 0 ? (
-                <p className="mt-2 text-sm text-slate-500">Файлы не выбраны</p>
+                <p className="mt-2 text-sm text-slate-500">No files selected</p>
               ) : (
                 <ul className="mt-2 space-y-1">
                   {files.map((f, i) => (
@@ -118,14 +117,14 @@ export default function VoluntaryNewPage() {
                         onClick={() => removeFile(i)}
                         className="text-[var(--risk-red)] hover:underline shrink-0"
                       >
-                        удалить
+                        remove
                       </button>
                     </li>
                   ))}
                 </ul>
               )}
             </div>
-            <Button type="submit">Отправить</Button>
+            <Button type="submit">Submit</Button>
           </form>
         </CardBody>
       </Card>

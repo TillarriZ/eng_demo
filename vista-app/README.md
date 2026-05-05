@@ -1,42 +1,42 @@
-# Vista AI-Human Factor — веб-панель
+# Vista AI-Human Factor - web panel
 
-Единая веб-панель платформы поддержки принятия решений в области рисков человеческого фактора.
+A single web dashboard of the human factor risk decision support platform.
 
-> **Копия предыдущей версии прототипа** (с дашбордом рисков, аналитикой на главной, старым меню) сохранена в папке `vista-app-backup` в корне репозитория. Запуск: `cd vista-app-backup && npm run dev`.
+> **A copy of the previous version of the prototype** (with a risk dashboard, analytics on the main page, the old menu) is saved in the `vista-app-backup` folder at the root of the repository. Run: `cd vista-app-backup && npm run dev`.
 
-## Стек
+## Stack
 
 - **Frontend:** Next.js (App Router), React, TypeScript, Tailwind CSS
-- **Backend:** API-роуты Next.js (чат, RAG, симулятор)
-- **Данные:** схема в `lib/db/schema.sql` (PostgreSQL/SQLite)
+- **Backend:** Next.js API routes (chat, RAG, simulator)
+- **Data:** schema in `lib/db/schema.sql` (PostgreSQL/SQLite)
 
-## Модули
+## Modules
 
-1. **Root Cause Analysis (RCA)** — анализ причин инцидентов, теги, корректирующие мероприятия
-2. **Employee CoPilot** — профиль сотрудника, подсказки, добровольные сообщения
-3. **Human Factor Calculator** — графы процессов/сотрудников, оценки рисков и стоимости
-4. **Real-time Anomalies Detector** — поток событий, Early Warning, Root-Cause Ассистент
-5. **Digital Twin & Strategy Simulator** — живой мониторинг, сценарии «what if»
+1. **Root Cause Analysis (RCA)** - analysis of the causes of incidents, tags, corrective actions
+2. **Employee CoPilot** - employee profile, tips, voluntary messages
+3. **Human Factor Calculator** - process/employee graphs, risk and cost assessments
+4. **Real-time Anomalies Detector** - event stream, Early Warning, Root-Cause Assistant
+5. **Digital Twin & Strategy Simulator** - live monitoring, “what if” scenarios
 
-## Запуск
+## Launch
 
 ```bash
 npm install
 npm run dev
 ```
 
-Откройте [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000).
 
 ## API
 
-- `POST /api/chat` — чат с AI-ботом (body: `{ "message": "..." }`)
-- `POST /api/rag` — поиск по базе знаний (body: `{ "query": "..." }`)
-- `POST /api/simulator` — симулятор сценариев (body: `{ "scenarioId": "...", "params": {} }`)
+- `POST /api/chat` — chat with AI bot (body: `{ "message": "..." }`)
+- `POST /api/rag` — search the knowledge base (body: `{ "query": "..." }`)
+- `POST /api/simulator` — scenario simulator (body: `{ "scenarioId": "...", "params": {} }`)
 
-## Навигация
+## Navigation
 
-- **Верхнее меню:** Products, About Us, Human Factor Wiki. Логотип — переход на главную.
-- **Боковое меню (раскрывается слева):** Модули (RCA, Employee CoPilot, HF-Calculator, Real-time Anomaly Detector, Digital Twin & Strategic Simulator), Управление (Аналитика, Риск-менеджмент, Отчеты).
-- **Профиль** (правый верхний угол): открывает модальное окно с данными пользователя и показателями.
+- **Top menu:** Products, About Us, Human Factor Wiki. Logo - go to the main page.
+- **Side menu (expands on the left):** Modules (RCA, Employee CoPilot, HF-Calculator, Real-time Anomaly Detector, Digital Twin & Strategic Simulator), Management (Analytics, Risk Management, Reports).
+- **Profile** (upper right corner): opens a modal window with user data and metrics.
 
-Цвета: основная зелёная гамма (#638e59, #79A471, #8db881, #b5d1ad, #3b692f, #165b00, #034605, #95c740), фон #f6f6f6, акцент грязный оранжевый #E4BA6A.
+Colors: main green gamma (#638e59, #79A471, #8db881, #b5d1ad, #3b692f, #165b00, #034605, #95c740), background #f6f6f6, dirty orange accent #E4BA6A.

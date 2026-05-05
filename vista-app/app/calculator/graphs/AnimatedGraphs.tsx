@@ -81,108 +81,108 @@ function useForceGraph(nodesInit: Omit<Node, "x" | "y" | "vx" | "vy">[], edges: 
   return nodes;
 }
 
-// Нормативный: задачи, условия, процессы + много связей
+// Normative graph: tasks, conditions, processes and many links
 const NORM_NODES: Omit<Node, "x" | "y" | "vx" | "vy">[] = [
-  { id: "n1", label: "Задача 1", r: 18, color: "#0d9488" },
-  { id: "n2", label: "Условие", r: 16, color: "#64748b" },
-  { id: "n3", label: "Процесс 2", r: 18, color: "#0d9488" },
-  { id: "n4", label: "Процесс 3", r: 16, color: "#64748b" },
-  { id: "n5", label: "Задача 4", r: 14, color: "#94a3b8" },
-  { id: "n6", label: "Условие", r: 14, color: "#94a3b8" },
-  { id: "n7", label: "Контроль", r: 16, color: "#0d9488" },
-  { id: "n8", label: "Регламент", r: 14, color: "#64748b" },
-  { id: "n9", label: "Инструкция", r: 14, color: "#64748b" },
-  { id: "n10", label: "Проверка", r: 14, color: "#94a3b8" },
+  { id: "n1", label: "Task 1", r: 18, color: "#0d9488" },
+  { id: "n2", label: "Condition", r: 16, color: "#64748b" },
+  { id: "n3", label: "Process 2", r: 18, color: "#0d9488" },
+  { id: "n4", label: "Process 3", r: 16, color: "#64748b" },
+  { id: "n5", label: "Task 4", r: 14, color: "#94a3b8" },
+  { id: "n6", label: "Condition", r: 14, color: "#94a3b8" },
+  { id: "n7", label: "Control", r: 16, color: "#0d9488" },
+  { id: "n8", label: "Regulation", r: 14, color: "#64748b" },
+  { id: "n9", label: "Instruction", r: 14, color: "#64748b" },
+  { id: "n10", label: "Check", r: 14, color: "#94a3b8" },
   ...Array.from({ length: 22 }, (_, i) => ({ id: `n${i + 11}`, label: "", r: 6 + (i % 4), color: "#cbd5e1" })),
 ];
 const normIds = NORM_NODES.map((n) => n.id);
 const NORM_EDGES: Edge[] = [
-  { from: "n1", to: "n2" }, { from: "n2", to: "n3", problem: true, problemReason: "Условие → Процесс 2: описание взаимосвязи противоречиво или недостаточно детализировано." },
-  { from: "n2", to: "n4" }, { from: "n4", to: "n5" }, { from: "n4", to: "n6", problem: true, problemReason: "Процесс 3 → Условие: требования к переходам описаны неполно." },
+  { from: "n1", to: "n2" }, { from: "n2", to: "n3", problem: true, problemReason: "Condition -> Process 2: the relationship description is contradictory or lacks detail." },
+  { from: "n2", to: "n4" }, { from: "n4", to: "n5" }, { from: "n4", to: "n6", problem: true, problemReason: "Process 3 -> Condition: transition requirements are not fully specified." },
   { from: "n3", to: "n7" }, { from: "n7", to: "n8" }, { from: "n8", to: "n9" }, { from: "n5", to: "n10" }, { from: "n6", to: "n10" },
   ...Array.from({ length: 38 }, (_, i) => ({ from: normIds[i % normIds.length], to: normIds[(i + 3 + (i % 5)) % normIds.length] })).filter((e) => e.from !== e.to),
 ];
 
-// Событийный: те же + отличия (часть узлов другого цвета)
+// Event graph: same structure with highlighted differences
 const EVENT_NODES = NORM_NODES.map((n, i) => ({ ...n, color: [2, 3, 5, 7, 9].includes(i) ? "#ea580c" : n.color }));
 const EVENT_EDGES = NORM_EDGES;
 
-// Взаимодействия: службы, должности
+// Interaction graph: services and roles
 const INT_NODES: Omit<Node, "x" | "y" | "vx" | "vy">[] = [
-  { id: "s1", label: "Служба полётов", r: 16, color: "#0d9488" },
-  { id: "s2", label: "Лётная служба", r: 16, color: "#0d9488" },
-  { id: "s3", label: "УВД", r: 14, color: "#64748b" },
-  { id: "s4", label: "Тех. служба", r: 14, color: "#64748b" },
-  { id: "s5", label: "Безопасность", r: 14, color: "#64748b" },
-  { id: "r1", label: "КВС", r: 14, color: "#7c3aed" },
-  { id: "r2", label: "Второй пилот", r: 14, color: "#7c3aed" },
-  { id: "s6", label: "Диспетчеризация", r: 14, color: "#64748b" },
-  { id: "s7", label: "Метео", r: 12, color: "#94a3b8" },
-  { id: "s8", label: "Наземные службы", r: 12, color: "#94a3b8" },
-  { id: "r3", label: "Штурман", r: 12, color: "#7c3aed" },
+  { id: "s1", label: "Flight Operations", r: 16, color: "#0d9488" },
+  { id: "s2", label: "Flight Crew", r: 16, color: "#0d9488" },
+  { id: "s3", label: "ATC", r: 14, color: "#64748b" },
+  { id: "s4", label: "Tech Service", r: 14, color: "#64748b" },
+  { id: "s5", label: "Safety", r: 14, color: "#64748b" },
+  { id: "r1", label: "Captain", r: 14, color: "#7c3aed" },
+  { id: "r2", label: "First Officer", r: 14, color: "#7c3aed" },
+  { id: "s6", label: "Dispatch", r: 14, color: "#64748b" },
+  { id: "s7", label: "Meteo", r: 12, color: "#94a3b8" },
+  { id: "s8", label: "Ground Ops", r: 12, color: "#94a3b8" },
+  { id: "r3", label: "Navigator", r: 12, color: "#7c3aed" },
   ...Array.from({ length: 20 }, (_, i) => ({ id: `s${i + 9}`, label: "", r: 6 + (i % 3), color: "#cbd5e1" })),
 ];
 const intIds = INT_NODES.map((n) => n.id);
 const INT_EDGES: Edge[] = [
-  { from: "s1", to: "s2" }, { from: "s1", to: "s3", problem: true, problemReason: "Связь Служба полётов — УВД: частые сбои коммуникации, нехватка слотов." },
-  { from: "s2", to: "s4" }, { from: "s4", to: "s5" }, { from: "s3", to: "r1", problem: true, problemReason: "Передача от УВД к КВС: задержки в доведении разрешений, риск ошибок при смене диспетчера." },
-  { from: "r1", to: "r2" }, { from: "s1", to: "s6" }, { from: "s6", to: "s7" }, { from: "s6", to: "s8", problem: true, problemReason: "Диспетчеризация — наземные службы: расссинхрон по статусам заправки и посадки." },
+  { from: "s1", to: "s2" }, { from: "s1", to: "s3", problem: true, problemReason: "Flight Operations - ATC link: frequent communication failures and slot shortages." },
+  { from: "s2", to: "s4" }, { from: "s4", to: "s5" }, { from: "s3", to: "r1", problem: true, problemReason: "ATC to Captain handoff: delayed clearances increase risk during controller changes." },
+  { from: "r1", to: "r2" }, { from: "s1", to: "s6" }, { from: "s6", to: "s7" }, { from: "s6", to: "s8", problem: true, problemReason: "Dispatch - ground services: status desynchronization on fueling and arrival readiness." },
   { from: "s2", to: "r3" }, { from: "r1", to: "s7" }, { from: "s5", to: "s8" },
   ...Array.from({ length: 42 }, (_, i) => ({ from: intIds[i % intIds.length], to: intIds[(i + 4 + (i % 4)) % intIds.length] })).filter((e) => e.from !== e.to),
 ];
 
-// HF компоненты — как на 9, 10, 11
+// HF components
 const HF_NODES: Omit<Node, "x" | "y" | "vx" | "vy">[] = [
-  { id: "hf1", label: "Осведомленность", r: 22, color: "#0d9488" },
-  { id: "hf2", label: "Пробел в знаниях", r: 24, color: "#dc2626" },
-  { id: "hf3", label: "Давление", r: 18, color: "#dc2626" },
-  { id: "hf4", label: "Отвлекающие факторы", r: 18, color: "#dc2626" },
-  { id: "hf5", label: "Нехватка ресурсов", r: 16, color: "#ea580c" },
-  { id: "hf6", label: "Усталость", r: 16, color: "#ea580c" },
-  { id: "hf7", label: "Мисс-коннект", r: 14, color: "#ea580c" },
-  { id: "hf8", label: "Стресс", r: 14, color: "#ea580c" },
-  { id: "hf9", label: "Невнимательность", r: 16, color: "#dc2626" },
-  { id: "hf10", label: "Самонадеянность", r: 14, color: "#ea580c" },
-  { id: "hf11", label: "Взаимодействие", r: 14, color: "#0d9488" },
+  { id: "hf1", label: "Awareness", r: 22, color: "#0d9488" },
+  { id: "hf2", label: "Knowledge Gap", r: 24, color: "#dc2626" },
+  { id: "hf3", label: "Pressure", r: 18, color: "#dc2626" },
+  { id: "hf4", label: "Distractions", r: 18, color: "#dc2626" },
+  { id: "hf5", label: "Resource Shortage", r: 16, color: "#ea580c" },
+  { id: "hf6", label: "Fatigue", r: 16, color: "#ea580c" },
+  { id: "hf7", label: "Miscommunication", r: 14, color: "#ea580c" },
+  { id: "hf8", label: "Stress", r: 14, color: "#ea580c" },
+  { id: "hf9", label: "Inattention", r: 16, color: "#dc2626" },
+  { id: "hf10", label: "Overconfidence", r: 14, color: "#ea580c" },
+  { id: "hf11", label: "Coordination", r: 14, color: "#0d9488" },
   ...Array.from({ length: 28 }, (_, i) => ({ id: `hf${i + 12}`, label: "", r: 6 + (i % 4), color: i % 3 === 0 ? "#86efac" : "#cbd5e1" })),
 ];
 const hfIds = HF_NODES.map((n) => n.id);
 const HF_EDGES: Edge[] = [
-  { from: "hf1", to: "hf2", problem: true, problemReason: "Осведомлённость → Пробел в знаниях: недостаточное обучение по процедурам, риск ошибок." },
-  { from: "hf2", to: "hf3" }, { from: "hf2", to: "hf4", problem: true, problemReason: "Пробел в знаниях → Отвлекающие факторы: рост инцидентов при высокой нагрузке." },
+  { from: "hf1", to: "hf2", problem: true, problemReason: "Awareness -> Knowledge Gap: insufficient procedural training increases error risk." },
+  { from: "hf2", to: "hf3" }, { from: "hf2", to: "hf4", problem: true, problemReason: "Knowledge Gap -> Distractions: incident rates rise under high workload." },
   { from: "hf3", to: "hf5" }, { from: "hf4", to: "hf6" }, { from: "hf5", to: "hf7" }, { from: "hf6", to: "hf8" }, { from: "hf7", to: "hf8" },
-  { from: "hf2", to: "hf9", problem: true, problemReason: "Пробел в знаниях → Невнимательность: повторяющиеся нарушения при смене задач." },
+  { from: "hf2", to: "hf9", problem: true, problemReason: "Knowledge Gap -> Inattention: repeated violations during task switching." },
   { from: "hf9", to: "hf10" }, { from: "hf3", to: "hf10" }, { from: "hf1", to: "hf11" }, { from: "hf11", to: "hf4" },
   ...Array.from({ length: 52 }, (_, i) => ({ from: hfIds[i % hfIds.length], to: hfIds[(i + 5 + (i % 6)) % hfIds.length] })).filter((e) => e.from !== e.to),
 ];
 
 const PEOPLE_BY_NODE_INT: Record<string, string[]> = {
-  s1: ["Иванов И.И.", "Петров П.П.", "Сидоров С.С."],
-  s2: ["Волков А.С.", "Морозов Д.В."],
-  s3: ["Козлов К.К.", "Новиков Н.Н."],
-  s4: ["Смирнов С.С.", "Кузнецов К.К."],
-  s5: ["Попов П.П.", "Соколов С.С."],
-  r1: ["Волков А.С."],
-  r2: ["Морозов Д.В."],
-  s6: ["Иванов И.И.", "Петров П.П."],
-  s7: ["Лебедев Л.Л.", "Новиков Н.Н."],
-  s8: ["Сидоров С.С.", "Козлов К.К."],
-  r3: ["Виноградов В.В."],
-  ...Object.fromEntries(Array.from({ length: 20 }, (_, i) => [`s${i + 9}`, ["Сотрудник " + (i + 1)]])),
+  s1: ["Alex Ivanov", "Pavel Petrov", "Sergey Sidorov"],
+  s2: ["Andrey Volkov", "Dmitry Morozov"],
+  s3: ["Kirill Kozlov", "Nikolay Novikov"],
+  s4: ["Stanislav Smirnov", "Konstantin Kuznetsov"],
+  s5: ["Petr Popov", "Stepan Sokolov"],
+  r1: ["Andrey Volkov"],
+  r2: ["Dmitry Morozov"],
+  s6: ["Alex Ivanov", "Pavel Petrov"],
+  s7: ["Leonid Lebedev", "Nikolay Novikov"],
+  s8: ["Sergey Sidorov", "Kirill Kozlov"],
+  r3: ["Viktor Vinogradov"],
+  ...Object.fromEntries(Array.from({ length: 20 }, (_, i) => [`s${i + 9}`, ["Employee " + (i + 1)]])),
 };
 const PEOPLE_BY_NODE_HF: Record<string, string[]> = {
-  hf1: ["Иванов И.И.", "Волков А.С."],
-  hf2: ["Петров П.П.", "Морозов Д.В."],
-  hf3: ["Сидоров С.С.", "Иванов И.И."],
-  hf4: ["Козлов К.К.", "Петров П.П."],
-  hf5: ["Новиков Н.Н.", "Сидоров С.С."],
-  hf6: ["Морозов Д.В.", "Петров П.П."],
-  hf7: ["Волков А.С.", "Морозов Д.В."],
-  hf8: ["Козлов К.К.", "Новиков Н.Н."],
-  hf9: ["Петров П.П."],
-  hf10: ["Сидоров С.С."],
-  hf11: ["Иванов И.И.", "Петров П.П."],
-  ...Object.fromEntries(Array.from({ length: 28 }, (_, i) => [`hf${i + 12}`, ["Сотрудник HF " + (i + 1)]])),
+  hf1: ["Alex Ivanov", "Andrey Volkov"],
+  hf2: ["Pavel Petrov", "Dmitry Morozov"],
+  hf3: ["Sergey Sidorov", "Alex Ivanov"],
+  hf4: ["Kirill Kozlov", "Pavel Petrov"],
+  hf5: ["Nikolay Novikov", "Sergey Sidorov"],
+  hf6: ["Dmitry Morozov", "Pavel Petrov"],
+  hf7: ["Andrey Volkov", "Dmitry Morozov"],
+  hf8: ["Kirill Kozlov", "Nikolay Novikov"],
+  hf9: ["Pavel Petrov"],
+  hf10: ["Sergey Sidorov"],
+  hf11: ["Alex Ivanov", "Pavel Petrov"],
+  ...Object.fromEntries(Array.from({ length: 28 }, (_, i) => [`hf${i + 12}`, ["HF Employee " + (i + 1)]])),
 };
 
 function AnimatedGraph({
@@ -270,31 +270,31 @@ function AnimatedGraph({
       <div className="flex items-center justify-between mb-2">
         <h3 className="font-medium text-slate-800">{title}</h3>
         <button type="button" onClick={() => setRun((r) => !r)} className="text-xs text-[var(--accent)] hover:underline">
-          {run ? "Приостановить" : "Запустить"}
+          {run ? "Pause" : "Run"}
         </button>
       </div>
       {selectedNode && (
         <div className="mb-2 p-2 rounded-lg bg-slate-100 border border-slate-200 text-sm">
-          <div className="font-medium text-slate-800">Узел: {selectedNode.label || selectedNode.id}</div>
-          <div className="text-slate-600 mt-0.5">Связанные: {neighborLabels.length ? neighborLabels.join(", ") : "—"}</div>
+          <div className="font-medium text-slate-800">Node: {selectedNode.label || selectedNode.id}</div>
+          <div className="text-slate-600 mt-0.5">Connected: {neighborLabels.length ? neighborLabels.join(", ") : "-"}</div>
           {peopleForNode && peopleForNode.length > 0 && (
             <div className="text-slate-700 mt-1">
-              Люди с данным признаком: {peopleForNode.join(", ")}
+              People matching this trait: {peopleForNode.join(", ")}
             </div>
           )}
           {hasProblemEdge && problemReasonsForNode.length > 0 && !showNormativeRedText && (
             <div className="mt-1 p-1.5 rounded bg-amber-50 border border-amber-200 text-xs text-slate-700">
-              <span className="font-semibold">На что обратить внимание:</span> {problemReasonsForNode.join(" ")}
+              <span className="font-semibold">Pay attention to:</span> {problemReasonsForNode.join(" ")}
             </div>
           )}
           {showNormativeRedText && hasProblemEdge && (
             <div className="mt-1 p-1.5 rounded bg-amber-50 border border-amber-200 text-xs text-slate-700">
-              {problemReasonsForNode.length > 0 ? <><span className="font-semibold">На что обратить внимание:</span> {problemReasonsForNode.join(" ")}<br /></> : null}
-              Процессы по данному узлу описаны противоречиво или недостаточно.
+              {problemReasonsForNode.length > 0 ? <><span className="font-semibold">Pay attention to:</span> {problemReasonsForNode.join(" ")}<br /></> : null}
+              Processes tied to this node are described inconsistently or with insufficient detail.
             </div>
           )}
           <button type="button" onClick={() => setSelectedNodeId(null)} className="mt-1 text-xs text-[var(--accent)] hover:underline">
-            Закрыть
+            Close
           </button>
         </div>
       )}
@@ -373,8 +373,8 @@ export function AnimatedGraphViewsSection() {
           <AnimatedGraph
             nodesInit={NORM_NODES}
             edges={NORM_EDGES}
-            title="Нормативный граф"
-            desc="Узлы: задачи, условия, процессы. Красные рёбра — противоречия или недостаточность описания. При клике на узел с красным ребром: пояснение."
+            title="Normative graph"
+            desc="Nodes: tasks, conditions, processes. Red edges indicate contradictions or missing detail. Click a node with a red edge for context."
             showNormativeRedText
           />
         </CardBody>
@@ -384,8 +384,8 @@ export function AnimatedGraphViewsSection() {
           <AnimatedGraph
             nodesInit={EVENT_NODES}
             edges={EVENT_EDGES}
-            title="Событийный граф"
-            desc="Отличия от нормативного. При клике на узел с красным ребром — на что обратить внимание."
+            title="Event graph"
+            desc="Differences from the normative model. Click a node with a red edge to see what needs attention."
           />
         </CardBody>
       </Card>
@@ -394,8 +394,8 @@ export function AnimatedGraphViewsSection() {
           <AnimatedGraph
             nodesInit={INT_NODES}
             edges={INT_EDGES}
-            title="Граф взаимодействий"
-            desc="Узлы: службы, должности. Рёбра: зависимости; красные — на которые стоит обратить внимание. Клик по узлу: люди с данным признаком."
+            title="Interaction graph"
+            desc="Nodes: services and roles. Edges: dependencies; red edges require attention. Click a node to see related people."
             peopleByNode={PEOPLE_BY_NODE_INT}
           />
         </CardBody>
@@ -405,8 +405,8 @@ export function AnimatedGraphViewsSection() {
           <AnimatedGraph
             nodesInit={HF_NODES}
             edges={HF_EDGES}
-            title="Граф компонентов человеческого фактора"
-            desc="Узлы: компоненты HF, факторы, отклонения. Красные рёбра — проблемные. Клик по узлу: люди, подпадающие под признаки."
+            title="Human factor components graph"
+            desc="Nodes: HF components, factors, and deviations. Red edges indicate problematic links. Click a node to see affected people."
             peopleByNode={PEOPLE_BY_NODE_HF}
           />
         </CardBody>

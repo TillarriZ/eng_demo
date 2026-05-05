@@ -8,36 +8,36 @@ import Button from "@/components/ui/Button";
 import { AnimatedGraphViewsSection } from "./AnimatedGraphs";
 
 const MAIN_PROCESSES = [
-  "Предполётная подготовка (preflight)",
-  "Чек-лист перед запуском двигателей",
-  "Запуск и руление (taxi)",
-  "Проверка перед взлётом (before takeoff)",
-  "Взлёт (takeoff)",
-  "Набор высоты (climb)",
-  "Круиз (cruise)",
-  "Снижение (descent)",
-  "Заход на посадку (approach)",
-  "Посадка (landing)",
-  "Пробег и руление после посадки",
-  "Послеполётная проверка (post-flight)",
-  "Нештатные процедуры (QRH)",
-  "Аварийные процедуры (memory items)",
-  "Управление ресурсами экипажа (CRM)",
-  "Другое",
+  "Preflight preparation",
+  "Before engine start checklist",
+  "Engine start and taxi",
+  "Before takeoff check",
+  "Takeoff",
+  "Climb",
+  "Cruise",
+  "Descent",
+  "Approach",
+  "Landing",
+  "Landing rollout and taxi-in",
+  "Post-flight check",
+  "Abnormal procedures (QRH)",
+  "Emergency procedures (memory items)",
+  "Crew resource management (CRM)",
+  "Other",
 ];
 
 const RESPONSIBLE_SERVICES = [
-  "Служба производства полётов",
-  "Лётная служба",
-  "Служба летной эксплуатации",
-  "Служба наземного обслуживания",
-  "Служба УВД / Диспетчеризация",
-  "Техническая служба (ТОиР)",
-  "Служба безопасности полётов",
-  "Служба подготовки лётного состава",
-  "Служба качества",
-  "Служба управления рисками",
-  "Другое",
+  "Flight operations service",
+  "Flight crew service",
+  "Flight operations department",
+  "Ground handling service",
+  "ATC / dispatch service",
+  "Technical maintenance service",
+  "Flight safety service",
+  "Flight crew training service",
+  "Quality assurance service",
+  "Risk management service",
+  "Other",
 ];
 
 export default function CalculatorGraphsPage() {
@@ -57,9 +57,9 @@ export default function CalculatorGraphsPage() {
   return (
     <div className="space-y-6">
       <Link href="/calculator" className="text-sm text-[var(--accent)] hover:underline">
-        ← Калькулятор ЧФ
+        ← HF Calculator
       </Link>
-      <h1 className="text-xl font-bold text-slate-800">Графы</h1>
+      <h1 className="text-xl font-bold text-slate-800">Graphs</h1>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Card
@@ -67,7 +67,7 @@ export default function CalculatorGraphsPage() {
           onClick={() => setOpenBuild((v) => !v)}
         >
           <CardBody className="flex items-center justify-between">
-            <span className="font-medium text-slate-800">Построить графы</span>
+            <span className="font-medium text-slate-800">Build graphs</span>
             <span className={`text-slate-500 transition-transform ${openBuild ? "rotate-180" : ""}`}>▼</span>
           </CardBody>
         </Card>
@@ -76,7 +76,7 @@ export default function CalculatorGraphsPage() {
           onClick={() => setOpenView((v) => !v)}
         >
           <CardBody className="flex items-center justify-between">
-            <span className="font-medium text-slate-800">Посмотреть графы</span>
+            <span className="font-medium text-slate-800">View graphs</span>
             <span className={`text-slate-500 transition-transform ${openView ? "rotate-180" : ""}`}>▼</span>
           </CardBody>
         </Card>
@@ -85,13 +85,13 @@ export default function CalculatorGraphsPage() {
       {openBuild && (
         <Card>
           <CardBody>
-            <h2 className="text-sm font-semibold text-slate-700 mb-4">Построить граф</h2>
+            <h2 className="text-sm font-semibold text-slate-700 mb-4">Build graph</h2>
 
             <div className="mb-8 pb-6 border-b border-[var(--border)]">
-              <h3 className="font-medium text-slate-800 mb-3">Нормативный граф</h3>
+              <h3 className="font-medium text-slate-800 mb-3">Normative graph</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Основной процесс</label>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Main process</label>
                   <select
                     value={normProcess}
                     onChange={(e) => setNormProcess(e.target.value)}
@@ -103,7 +103,7 @@ export default function CalculatorGraphsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Ответственная служба</label>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Responsible service</label>
                   <select
                     value={normService}
                     onChange={(e) => setNormService(e.target.value)}
@@ -116,7 +116,7 @@ export default function CalculatorGraphsPage() {
                 </div>
                 <div>
                   <Input
-                    label="Количество задействованных служб"
+                    label="Number of involved services"
                     type="number"
                     min={1}
                     value={normServicesCount}
@@ -124,60 +124,60 @@ export default function CalculatorGraphsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Загрузить документацию</label>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Upload documentation</label>
                   <div className="flex items-center gap-2 flex-wrap">
                     <label htmlFor="norm-doc-file" className="cursor-pointer">
-                      <span className="inline-block px-3 py-1.5 rounded text-sm bg-slate-100 text-slate-700 hover:bg-slate-200">Выбери файл</span>
+                      <span className="inline-block px-3 py-1.5 rounded text-sm bg-slate-100 text-slate-700 hover:bg-slate-200">Choose file</span>
                     </label>
                     <input id="norm-doc-file" type="file" multiple accept=".pdf,.doc,.docx" className="hidden" />
-                    <Button type="button" variant="secondary" size="sm">Интеграция</Button>
+                    <Button type="button" variant="secondary" size="sm">Integration</Button>
                   </div>
-                  <p className="text-xs text-slate-500 mt-1">Файлы не выбраны</p>
+                  <p className="text-xs text-slate-500 mt-1">No files selected</p>
                 </div>
               </div>
             </div>
 
             <div className="mb-8 pb-6 border-b border-[var(--border)]">
-              <h3 className="font-medium text-slate-800 mb-3">Событийный граф</h3>
-              <p className="text-slate-600 text-sm mb-2">Загрузите данные по реальному исполнению (логи задач) или интеграция с программами.</p>
+              <h3 className="font-medium text-slate-800 mb-3">Event graph</h3>
+              <p className="text-slate-600 text-sm mb-2">Upload data from actual execution (task logs) or connect via integration.</p>
               <div className="flex items-center gap-2 flex-wrap">
                 <label htmlFor="event-graph-file" className="cursor-pointer">
-                  <span className="inline-block px-3 py-1.5 rounded text-sm bg-slate-100 text-slate-700 hover:bg-slate-200">Выбери файл</span>
+                  <span className="inline-block px-3 py-1.5 rounded text-sm bg-slate-100 text-slate-700 hover:bg-slate-200">Choose file</span>
                 </label>
                 <input id="event-graph-file" type="file" multiple accept=".csv,.xlsx,.json,.xml" className="hidden" />
-                <Button type="button" variant="secondary" size="sm">Интеграция</Button>
+                <Button type="button" variant="secondary" size="sm">Integration</Button>
               </div>
-              <p className="text-xs text-slate-500 mt-1">Файлы не выбраны</p>
+              <p className="text-xs text-slate-500 mt-1">No files selected</p>
             </div>
 
             <div className="mb-8 pb-6 border-b border-[var(--border)]">
-              <h3 className="font-medium text-slate-800 mb-3">Граф взаимодействий</h3>
-              <p className="text-slate-600 text-sm mb-2">Загрузите данные по реальному исполнению (логи задач) или интеграция с программами.</p>
+              <h3 className="font-medium text-slate-800 mb-3">Interaction graph</h3>
+              <p className="text-slate-600 text-sm mb-2">Upload data from actual execution (task logs) or connect via integration.</p>
               <div className="flex items-center gap-2 flex-wrap">
                 <label htmlFor="interaction-graph-file" className="cursor-pointer">
-                  <span className="inline-block px-3 py-1.5 rounded text-sm bg-slate-100 text-slate-700 hover:bg-slate-200">Выбери файл</span>
+                  <span className="inline-block px-3 py-1.5 rounded text-sm bg-slate-100 text-slate-700 hover:bg-slate-200">Choose file</span>
                 </label>
                 <input id="interaction-graph-file" type="file" multiple accept=".csv,.xlsx,.json,.xml" className="hidden" />
-                <Button type="button" variant="secondary" size="sm">Интеграция</Button>
+                <Button type="button" variant="secondary" size="sm">Integration</Button>
               </div>
-              <p className="text-xs text-slate-500 mt-1">Файлы не выбраны</p>
+              <p className="text-xs text-slate-500 mt-1">No files selected</p>
             </div>
 
             <div>
-              <h3 className="font-medium text-slate-800 mb-3">Граф компонентов человеческого фактора</h3>
-              <p className="text-slate-600 text-sm mb-2">Загрузите данные по реальному исполнению (логи задач) или интеграция с программами.</p>
+              <h3 className="font-medium text-slate-800 mb-3">Human factor components graph</h3>
+              <p className="text-slate-600 text-sm mb-2">Upload data from actual execution (task logs) or connect via integration.</p>
               <div className="flex items-center gap-2 flex-wrap">
                 <label htmlFor="hf-graph-file" className="cursor-pointer">
-                  <span className="inline-block px-3 py-1.5 rounded text-sm bg-slate-100 text-slate-700 hover:bg-slate-200">Выбери файл</span>
+                  <span className="inline-block px-3 py-1.5 rounded text-sm bg-slate-100 text-slate-700 hover:bg-slate-200">Choose file</span>
                 </label>
                 <input id="hf-graph-file" type="file" multiple accept=".csv,.xlsx,.json,.xml" className="hidden" />
-                <Button type="button" variant="secondary" size="sm">Интеграция</Button>
+                <Button type="button" variant="secondary" size="sm">Integration</Button>
               </div>
-              <p className="text-xs text-slate-500 mt-1">Файлы не выбраны</p>
+              <p className="text-xs text-slate-500 mt-1">No files selected</p>
             </div>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button onClick={goToResult}>Построить выбранные графы</Button>
+              <Button onClick={goToResult}>Build selected graphs</Button>
             </div>
           </CardBody>
         </Card>
@@ -186,9 +186,9 @@ export default function CalculatorGraphsPage() {
       {openView && (
         <div ref={viewSectionRef}>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-            <h2 className="text-sm font-semibold text-slate-700">Посмотреть графы</h2>
+            <h2 className="text-sm font-semibold text-slate-700">View graphs</h2>
             <Link href="/calculator/graphs/result">
-              <Button variant="secondary" size="sm">Перейти к результатам и дашборду</Button>
+              <Button variant="secondary" size="sm">Go to results and dashboard</Button>
             </Link>
           </div>
           <AnimatedGraphViewsSection />

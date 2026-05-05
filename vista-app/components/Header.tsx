@@ -7,9 +7,9 @@ import LogoVista from "./LogoVista";
 import ProfileModal from "./ProfileModal";
 
 const topNavItems: { href: string; label: string }[] = [
-  { href: "/products", label: "Решения" },
-  { href: "/about", label: "О нас" },
-  { href: "/wiki", label: "Вики ЧФ" },
+  { href: "/products", label: "Solutions" },
+  { href: "/about", label: "About Us" },
+  { href: "/wiki", label: "Vicky CHF" },
 ];
 
 function IconUser() {
@@ -32,7 +32,7 @@ export default function Header() {
             <LogoVista className="w-8 h-8 text-white" />
             <span className="font-semibold text-sm whitespace-nowrap">Vista AI-Human Factor</span>
           </Link>
-          <nav className="flex items-center gap-1 overflow-x-auto min-w-0" aria-label="Основная навигация">
+          <nav className="flex items-center gap-1 overflow-x-auto min-w-0" aria-label="Main navigation">
             {topNavItems.map(({ href, label }) => {
               const isActive = pathname === href || (href !== "/products" && pathname.startsWith(href));
               return (
@@ -52,10 +52,10 @@ export default function Header() {
             type="button"
             onClick={() => setProfileOpen(true)}
             className="ml-auto flex items-center gap-2 px-2 py-2 rounded min-h-[44px] min-w-[44px] hover:bg-[var(--header-hover)] transition-colors"
-            aria-label="Открыть профиль"
+            aria-label="Open profile"
           >
             <IconUser />
-            <span className="text-sm font-medium hidden sm:inline">Профиль</span>
+            <span className="text-sm font-medium hidden sm:inline">Profile</span>
           </button>
         </div>
       </header>

@@ -5,118 +5,118 @@ import Link from "next/link";
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 
-// Бизнес-процессы: транспорт, промышленность (крупные компании)
+//Business processes: transport, industry (large companies)
 const BUSINESS_PROCESSES = [
-  "Управление полётами",
-  "Наземное обслуживание ВС",
-  "Техническое обслуживание и ремонт",
-  "Управление грузоперевозками",
-  "Безопасность полётов",
-  "Управление качеством",
-  "Управление персоналом",
-  "Закупки и снабжение",
-  "Производственные операции",
-  "Логистика и складирование",
-  "Управление рисками",
-  "Эксплуатация подвижного состава",
-  "Управление перевозками пассажиров",
-  "Охрана труда и промышленная безопасность",
-  "Экологический менеджмент",
-  "Управление проектами",
-  "Сервисное обслуживание",
-  "Таможенное оформление",
-  "Планирование и диспетчеризация",
+  "Mission Control",
+  "Aircraft ground handling",
+  "Maintenance and repair",
+  "Freight management",
+  "Flight safety",
+  "Quality management",
+  "Personnel management",
+  "Purchasing and Supply",
+  "Manufacturing Operations",
+  "Logistics and warehousing",
+  "Risk management",
+  "Operation of rolling stock",
+  "Passenger transportation management",
+  "Occupational health and safety",
+  "Environmental management",
+  "Project management",
+  "Service",
+  "Customs clearance",
+  "Planning and dispatching",
 ];
 
-// Владелец — подразделение или бизнес-функция (кто владеет риском)
+//Owner - division or business function (who owns the risk)
 const OWNER_UNITS = [
-  "Служба безопасности полётов",
-  "Техническая служба",
-  "Служба наземного обслуживания",
-  "Коммерческая служба",
-  "Служба по качеству",
-  "Производственно-технический отдел",
-  "Отдел логистики",
-  "Служба управления персоналом",
-  "Служба закупок",
-  "Служба рисков",
-  "Операционный отдел",
-  "Служба эксплуатации",
-  "Диспетчерская служба",
-  "Служба перевозок",
-  "Ремонтное подразделение",
+  "Flight Safety Service",
+  "Technical service",
+  "Ground Handling Service",
+  "Commercial service",
+  "Quality Service",
+  "Production and technical department",
+  "Logistics department",
+  "HR service",
+  "Purchasing Service",
+  "Risk Office",
+  "Operations department",
+  "Maintenance service",
+  "Dispatch service",
+  "Transportation service",
+  "Repair department",
 ];
 
-// Управление рисками — реестр рисков (транспорт, промышленность, RCA)
+//Risk management - risk register (transport, industry, RCA)
 const RISKS_MANAGEMENT = [
-  "Р-001 Усталость персонала",
-  "Р-002 Ошибка оператора",
-  "Р-003 Нарушение процедур (СОП)",
-  "Р-004 Недостаток компетенций",
-  "Р-005 Перегрузка / дефицит ресурсов",
-  "Р-006 Конфликт в коллективе",
-  "Р-007 Несоответствие документации",
-  "Р-008 Сбой коммуникации",
-  "Р-009 Дефицит внимания / отвлечение",
-  "Р-010 Стресс и давление сроков",
-  "Р-011 Ошибка диспетчера / УВД",
-  "Р-012 Нарушение регламента техобслуживания",
-  "Р-013 Неправильное применение инструкций",
-  "Р-014 Задержка по вине персонала",
-  "Р-015 Травматизм при выполнении работ",
-  "Р-016 Нарушение режима труда и отдыха",
-  "Р-017 Несоблюдение требований безопасности",
-  "Р-018 Ошибка при приёмке/контроле",
+  "R-001 Personnel fatigue",
+  "P-002 Operator error",
+  "R-003 Violation of procedures (SOP)",
+  "R-004 Lack of competencies",
+  "R-005 Resource overload/shortage",
+  "R-006 Conflict in a team",
+  "R-007 Non-compliance with documentation",
+  "P-008 Communication failure",
+  "P-009 Attention deficit/distraction",
+  "R-010 Stress and deadline pressure",
+  "P-011 Dispatcher/ATC error",
+  "R-012 Violation of maintenance regulations",
+  "P-013 Incorrect application of instructions",
+  "R-014 Delay due to staff fault",
+  "P-015 Injuries during work",
+  "P-016 Violation of work and rest regime",
+  "R-017 Non-compliance with safety requirements",
+  "P-018 Error during reception/control",
 ];
 
-// Носитель рисков — какие риски сотрудник может провоцировать по должности
+//Risk bearer - what risks an employee can provoke due to his position
 const RISKS_CARRIER = [
-  "Ошибка при техническом обслуживании",
-  "Нарушение регламента при наземной обработке",
-  "Ошибка диспетчера / оператора УВД",
-  "Неправильное применение инструкций",
-  "Задержка рейса/операции по вине персонала",
-  "Травма при выполнении работ",
-  "Ошибочная маршрутизация или документация",
-  "Сбой в передаче информации",
-  "Нарушение режима труда и отдыха",
-  "Несоблюдение требований безопасности",
-  "Ошибка при контроле качества",
-  "Пропуск дефекта при осмотре",
-  "Неверное решение в нестандартной ситуации",
-  "Создание помех другим операциям",
-  "Использование несоответствующих материалов/инструмента",
+  "Maintenance error",
+  "Violation of regulations during ground processing",
+  "Air traffic controller/operator error",
+  "Incorrect application of instructions",
+  "Flight/operation delay due to staff fault",
+  "Injury while performing work",
+  "Wrong routing or documentation",
+  "Failure to transmit information",
+  "Violation of work and rest schedule",
+  "Failure to comply with safety requirements",
+  "Quality control error",
+  "Missing a defect during inspection",
+  "Wrong decision in an unusual situation",
+  "Interference with other operations",
+  "Use of inappropriate materials/tools",
 ];
 
-// Подразделения для поля «Подразделение»
+//Departments for the "Division" field
 const DEPARTMENTS = [
-  "Служба безопасности полётов",
-  "Служба производства полетов",
-  "Техническая служба",
-  "Служба наземного обслуживания",
-  "Коммерческая служба",
-  "Служба по качеству",
-  "Производственно-технический отдел",
-  "Отдел логистики",
-  "Служба управления персоналом",
-  "Подразделение управления рисками",
-  "Операционный отдел",
-  "Служба эксплуатации",
-  "Диспетчерская служба",
-  "Служба перевозок",
-  "Ремонтное подразделение",
+  "Flight Safety Service",
+  "Flight Operations Service",
+  "Technical service",
+  "Ground Handling Service",
+  "Commercial service",
+  "Quality Service",
+  "Production and technical department",
+  "Logistics department",
+  "HR service",
+  "Risk Management Division",
+  "Operations department",
+  "Maintenance service",
+  "Dispatch service",
+  "Transportation service",
+  "Repair department",
 ];
 
-// Варианты позиций для поля «Подчинение» (должность руководителя)
+//Position options for the “Subordination” field (manager position)
 const REPORTS_TO_POSITIONS = [
-  "Начальник службы",
-  "Директор департамента",
-  "Начальник отдела",
-  "Руководитель группы",
-  "Заместитель директора",
-  "Руководитель направления",
-  "Генеральный директор",
-  "Главный специалист",
+  "Head of Service",
+  "Department Director",
+  "Head of Department",
+  "Team Leader",
+  "Deputy Director",
+  "Head of department",
+  "General manager",
+  "Chief specialist",
 ];
 
 type MultiSelectProps = {
@@ -124,7 +124,7 @@ type MultiSelectProps = {
   options: string[];
   value: string[];
   onChange: (v: string[]) => void;
-  /** Кнопка «Добавить» и плюсик для выбора ещё */
+  /** “Add” button and plus sign to select more*/
   withAddButton?: boolean;
 };
 
@@ -147,7 +147,7 @@ function MultiSelect({ label, options, value, onChange, withAddButton }: MultiSe
             className="inline-flex items-center gap-1 px-2 py-1 rounded bg-[var(--green-pale)] text-slate-800 text-sm"
           >
             {v}
-            <button type="button" onClick={() => remove(v)} className="text-slate-500 hover:text-slate-800" aria-label="Удалить">
+            <button type="button" onClick={() => remove(v)} className="text-slate-500 hover:text-slate-800" aria-label="Delete">
               ×
             </button>
           </span>
@@ -161,7 +161,7 @@ function MultiSelect({ label, options, value, onChange, withAddButton }: MultiSe
             className="w-full border border-[var(--border)] rounded-lg px-3 py-2 text-sm text-left bg-white hover:border-[var(--accent)] flex items-center justify-between"
           >
             <span className="truncate">
-              {available.length ? "Выбрать из списка" : "Все добавлены"}
+              {available.length ? "Select from list" : "All added"}
             </span>
             <span className="shrink-0 ml-2 text-slate-400">▼</span>
           </button>
@@ -180,7 +180,7 @@ function MultiSelect({ label, options, value, onChange, withAddButton }: MultiSe
                     </button>
                   ))
                 ) : (
-                  <div className="px-3 py-2 text-sm text-slate-500">Все пункты уже добавлены</div>
+                  <div className="px-3 py-2 text-sm text-slate-500">All points already added</div>
                 )}
               </div>
               <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} aria-hidden />
@@ -192,8 +192,8 @@ function MultiSelect({ label, options, value, onChange, withAddButton }: MultiSe
             type="button"
             onClick={() => setOpen(true)}
             className="shrink-0 w-10 h-[42px] flex items-center justify-center border border-[var(--border)] rounded-lg bg-white hover:border-[var(--accent)] hover:bg-[var(--green-pale)] text-slate-600"
-            title="Добавить ещё"
-            aria-label="Добавить ещё"
+            title="Add more"
+            aria-label="Add more"
           >
             +
           </button>
@@ -208,7 +208,7 @@ function SelectField({
   options,
   value,
   onChange,
-  placeholder = "Выберите...",
+  placeholder = "Select...",
 }: {
   label: string;
   options: string[];
@@ -252,10 +252,10 @@ function SelectField({
 }
 
 const defaultProfile = {
-  fio: "Иванов Иван Иванович",
+  fio: "Ivanov Ivan Ivanovich",
   id: "ID-7842",
-  position: "Второй пилот отряда B-777",
-  department: "Служба производства полетов",
+  position: "B-777 squad co-pilot",
+  department: "Flight Operations Service",
   reportsTo: "",
   businessProcesses: [] as string[],
   riskOwner: [] as string[],
@@ -296,13 +296,13 @@ export default function ProfileModal({ onClose }: { onClose: () => void }) {
       >
         <div className="sticky top-0 bg-white border-b border-[var(--border)] px-6 py-4 flex items-center justify-between">
           <h2 id="profile-title" className="text-lg font-semibold text-slate-800">
-            Профиль пользователя
+            Profile user
           </h2>
           <button
             type="button"
             onClick={onClose}
             className="p-2 rounded hover:bg-slate-100 text-slate-600"
-            aria-label="Закрыть"
+            aria-label="Close"
           >
             ×
           </button>
@@ -313,96 +313,96 @@ export default function ProfileModal({ onClose }: { onClose: () => void }) {
             onClick={onClose}
             className="block p-3 rounded-lg bg-[var(--accent-light)] border border-[var(--accent)] text-[var(--accent)] font-medium text-sm text-center hover:bg-[var(--green-pale)]"
           >
-            Открыть полный профиль: личные данные, допуски, история — CoPilot (ассистент) сотрудника →
+            Open full profile: personal data, tolerances, history — CoPilot (assistant) employee →
           </Link>
           <Input
-            label="ФИО"
+            label="Full name"
             value={profile.fio}
             onChange={(e) => set("fio", e.target.value)}
           />
           <Input
-            label="Номер ID"
+            label="Number ID"
             value={profile.id}
             onChange={(e) => set("id", e.target.value)}
           />
           <Input
-            label="Позиция в компании"
+            label="Position in the company"
             value={profile.position}
             onChange={(e) => set("position", e.target.value)}
           />
           <SelectField
-            label="Подразделение"
+            label="Subdivision"
             options={DEPARTMENTS}
             value={profile.department}
             onChange={(v) => set("department", v)}
-            placeholder="Выберите подразделение"
+            placeholder="Select department"
           />
           <SelectField
-            label="Подчинение (должность руководителя)"
+            label="Subordination (managerial position)"
             options={REPORTS_TO_POSITIONS}
             value={profile.reportsTo}
             onChange={(v) => set("reportsTo", v)}
-            placeholder="Выберите позицию руководителя"
+            placeholder="Select a leadership position"
           />
           <MultiSelect
-            label="Ответственность за бизнес-процессы"
+            label="Responsibility for business processes"
             options={BUSINESS_PROCESSES}
             value={profile.businessProcesses}
             onChange={(v) => set("businessProcesses", v)}
           />
           <MultiSelect
-            label="Владелец"
+            label="Owner"
             options={OWNER_UNITS}
             value={profile.riskOwner}
             onChange={(v) => set("riskOwner", v)}
           />
           <MultiSelect
-            label="Управление рисками"
+            label="Risk management"
             options={RISKS_MANAGEMENT}
             value={profile.riskManagement}
             onChange={(v) => set("riskManagement", v)}
             withAddButton
           />
           <MultiSelect
-            label="Носитель рисков (риски, которые сотрудник может провоцировать по должности)"
+            label="Risk bearer (risks that an employee can provoke due to his position)"
             options={RISKS_CARRIER}
             value={profile.riskCarrier}
             onChange={(v) => set("riskCarrier", v)}
           />
 
           <div className="pt-4 border-t border-[var(--border)]">
-            <h3 className="text-sm font-semibold text-slate-700 mb-3">Показатели</h3>
+            <h3 className="text-sm font-semibold text-slate-700 mb-3">Indicators</h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               <div className="bg-[var(--bg-white)] rounded-lg p-3 border border-[var(--border)]">
                 <div className="text-2xl font-bold text-[var(--accent)]">{stats.riskOwnerCount}</div>
-                <div className="text-xs text-slate-500">Владелец рисков</div>
+                <div className="text-xs text-slate-500">Owner risks</div>
               </div>
               <div className="bg-[var(--bg-white)] rounded-lg p-3 border border-[var(--border)]">
                 <div className="text-2xl font-bold text-[var(--accent)]">{stats.managesRisksCount}</div>
-                <div className="text-xs text-slate-500">Управляет рисками</div>
+                <div className="text-xs text-slate-500">Manages risks</div>
               </div>
               <div className="bg-[var(--bg-white)] rounded-lg p-3 border border-[var(--border)]">
                 <div className="text-2xl font-bold text-[var(--accent)]">{stats.riskCarrierCount}</div>
-                <div className="text-xs text-slate-500">Носитель рисков</div>
+                <div className="text-xs text-slate-500">Carrier risks</div>
               </div>
               <div className="bg-[var(--bg-white)] rounded-lg p-3 border border-[var(--border)]">
                 <div className="text-2xl font-bold text-[var(--accent)]">{stats.riskRequests}</div>
-                <div className="text-xs text-slate-500">Запросы по рискам</div>
+                <div className="text-xs text-slate-500">Requests by risks</div>
               </div>
               <div className="bg-[var(--bg-white)] rounded-lg p-3 border border-[var(--border)]">
                 <div className="text-2xl font-bold text-[var(--risk-orange)]">−{Math.abs(stats.trendReliability)}%</div>
-                <div className="text-xs text-slate-500">Тренд проф. надёжности</div>
+                <div className="text-xs text-slate-500">Trend prof. reliability</div>
               </div>
               <div className="bg-[var(--bg-white)] rounded-lg p-3 border border-[var(--border)]">
                 <div className="text-2xl font-bold text-[var(--accent)]">{stats.historyCount}</div>
-                <div className="text-xs text-slate-500">Истории по запросам</div>
+                <div className="text-xs text-slate-500">Stories by requests</div>
               </div>
             </div>
           </div>
 
           <div className="flex justify-end gap-2 pt-2">
-            <Button variant="secondary" onClick={onClose}>Закрыть</Button>
-            <Button>Сохранить</Button>
+            <Button variant="secondary" onClick={onClose}>Close</Button>
+            <Button>Save</Button>
           </div>
         </div>
       </div>

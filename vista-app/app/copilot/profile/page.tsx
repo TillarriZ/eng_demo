@@ -7,237 +7,237 @@ import Button from "@/components/ui/Button";
 import { RadarChart, TrendChart, TrainingBarChart, AudioStateChart, TrajectoryConclusion } from "./ReliabilityCharts";
 
 const profileData = {
-  fio: "Иванов Иван Иванович",
-  position: "Второй пилот отряда B-777",
-  department: "Служба производства полетов",
-  tenure: "7 лет 4 мес.",
+  fio: "Ivan Ivanov",
+  position: "First Officer, B-777 Fleet",
+  department: "Flight Operations",
+  tenure: "7 years 4 months",
 };
 
 const profileMetrics = {
-  simulatorSuccess: { value: 94, unit: "%", detail: "17 из 18 сессий" },
-  stressLevel: { value: 32, unit: "%", detail: "низкий" },
-  risksCount: { value: 5, unit: "", detail: "активных" },
+  simulatorSuccess: { value: 94, unit: "%", detail: "17 out of 18 sessions" },
+  stressLevel: { value: 32, unit: "%", detail: "low" },
+  risksCount: { value: 5, unit: "", detail: "active" },
   humanFactorLevel: { value: 7.2, unit: "/10", detail: "72%" },
 };
 
 const achievements = [
-  "Лучшие показатели — 2024",
-  "Почётная грамота — 2023",
-  "Лучший показатель по безопасности — 2025",
-  "Высокое качество работы — 2024",
-  "Благодарность — 2021",
+  "Top Performance - 2024",
+  "Honor Certificate - 2023",
+  "Best Safety Score - 2025",
+  "High Quality of Work - 2024",
+  "Formal Appreciation - 2021",
 ];
 
-// Допуски: 15 действующих (год 2028), 3 истекают (2026, месяц с 06)
+// Approvals: 15 valid through 2028, 3 expiring in 2026
 const allowancesValid = [
-  { name: "Свидетельство коммерческого пилота (ATPL)", until: "до 12.2028" },
-  { name: "Тип ВС Boeing 777", until: "до 06.2028" },
-  { name: "Тип ВС Boeing 737", until: "до 06.2028" },
-  { name: "CRM (управление ресурсами экипажа)", until: "до 03.2028" },
-  { name: "MCC (многоэкипажное управление)", until: "до 03.2028" },
-  { name: "Английский язык ИКАО уровень 4", until: "до 09.2028" },
-  { name: "ВЛЭК 1 класса", until: "до 02.2028" },
-  { name: "Допуск к полётам по приборам", until: "до 06.2028" },
-  { name: "Подготовка по аварийно-спасательным работам", until: "до 08.2028" },
-  { name: "Опасные грузы (категория 1)", until: "до 11.2028" },
-  { name: "Экипажная подготовка B-777", until: "до 05.2028" },
-  { name: "Тренажёрная подготовка B-777", until: "до 05.2028" },
-  { name: "Линейная тренировка B-777", until: "до 07.2028" },
-  { name: "Противодействие актам незаконного вмешательства", until: "до 01.2028" },
-  { name: "Охрана труда для ВС", until: "до 04.2028" },
+  { name: "Airline Transport Pilot License (ATPL)", until: "valid until 12.2028" },
+  { name: "Boeing 777 Type Rating", until: "valid until 06.2028" },
+  { name: "Boeing 737 Type Rating", until: "valid until 06.2028" },
+  { name: "CRM (Crew Resource Management)", until: "valid until 03.2028" },
+  { name: "MCC (Multi-Crew Cooperation)", until: "valid until 03.2028" },
+  { name: "ICAO English Level 4", until: "valid until 09.2028" },
+  { name: "Class 1 Medical Certificate", until: "valid until 02.2028" },
+  { name: "Instrument Flight Approval", until: "valid until 06.2028" },
+  { name: "Emergency and Rescue Training", until: "valid until 08.2028" },
+  { name: "Dangerous Goods (Category 1)", until: "valid until 11.2028" },
+  { name: "B-777 Crew Training", until: "valid until 05.2028" },
+  { name: "B-777 Simulator Training", until: "valid until 05.2028" },
+  { name: "B-777 Line Training", until: "valid until 07.2028" },
+  { name: "Unlawful Interference Response", until: "valid until 01.2028" },
+  { name: "Aircraft Occupational Safety", until: "valid until 04.2028" },
 ];
 
 const allowancesExpiring = [
-  { name: "Ежегодная проверка по типу B-777", until: "до 06.2026" },
-  { name: "Проверка техники пилотирования B-777", until: "до 07.2026" },
-  { name: "Медицинский осмотр (периодический)", until: "до 08.2026" },
+  { name: "Annual B-777 Type Check", until: "valid until 06.2026" },
+  { name: "B-777 Flight Technique Check", until: "valid until 07.2026" },
+  { name: "Periodic Medical Examination", until: "valid until 08.2026" },
 ];
 
-// История: учебный отряд 6 мес, Второй пилот B-737, Командир B-737, Второй пилот B-777 (1 г 2 мес)
+// Career history: training squad, B-737 FO, B-737 Captain, B-777 FO
 const careerHistory = [
-  { period: "Март 2018 — Август 2018", role: "Учебный отряд авиакомпании", duration: "6 мес." },
-  { period: "Сентябрь 2018 — Август 2021", role: "Второй пилот отряда B-737", duration: "3 года" },
-  { period: "Сентябрь 2021 — Апрель 2024", role: "Командир воздушного судна отряда B-737", duration: "2 г 8 мес." },
-  { period: "Май 2024 — по н.в.", role: "Второй пилот отряда B-777", duration: "1 г 2 мес." },
+  { period: "March 2018 - August 2018", role: "Airline Training Squadron", duration: "6 months" },
+  { period: "September 2018 - August 2021", role: "First Officer, B-737 Fleet", duration: "3 years" },
+  { period: "September 2021 - April 2024", role: "Captain, B-737 Fleet", duration: "2 years 8 months" },
+  { period: "May 2024 - present", role: "First Officer, B-777 Fleet", duration: "1 year 2 months" },
 ];
 
-// Результаты психологического профиля (после «Запросить результаты»)
+// Psychological profile results (shown after "Request results")
 const psychologicalResults = {
   cognitive: {
-    title: "Когнитивные способности",
-    level: "общий уровень — высокий",
+    title: "Cognitive capabilities",
+    level: "overall level - high",
     zones: [
       {
-        name: "Внимание и контроль внимания",
+        name: "Attention and attentional control",
         items: [
-          { name: "Избирательное внимание", value: "85%" },
-          { name: "Устойчивое внимание", value: "88%" },
-          { name: "Переключение внимания", value: "90%" },
-          { name: "Контроль интерференции/шумоустойчивость", value: "92%" },
-          { name: "Бдительность/внимание к редким сигналам", value: "97%" },
+          { name: "Selective attention", value: "85%" },
+          { name: "Sustained attention", value: "88%" },
+          { name: "Attention switching", value: "90%" },
+          { name: "Interference control/noise resilience", value: "92%" },
+          { name: "Vigilance for rare signals", value: "97%" },
         ],
       },
       {
-        name: "Скорость обработки информации",
+        name: "Information processing speed",
         items: [
-          { name: "Психомоторная скорость", value: "96%" },
-          { name: "Скорость перцептивного различения", value: "85%" },
-          { name: "Скорость принятия простых решений", value: "95%" },
-          { name: "Темп работы при сохранении точности", value: "88%" },
+          { name: "Psychomotor speed", value: "96%" },
+          { name: "Perceptual discrimination speed", value: "85%" },
+          { name: "Simple decision speed", value: "95%" },
+          { name: "Work pace with maintained accuracy", value: "88%" },
         ],
       },
       {
-        name: "Память",
+        name: "Memory",
         items: [
-          { name: "Кратковременная", value: "83%" },
-          { name: "Рабочая память: удержание + переработка", value: "86%" },
-          { name: "Вербальная/зрительно-пространственная рабочая память", value: "91%" },
-          { name: "Семантическая (знания)", value: "89%" },
-          { name: "Процедурная (навыки)", value: "85%" },
-          { name: "Эпизодическая (события)", value: "87%" },
-          { name: "Обучаемость/скорость усвоения", value: "97%" },
-          { name: "Проспективная («не забыть сделать»)", value: "—" },
+          { name: "Short-term memory", value: "83%" },
+          { name: "Working memory: retention + processing", value: "86%" },
+          { name: "Verbal/spatial working memory", value: "91%" },
+          { name: "Semantic memory (knowledge)", value: "89%" },
+          { name: "Procedural memory (skills)", value: "85%" },
+          { name: "Episodic memory (events)", value: "87%" },
+          { name: "Learning speed", value: "97%" },
+          { name: "Prospective memory (remembering to act)", value: "—" },
         ],
       },
       {
-        name: "Исполнительные функции",
+        name: "Executive functions",
         items: [
-          { name: "Самоконтроль/ингибиция", value: "82%" },
-          { name: "Когнитивная гибкость (перестраиваться)", value: "85%" },
-          { name: "Мониторинг ошибок", value: "87%" },
-          { name: "Устойчивость к фрустрации в задачах", value: "82%" },
-          { name: "Целеполагание и удержание цели под нагрузкой", value: "92%" },
+          { name: "Self-control/inhibition", value: "82%" },
+          { name: "Cognitive flexibility (task switching)", value: "85%" },
+          { name: "Error monitoring", value: "87%" },
+          { name: "Frustration tolerance in tasks", value: "82%" },
+          { name: "Goal-setting and goal retention under load", value: "92%" },
         ],
       },
       {
-        name: "Мышление и интеллект",
+        name: "Reasoning and intelligence",
         items: [
-          { name: "Логическое мышление", value: "92%" },
-          { name: "Абстрактное мышление", value: "84%" },
-          { name: "Аналитическое мышление", value: "86%" },
-          { name: "Индукция/дедукция", value: "81%" },
-          { name: "Числовое, вербальное, пространственное рассуждение", value: "97%" },
-          { name: "Системное мышление (структуры/взаимосвязи)", value: "94%" },
-          { name: "Критическое мышление (оценка аргументов)", value: "95%" },
+          { name: "Logical reasoning", value: "92%" },
+          { name: "Abstract thinking", value: "84%" },
+          { name: "Analytical thinking", value: "86%" },
+          { name: "Induction/deduction", value: "81%" },
+          { name: "Numerical, verbal, and spatial reasoning", value: "97%" },
+          { name: "Systems thinking (structures/interdependencies)", value: "94%" },
+          { name: "Critical thinking (argument evaluation)", value: "95%" },
         ],
       },
       {
-        name: "Решение задач и принятие решений",
+        name: "Problem solving and decision-making",
         items: [
-          { name: "Оценка риска/вероятностей", value: "90%" },
-          { name: "Калибровка уверенности", value: "81%" },
-          { name: "Решение в неопределенности", value: "87%" },
-          { name: "Приоритизация (стоимость/время/безопасность)", value: "82%" },
-          { name: "Поиск альтернатив/генерация вариантов", value: "79%" },
-          { name: "Стратегии (эвристики vs последовательный анализ)", value: "85%" },
+          { name: "Risk/probability assessment", value: "90%" },
+          { name: "Confidence calibration", value: "81%" },
+          { name: "Decisions under uncertainty", value: "87%" },
+          { name: "Prioritization (cost/time/safety)", value: "82%" },
+          { name: "Alternative search/option generation", value: "79%" },
+          { name: "Strategies (heuristics vs sequential analysis)", value: "85%" },
         ],
       },
       {
-        name: "Восприятие и перцептивные навыки",
+        name: "Perception and perceptual skills",
         items: [
-          { name: "Пространственная ориентация/ментальные вращения", value: "86%" },
-          { name: "Восприятие времени/темпа", value: "90%" },
-          { name: "Пороговые/сенсомоторные реакции", value: "84%" },
+          { name: "Spatial orientation/mental rotation", value: "86%" },
+          { name: "Time and pace perception", value: "90%" },
+          { name: "Threshold/sensorimotor reactions", value: "84%" },
         ],
       },
       {
-        name: "Язык и коммуникация",
+        name: "Language and communication",
         items: [
-          { name: "Понимание инструкций/текста", value: "87%" },
-          { name: "Вербальная беглость", value: "83%" },
+          { name: "Instruction/text comprehension", value: "87%" },
+          { name: "Verbal fluency", value: "83%" },
         ],
       },
       {
-        name: "Метакогниция",
+        name: "Metacognition",
         items: [
-          { name: "Осознание собственных ошибок/ограничений", value: "92%" },
-          { name: "Умение проверять себя", value: "91%" },
-          { name: "Регуляция стратегии («заметил — изменил подход»)", value: "85%" },
+          { name: "Awareness of own errors/limitations", value: "92%" },
+          { name: "Self-checking ability", value: "91%" },
+          { name: "Strategy regulation (notice and adapt)", value: "85%" },
         ],
       },
     ],
   },
   personal: {
-    title: "Личностные и поведенческие способности",
-    level: "общий высокий уровень",
+    title: "Personality and behavioral capabilities",
+    level: "overall high level",
     zones: [
       {
-        name: "Базовые личностные черты",
+        name: "Core personality traits",
         items: [
-          { name: "Экстраверсия", value: "80%" },
-          { name: "Доброжелательность", value: "79%" },
-          { name: "Добросовестность", value: "87%" },
-          { name: "Нейротизм/эмоциональная стабильность", value: "83%" },
-          { name: "Открытость", value: "75%" },
-          { name: "Самооценка/уверенность", value: "81%" },
+          { name: "Extraversion", value: "80%" },
+          { name: "Agreeableness", value: "79%" },
+          { name: "Conscientiousness", value: "87%" },
+          { name: "Neuroticism/emotional stability", value: "83%" },
+          { name: "Openness", value: "75%" },
+          { name: "Self-confidence", value: "81%" },
         ],
       },
       {
-        name: "Саморегуляция",
+        name: "Self-regulation",
         items: [
-          { name: "Самодисциплина", value: "88%" },
-          { name: "Ответственность/исполнительность", value: "93%" },
-          { name: "Планомерность/организованность", value: "85%" },
-          { name: "Аккуратность/внимание к деталям", value: "83%" },
-          { name: "Следование правилам/процедурам", value: "79%" },
-          { name: "Надежность под рутиной", value: "75%" },
-          { name: "Надежность под нагрузкой", value: "87%" },
+          { name: "Self-discipline", value: "88%" },
+          { name: "Responsibility/execution", value: "93%" },
+          { name: "Planning/organization", value: "85%" },
+          { name: "Accuracy/attention to detail", value: "83%" },
+          { name: "Adherence to rules/procedures", value: "79%" },
+          { name: "Reliability under routine", value: "75%" },
+          { name: "Reliability under pressure", value: "87%" },
         ],
       },
       {
-        name: "Стрессоустойчивость и адаптация",
+        name: "Stress resilience and adaptation",
         items: [
-          { name: "Толерантность к стрессу", value: "93%" },
-          { name: "Устойчивость к неопределенности", value: "89%" },
-          { name: "Способности к восстановлению", value: "91%" },
-          { name: "Регуляция эмоций", value: "94%" },
+          { name: "Stress tolerance", value: "93%" },
+          { name: "Tolerance for uncertainty", value: "89%" },
+          { name: "Recovery capability", value: "91%" },
+          { name: "Emotion regulation", value: "94%" },
         ],
       },
       {
-        name: "Мотивация и рабочие драйверы",
+        name: "Motivation and work drivers",
         items: [
-          { name: "Достиженческая мотивация", value: "77%" },
-          { name: "Ориентация на качество/безопасность/результат", value: "82%" },
-          { name: "Потребность в контроле/власти/признании", value: "72%" },
-          { name: "Локус контроля (внутренний/внешний)", value: "95%" },
+          { name: "Achievement motivation", value: "77%" },
+          { name: "Quality/safety/outcome orientation", value: "82%" },
+          { name: "Need for control/power/recognition", value: "72%" },
+          { name: "Locus of control (internal/external)", value: "95%" },
         ],
       },
       {
-        name: "Риск-поведение и безопасность",
+        name: "Risk behavior and safety",
         items: [
-          { name: "Склонность к риску / риск-избегание", value: "71%" },
-          { name: "Импульсивность vs осторожность", value: "73%" },
-          { name: "Соблюдение безопасного поведения", value: "79%" },
-          { name: "Толерантность к отклонениям", value: "85%" },
-          { name: "Склонность к нарушению правил ради скорости/выгоды", value: "65%" },
+          { name: "Risk seeking / risk avoidance", value: "71%" },
+          { name: "Impulsivity vs caution", value: "73%" },
+          { name: "Safe behavior compliance", value: "79%" },
+          { name: "Tolerance to deviations", value: "85%" },
+          { name: "Rule-breaking tendency for speed/gain", value: "65%" },
         ],
       },
       {
-        name: "Социальные и командные способности",
+        name: "Social and team capabilities",
         items: [
-          { name: "Кооперативность", value: "87%" },
-          { name: "Конфликтность", value: "65%" },
-          { name: "Ассертивность (умение говорить «стоп»)", value: "95%" },
-          { name: "Доверие", value: "76%" },
-          { name: "Подозрительность", value: "67%" },
+          { name: "Cooperativeness", value: "87%" },
+          { name: "Conflict proneness", value: "65%" },
+          { name: "Assertiveness (ability to say stop)", value: "95%" },
+          { name: "Trust", value: "76%" },
+          { name: "Suspiciousness", value: "67%" },
         ],
       },
       {
-        name: "Лидерство и управленческий стиль",
+        name: "Leadership and management style",
         items: [
-          { name: "Стиль принятия решений", value: "авторитарный к коллегиальному как 6 к 4" },
-          { name: "Делегирование/контроль", value: "55%" },
-          { name: "Влияние/убеждение", value: "86%" },
-          { name: "Управление конфликтом", value: "90%" },
-          { name: "Управление изменениями", value: "89%" },
+          { name: "Decision-making style", value: "authoritative-to-collaborative ratio 6:4" },
+          { name: "Delegation/control", value: "55%" },
+          { name: "Influence/persuasion", value: "86%" },
+          { name: "Conflict management", value: "90%" },
+          { name: "Change management", value: "89%" },
         ],
       },
       {
-        name: "Этика, надежность, добропорядочность",
+        name: "Ethics, reliability, and integrity",
         items: [
-          { name: "Честность (валидизационные шкалы)", value: "82%" },
-          { name: "Склонность к нарушениям", value: "55%" },
-          { name: "Правдивость ответов/социальная желательность (шкалы контроля)", value: "35%" },
+          { name: "Honesty (validation scales)", value: "82%" },
+          { name: "Violation tendency", value: "55%" },
+          { name: "Response truthfulness/social desirability (control scales)", value: "35%" },
         ],
       },
     ],
@@ -247,47 +247,47 @@ const psychologicalResults = {
 const expandableSections = [
   {
     id: "development",
-    title: "Возможности развития",
+    title: "Development Opportunities",
   },
 ];
 
-// Рекомендации на основании данных профиля (допуски, тренд, аудио, показатели, радар и т.д.)
+// Recommendations based on profile data (approvals, trend, audio, metrics, radar)
 const developmentRecommendations = [
   {
-    source: "Допуски",
-    text: "Три допуска истекают в 2026 г. (ежегодная проверка по типу B-777, проверка техники пилотирования, медосмотр). Запланировать продление до истечения срока.",
+    source: "Approvals",
+    text: "Three approvals expire in 2026 (annual B-777 type check, flight technique check, medical exam). Schedule renewals before expiry.",
   },
   {
-    source: "Тренд проф. надёжности",
-    text: "В последний период — снижение показателя. Рекомендуется детальный разбор причин (нагрузка, ротация, личные факторы) и при необходимости корректирующие мероприятия или консультация с руководителем.",
+    source: "Professional reliability trend",
+    text: "The latest period shows a decline. A detailed review of causes (workload, rotation, personal factors) is recommended, with corrective actions or manager consultation if needed.",
   },
   {
-    source: "Аудиоанализ",
-    text: "В части записей зафиксированы проявления отклонений от нормы. Целесообразен разбор эпизодов с психологом или супервизором для снижения рисков.",
+    source: "Audio analysis",
+    text: "Some recordings include deviations from normal patterns. Reviewing these episodes with a psychologist or supervisor is advisable to reduce risk.",
   },
   {
-    source: "Успешность тренажёров (94%)",
-    text: "Высокий результат. Поддерживать текущий уровень подготовки; при интересе к карьерному шагу — рассмотреть программу переподготовки на КВС B-777 с учётом опыта КВС B-737.",
+    source: "Simulator performance (94%)",
+    text: "Strong result. Maintain the current training level; if interested in career progression, consider a B-777 captain upgrade path leveraging prior B-737 captain experience.",
   },
   {
-    source: "Уровень стресса (32%)",
-    text: "Низкий уровень стресса — благоприятный фон. Рекомендуется сохранять режим труда и отдыха и текущие практики восстановления.",
+    source: "Stress level (32%)",
+    text: "Low stress level is a positive baseline. Keep current work-rest discipline and recovery practices.",
   },
   {
-    source: "Количество рисков (5)",
-    text: "Регулярно пересматривать назначенные риски, выполнять запланированные мероприятия по снижению и контролировать сроки.",
+    source: "Risk count (5)",
+    text: "Review assigned risks regularly, execute mitigation actions, and track due dates.",
   },
   {
-    source: "Личный уровень человеческого фактора (72%)",
-    text: "Показатель в зоне оптимума. Поддерживать практики, связанные с надёжностью (CRM, брифинги, учёт усталости), и проходить плановый мониторинг.",
+    source: "Personal human-factor level (72%)",
+    text: "The indicator remains in the optimal range. Continue reliability practices (CRM, briefings, fatigue awareness) and complete routine monitoring.",
   },
   {
-    source: "Психологический профиль (1-я группа прогноза)",
-    text: "Плановое обследование не реже одного раза в год; при изменении нагрузки или условий работы — по показаниям.",
+    source: "Psychological profile (Prognostic Group 1)",
+    text: "Routine evaluation should be performed at least annually; additional checks are advised if workload or operating conditions change.",
   },
   {
-    source: "Радар инцидентов и причин",
-    text: "По направлениям «Усталость» и «Физиологические факторы» ночные показатели выше. Усилить контроль режима отдыха перед ночными рейсами и при смене циклов.",
+    source: "Incident and cause radar",
+    text: "Night-session values are higher in the Fatigue and Physiological Factors dimensions. Strengthen rest control before night flights and during schedule transitions.",
   },
 ];
 
@@ -310,44 +310,44 @@ export default function CoPilotProfilePage() {
   return (
     <div className="space-y-6">
       <Link href="/copilot" className="text-sm text-[var(--accent)] hover:underline">
-        ← CoPilot (ассистент) сотрудника
+        ← Employee CoPilot Assistant
       </Link>
-      <h1 className="text-xl font-bold text-slate-800">Профиль</h1>
+      <h1 className="text-xl font-bold text-slate-800">Profile</h1>
 
-      {/* Поля: ФИО, должность, подразделение, стаж */}
+      {/* Fields: name, position, department, tenure */}
       <Card>
         <CardBody>
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
             <div>
-              <dt className="text-slate-500 font-medium">ФИО</dt>
+              <dt className="text-slate-500 font-medium">Full name</dt>
               <dd className="text-slate-800 mt-0.5">{profileData.fio}</dd>
             </div>
             <div>
-              <dt className="text-slate-500 font-medium">Должность</dt>
+              <dt className="text-slate-500 font-medium">Position</dt>
               <dd className="text-slate-800 mt-0.5">{profileData.position}</dd>
             </div>
             <div>
-              <dt className="text-slate-500 font-medium">Подразделение</dt>
+              <dt className="text-slate-500 font-medium">Department</dt>
               <dd className="text-slate-800 mt-0.5">{profileData.department}</dd>
             </div>
             <div>
-              <dt className="text-slate-500 font-medium">Стаж</dt>
+              <dt className="text-slate-500 font-medium">Tenure</dt>
               <dd className="text-slate-800 mt-0.5">{profileData.tenure}</dd>
             </div>
           </dl>
         </CardBody>
       </Card>
 
-      {/* Показатели в цифрах и % */}
+      {/* Metrics in numeric format */}
       <div>
-        <h2 className="text-sm font-semibold text-slate-700 mb-3">Показатели</h2>
+        <h2 className="text-sm font-semibold text-slate-700 mb-3">Key Metrics</h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <Card>
             <CardBody className="p-4">
               <div className="text-2xl font-bold text-[var(--accent)]">
                 {profileMetrics.simulatorSuccess.value}{profileMetrics.simulatorSuccess.unit}
               </div>
-              <div className="text-xs text-slate-500 mt-1">Успешность прохождения тренажёров</div>
+              <div className="text-xs text-slate-500 mt-1">Simulator pass rate</div>
               <div className="text-xs text-slate-600 mt-0.5">{profileMetrics.simulatorSuccess.detail}</div>
             </CardBody>
           </Card>
@@ -356,7 +356,7 @@ export default function CoPilotProfilePage() {
               <div className="text-2xl font-bold text-[var(--accent)]">
                 {profileMetrics.stressLevel.value}{profileMetrics.stressLevel.unit}
               </div>
-              <div className="text-xs text-slate-500 mt-1">Уровень стресса</div>
+              <div className="text-xs text-slate-500 mt-1">Stress level</div>
               <div className="text-xs text-slate-600 mt-0.5">{profileMetrics.stressLevel.detail}</div>
             </CardBody>
           </Card>
@@ -365,7 +365,7 @@ export default function CoPilotProfilePage() {
               <div className="text-2xl font-bold text-[var(--accent)]">
                 {profileMetrics.risksCount.value}{profileMetrics.risksCount.unit}
               </div>
-              <div className="text-xs text-slate-500 mt-1">Количество рисков</div>
+              <div className="text-xs text-slate-500 mt-1">Number of risks</div>
               <div className="text-xs text-slate-600 mt-0.5">{profileMetrics.risksCount.detail}</div>
             </CardBody>
           </Card>
@@ -374,16 +374,16 @@ export default function CoPilotProfilePage() {
               <div className="text-2xl font-bold text-[var(--accent)]">
                 {profileMetrics.humanFactorLevel.value}{profileMetrics.humanFactorLevel.unit}
               </div>
-              <div className="text-xs text-slate-500 mt-1">Личный уровень человеческого фактора</div>
+              <div className="text-xs text-slate-500 mt-1">Personal human-factor score</div>
               <div className="text-xs text-slate-600 mt-0.5">{profileMetrics.humanFactorLevel.detail}</div>
             </CardBody>
           </Card>
         </div>
       </div>
 
-      {/* Достижения — плашки */}
+      {/* Achievement badges */}
       <div>
-        <h2 className="text-sm font-semibold text-slate-700 mb-3">Достижения</h2>
+        <h2 className="text-sm font-semibold text-slate-700 mb-3">Achievements</h2>
         <div className="flex flex-wrap gap-3">
           {achievements.map((a) => (
             <span
@@ -396,43 +396,43 @@ export default function CoPilotProfilePage() {
         </div>
       </div>
 
-      {/* Раздел «Личные данные» — всегда первый, с вложенным контентом */}
+      {/* Personal Data section with nested content */}
       <div>
-        <h2 className="text-sm font-semibold text-slate-700 mb-3">Разделы</h2>
+        <h2 className="text-sm font-semibold text-slate-700 mb-3">Sections</h2>
         <Card>
           <button
             type="button"
             onClick={() => setOpenId(openId === "personal" ? null : "personal")}
             className="w-full text-left px-6 py-4 flex items-center justify-between gap-2 hover:bg-slate-50/50 transition-colors rounded-t-xl"
           >
-            <span className="font-semibold text-slate-800">Личные данные</span>
+            <span className="font-semibold text-slate-800">Personal Data</span>
             <Chevron open={openId === "personal"} />
           </button>
           {openId === "personal" && (
             <CardBody className="pt-0 border-t border-[var(--border)] space-y-4">
-              {/* Психологический профиль */}
+              {/* Psychological profile */}
               <div>
                 <button
                   type="button"
                   onClick={() => setPsychOpen(!psychOpen)}
                   className="w-full text-left flex items-center justify-between gap-2 py-2 px-3 rounded-lg bg-[var(--bg-white)] border border-[var(--border)] hover:border-[var(--accent)]"
                 >
-                  <span className="font-medium text-slate-800">Психологический профиль</span>
-                  <span className="text-sm text-slate-600">1-я группа прогноза</span>
+                  <span className="font-medium text-slate-800">Psychological Profile</span>
+                  <span className="text-sm text-slate-600">Prognostic Group 1</span>
                   <Chevron open={psychOpen} />
                 </button>
                 {psychOpen && (
                   <div className="mt-2 pl-3 border-l-2 border-[var(--accent)] text-sm text-slate-600 space-y-4">
                     <p className="mb-2">
-                      <strong>1-я группа прогноза</strong> — высокая предрасположенность к надёжному выполнению профессиональных задач.
-                      Учитываются показатели по стабильности, стрессоустойчивости и работе в экипаже. Рекомендуется плановый мониторинг не реже раза в год.
+                      <strong>Prognostic Group 1</strong> indicates a strong predisposition for reliable professional performance.
+                      The assessment includes stability, stress resilience, and crew coordination factors. Routine monitoring at least once per year is recommended.
                     </p>
                     <Button size="sm" onClick={() => setPsychResultsShown(true)}>
-                      Запросить результаты
+                      Request Results
                     </Button>
                     {psychResultsShown && (
                       <div className="space-y-2 mt-4">
-                        {/* Плашка: Когнитивные способности */}
+                        {/* Panel: Cognitive capabilities */}
                         <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-white)] overflow-hidden">
                           <button
                             type="button"
@@ -462,7 +462,7 @@ export default function CoPilotProfilePage() {
                             </div>
                           )}
                         </div>
-                        {/* Плашка: Личностные и поведенческие способности */}
+                        {/* Panel: Personality and behavioral capabilities */}
                         <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-white)] overflow-hidden">
                           <button
                             type="button"
@@ -498,14 +498,14 @@ export default function CoPilotProfilePage() {
                 )}
               </div>
 
-              {/* Допуски — 15 зелёным, 3 оранжевым */}
+              {/* Approvals: 15 valid, 3 expiring */}
               <div>
                 <button
                   type="button"
                   onClick={() => setAllowancesOpen(!allowancesOpen)}
                   className="w-full text-left flex items-center justify-between gap-2 py-2 px-3 rounded-lg bg-[var(--bg-white)] border border-[var(--border)] hover:border-[var(--accent)]"
                 >
-                  <span className="font-medium text-slate-800">Допуски</span>
+                  <span className="font-medium text-slate-800">Approvals</span>
                   <span className="flex items-center gap-2">
                     <span className="text-[var(--accent)] font-semibold">15</span>
                     <span className="text-slate-400">/</span>
@@ -517,7 +517,7 @@ export default function CoPilotProfilePage() {
                   <div className="mt-2 space-y-3 text-sm">
                     <div>
                       <p className="text-slate-500 font-medium mb-1">
-                        Действуют, срок более 1 года — <span className="text-[var(--accent)]">15</span>
+                        Valid for more than 1 year - <span className="text-[var(--accent)]">15</span>
                       </p>
                       <ul className="space-y-1 pl-2">
                         {allowancesValid.map((a) => (
@@ -530,7 +530,7 @@ export default function CoPilotProfilePage() {
                     </div>
                     <div>
                       <p className="text-slate-500 font-medium mb-1">
-                        Истекают в ближайшие 12 месяцев — <span className="text-[var(--risk-orange)]">3</span>
+                        Expiring within next 12 months - <span className="text-[var(--risk-orange)]">3</span>
                       </p>
                       <ul className="space-y-1 pl-2">
                         {allowancesExpiring.map((a) => (
@@ -545,14 +545,14 @@ export default function CoPilotProfilePage() {
                 )}
               </div>
 
-              {/* История — 7,4 */}
+              {/* History */}
               <div>
                 <button
                   type="button"
                   onClick={() => setHistoryOpen(!historyOpen)}
                   className="w-full text-left flex items-center justify-between gap-2 py-2 px-3 rounded-lg bg-[var(--bg-white)] border border-[var(--border)] hover:border-[var(--accent)]"
                 >
-                  <span className="font-medium text-slate-800">История</span>
+                  <span className="font-medium text-slate-800">History</span>
                   <span className="text-slate-600 font-medium">7,4</span>
                   <Chevron open={historyOpen} />
                 </button>
@@ -572,35 +572,35 @@ export default function CoPilotProfilePage() {
           )}
         </Card>
 
-        {/* Траектория профессиональной надёжности — с графиками */}
+        {/* Professional reliability trajectory with charts */}
         <Card className="mt-2">
           <button
             type="button"
             onClick={() => setOpenId(openId === "trajectory" ? null : "trajectory")}
             className="w-full text-left px-6 py-4 flex items-center justify-between gap-2 hover:bg-slate-50/50 transition-colors rounded-t-xl"
           >
-            <span className="font-semibold text-slate-800">Траектория профессиональной надёжности</span>
+            <span className="font-semibold text-slate-800">Professional Reliability Trajectory</span>
             <Chevron open={openId === "trajectory"} />
           </button>
           {openId === "trajectory" && (
             <CardBody className="pt-0 border-t border-[var(--border)] space-y-6">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-700 mb-2">Радар «Инциденты и причины»</h3>
+                  <h3 className="text-sm font-semibold text-slate-700 mb-2">Radar: Incidents and Root Causes</h3>
                   <RadarChart />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-700 mb-2">Аналитика обучения: % успешности (программы, сертификация, допуски)</h3>
+                  <h3 className="text-sm font-semibold text-slate-700 mb-2">Training Analytics: Success Rate % (programs, certification, approvals)</h3>
                   <TrainingBarChart />
                 </div>
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-700 mb-2">Тренд проф. надёжности (7 лет 4 мес.)</h3>
+                  <h3 className="text-sm font-semibold text-slate-700 mb-2">Professional Reliability Trend (7 years 4 months)</h3>
                   <TrendChart />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-700 mb-2">Аудио: состояние по записям</h3>
+                  <h3 className="text-sm font-semibold text-slate-700 mb-2">Audio: Recording Health Status</h3>
                   <AudioStateChart />
                 </div>
               </div>
@@ -609,7 +609,7 @@ export default function CoPilotProfilePage() {
           )}
         </Card>
 
-        {/* Возможности развития */}
+        {/* Development opportunities */}
         <div className="space-y-2 mt-2">
           {expandableSections.map((s) => {
             const isOpen = openId === s.id;

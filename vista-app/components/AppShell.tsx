@@ -32,21 +32,21 @@ function IconChevronRight() {
 
 const sidebarSections: { title: string; links: { href: string; label: string }[] }[] = [
   {
-    title: "Модули",
+    title: "Modules",
     links: [
-      { href: "/rca", label: "RCA (Анализ первопричин)" },
-      { href: "/copilot", label: "CoPilot (ассистент) сотрудника" },
-      { href: "/calculator", label: "Калькулятор ЧФ" },
-      { href: "/anomalies", label: "Детектор аномалий в реальном времени" },
-      { href: "/digital-twin", label: "Цифровой двойник и стратегический симулятор" },
+      { href: "/rca", label: "RCA (Root Cause Analysis)" },
+      { href: "/copilot", label: "CoPilot (assistant) employee" },
+      { href: "/calculator", label: "Human Factor Calculator" },
+      { href: "/anomalies", label: "Real-time anomaly detector" },
+      { href: "/digital-twin", label: "Digital twin and strategy simulator" },
     ],
   },
   {
-    title: "Управление",
+    title: "Management",
     links: [
-      { href: "/analytics", label: "Аналитика" },
-      { href: "/risk-management", label: "Риск-менеджмент" },
-      { href: "/reports", label: "Отчеты" },
+      { href: "/analytics", label: "Analytics" },
+      { href: "/risk-management", label: "Risk management" },
+      { href: "/reports", label: "Reports" },
     ],
   },
 ];
@@ -72,7 +72,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         type="button"
         onClick={toggleSidebar}
         className="fixed left-0 top-14 z-40 w-10 h-10 flex items-center justify-center bg-[var(--sidebar)] text-white rounded-r shadow hover:bg-[var(--header-hover)] transition-colors"
-        aria-label={sidebarOpen ? "Свернуть сайдбар" : "Развернуть сайдбар"}
+        aria-label={sidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
       >
         {sidebarOpen ? <IconChevronLeft /> : <IconChevronRight />}
       </button>
@@ -83,7 +83,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       >
         <div className="p-3 flex items-center gap-2 border-b border-white/10">
           <IconMenu />
-          {sidebarOpen && <span className="text-sm font-medium">Навигация</span>}
+          {sidebarOpen && <span className="text-sm font-medium">Navigation</span>}
         </div>
         <nav className="flex-1 overflow-y-auto sidebar-scroll p-3">
           {sidebarSections.map((section) => (

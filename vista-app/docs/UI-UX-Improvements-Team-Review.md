@@ -1,114 +1,114 @@
-# UI/UX: отчёт команды и предложения по улучшениям
+# UI/UX: team report and suggestions for improvements
 
-**Дата:** 13.02.2025  
-**Участники:** CPO, CTO, CMO, Риск-менеджер  
-**Объект:** веб-панель Vista AI-Human Factor
+**Date:** 02/13/2025
+**Attendees:** CPO, CTO, CMO, Risk Manager
+**Object:** Vista AI-Human Factor web panel
 
 ---
 
-## 1. CPO (Chief Product Officer) — продукт и пользовательский опыт
+## 1. CPO (Chief Product Officer) - product and user experience
 
-### Что уже хорошо
-- Понятная структура: хедер + сайдбар + контент; быстрая навигация по модулям.
-- Единая зелёная тема (--header, --accent) создаёт узнаваемость продукта.
-- Главная страница сразу предлагает выбор задачи (RCA, калькулятор, CoPilot и т.д.).
+### Which is already good
+- Clear structure: header + sidebar + content; quick navigation through modules.
+- A single green theme (--header, --accent) creates product recognition.
+- The main page immediately offers a choice of task (RCA, calculator, CoPilot, etc.).
 
-### Предложения по улучшению
+### Suggestions for improvement
 
-| № | Проблема | Решение |
+| No. | Problem | Solution |
 |---|----------|--------|
-| 1 | **Дублирование навигации** — одни и те же разделы в хедере и сайдбаре с разными названиями (например, «HF Анализ» vs «Главная», «RCA» vs «Root Cause Analysis»). | Унифицировать названия и роли: хедер — быстрые точки входа (короткие лейблы), сайдбар — полные названия + группировка «Модули» / «Управление». Добавить подсказку (tooltip) при наведении в хедере. |
-| 2 | **Главная страница** — модули перечислены карточками, но нет явного «следующего шага» для нового пользователя. | Добавить онбординг: «Рекомендуем начать с…» (например, RCA или Калькулятор HF), краткий чек-лист «Первые шаги» (загрузка данных, настройка сценариев). |
-| 3 | **Пустые/минимальные страницы** (Связь, Wiki) — только заголовок и один абзац. | Либо добавить скелет контента (разделы, плейсхолдеры), либо явный CTA: «Скоро здесь: интеграции», «База знаний в разработке» + форма обратной связи. |
-| 4 | **Нет индикации загрузки и обратной связи** — кнопки «Начать анализ», «Отправить сообщение» без состояния. | Ввести состояния: loading (спиннер/disabled), success/error (toast или inline). Единый паттерн для всех форм. |
-| 5 | **Доступность и мобильность** — хедер с 8 пунктами на малых экранах уезжает в overflow. | На мобильных: бургер-меню вместо полного списка; сайдбар по умолчанию свёрнут или открывается поверх контента. Проверить контраст и размер кликабельных областей (минимум 44px). |
+| 1 | **Duplicate navigation** - the same sections in the header and sidebar with different names (for example, “HF Analysis” vs “Home”, “RCA” vs “Root Cause Analysis”). | Unify names and roles: header - quick entry points (short labels), sidebar - full names + "Modules" / "Management" grouping. Add a tooltip when hovering in the header. |
+| 2 | **Home Page** - Modules are listed with cards, but there is no obvious "next step" for a new user. | Add onboarding: “We recommend starting with...” (for example, RCA or HF Calculator), a short checklist “First steps” (downloading data, setting up scenarios). |
+| 3 | **Blank/Minimal Pages** (Communication, Wiki) - just a title and one paragraph. | Either add a content skeleton (sections, placeholders), or an explicit CTA: “Coming soon: integrations”, “Knowledge base in development” + feedback form. |
+| 4 | **No loading indication and feedback** - “Start analysis”, “Send message” buttons without a state. | Enter states: loading (spinner/disabled), success/error (toast or inline). A single pattern for all forms. |
+| 5 | **Accessibility and mobility** - a header with 8 points on small screens goes into overflow. | On mobile: burger menu instead of a full list; The sidebar is collapsed by default or opens on top of the content. Check the contrast and size of the clickable areas (minimum 44px). |
 
-**Приоритет CPO:** 1, 2, 4 — быстрые победы для удержания и ясности продукта.
+**CPO Priority:** 1, 2, 4 - quick wins for product retention and clarity.
 
 ---
 
-## 2. CTO (Chief Technology Officer) — техника и масштабируемость UI
+## 2. CTO (Chief Technology Officer) - UI technology and scalability
 
-### Что уже хорошо
-- Единые CSS-переменные (--accent, --header, --border, --risk-*), Next.js App Router, Tailwind.
-- Компоненты Header и AppShell вынесены, переиспользуемая сетка (grid, max-w-[1600px]).
+### Which is already good
+- Unified CSS variables (--accent, --header, --border, --risk-*), Next.js App Router, Tailwind.
+- Header and AppShell components removed, reusable grid (grid, max-w-[1600px]).
 
-### Предложения по улучшению
+### Suggestions for improvement
 
-| № | Проблема | Решение |
+| No. | Problem | Solution |
 |---|----------|--------|
-| 1 | **Данные захардкожены** — инциденты, stream, early warnings в виде констант в компонентах. | Вынести в API-слой (API routes / сервисы), подгружать через fetch/SWR/React Query. Страницы получают данные по id/фильтрам; подготовка к реальным бэкендам и кэшированию. |
-| 2 | **Нет единого дизайн-языка компонентов** — кнопки, инпуты, карточки задаются ad hoc (разные отступы, скругления). | Ввести примитивы: `<Button variant="primary|secondary|ghost">`, `<Card>`, `<Input>`, `<Badge>`. Один источник правды в `components/ui/` + Tailwind-классы из дизайн-токенов. |
-| 3 | **Таблицы без виртуализации** — при росте данных (RCA, поток аномалий) рендер всех строк может тормозить. | Для длинных списков: виртуализация (например, TanStack Virtual) или пагинация на бэкенде. Фильтры и сортировка в заголовках таблиц. |
-| 4 | **Нет единого обработчика ошибок UI** — ошибки API/сети не отображаются централизованно. | Error boundary на уровне layout или секции; глобальный или секционный toast/notification для ошибок запросов. Логирование на клиенте (опционально) для отладки. |
-| 5 | **Сайдбар: состояние только в React state** — при перезагрузке сайдбар всегда развёрнут. | Сохранять предпочтение (свёрнут/развёрнут) в localStorage и инициализировать из него; при необходимости — в настройках пользователя на бэкенде. |
+| 1 | **Data is hardcoded** - incidents, stream, early warnings in the form of constants in components. | Place it in the API layer (API routes / services), load it via fetch/SWR/React Query. Pages receive data by id/filters; preparation for real backends and caching. |
+| 2 | **There is no single design language for the components** - buttons, inputs, cards are specified ad hoc (different indents, roundings). | Enter primitives: `<Button variant="primary|secondary|ghost">`, `<Card>`, `<Input>`, `<Badge>`. One source of truth in `components/ui/` + Tailwind classes from design tokens. |
+| 3 | **Tables without virtualization** - when data grows (RCA, anomaly flow), the rendering of all rows may slow down. | For long lists: virtualization (for example, TanStack Virtual) or pagination on the backend. Filters and sorting in table headers. |
+| 4 | **No single UI error handler** - API/network errors are not displayed centrally. | Error boundary at the layout or section level; global or sectional toast/notification for request errors. Logging on the client (optional) for debugging. |
+| 5 | **Sidebar: state only in React state** - on reload, the sidebar is always expanded. | Store preference (collapsed/expanded) in localStorage and initialize from it; if necessary, in the user settings on the backend. |
 
-**Приоритет CTO:** 1, 2 — основа масштабирования; 3 — по мере появления больших объёмов данных.
+**CTO priority:** 1, 2 - scaling basis; 3 - as large amounts of data become available.
 
 ---
 
-## 3. CMO (Chief Marketing Officer) — бренд и восприятие
+## 3. CMO (Chief Marketing Officer) - brand and perception
 
-### Что уже хорошо
-- Название «Vista AI-HF» и зелёная палитра дают ассоциацию с контролем, безопасностью, ростом.
-- Описание в metadata и на главной чётко позиционирует продукт (риски Human Factor, предотвращение последствий).
+### Which is already good
+- The name “Vista AI-HF” and the green palette give associations with control, safety, growth.
+- The description in the metadata and on the main page clearly positions the product (Human Factor risks, preventing consequences).
 
-### Предложения по улучшению
+### Suggestions for improvement
 
-| № | Проблема | Решение |
+| No. | Problem | Solution |
 |---|----------|--------|
-| 1 | **Визуальная однородность** — много серого (slate) и белого; зелёный в основном в хедере и кнопках. | Усилить бренд: акцентные блоки на главной (например, «Ключевые метрики» с зелёными цифрами), подзаголовки секций с тонкой левой границей --accent, один узнаваемый графический элемент (иллюстрация/иконка) на лендинге. |
-| 2 | **Нет явного value proposition на первом экране** — пользователь видит «Добро пожаловать» и сетку модулей. | Добавить одну короткую строку над приветствием: «Снижаем риски человеческого фактора и затраты на инциденты» (или по утверждённому месседжу). Подзаголовок с цифрами/фактом при наличии (например, «Анализ N+ инцидентов»). |
-| 3 | **Иконки общие (шестерёнка, пользователь)** — не отличают продукт от типовых админок. | Заменить логотип/иконку в хедере на уникальный символ Vista (граф, щит, глаз — в зависимости от позиционирования). Единый набор иконок для модулей (RCA, CoPilot, Калькулятор и т.д.) в навигации. |
-| 4 | **Пользователь в хедере** — «Tillarriz» без контекста. | Либо убрать до появления реальной авторизации, либо сделать выпадающее меню: профиль, настройки, выход. Так интерфейс выглядит более «продуктовым» и меньше как демо. |
-| 5 | **Нет социального доказательства и доверия** — для внешних презентаций или продаж. | В футере или на отдельной странице: логотипы партнёров/клиентов, короткие кейсы, ссылка на документацию или демо-ролик. На внутренней панели — опционально. |
+| 1 | **Visual uniformity** - a lot of gray (slate) and white; green is mainly in the header and buttons. | Strengthen the brand: accent blocks on the main page (for example, “Key metrics” with green numbers), section subheadings with a thin left border --accent, one recognizable graphic element (illustration/icon) on the landing page. |
+| 2 | **There is no explicit value statement on the first screen** - the user sees “Welcome” and a grid of modules. | Add one short line above the greeting: “We reduce the risks of the human factor and the costs of incidents” (or according to the approved message). Subheading with figures/facts if available (for example, “Analysis of N+ incidents”). |
+| 3 | **General icons (gear, user)** - do not distinguish the product from standard admin panels. | Replace the logo/icon in the header with a unique Vista symbol (graph, shield, eye - depending on positioning). A single set of icons for modules (RCA, CoPilot, Calculator, etc.) in navigation. |
+| 4 | **User in header** - “Tillarriz” without context. | Either remove it until real authorization appears, or make a drop-down menu: profile, settings, exit. This makes the interface look more “product-like” and less like a demo. |
+| 5 | **No social proof or trust** - for external presentations or sales. | In the footer or on a separate page: logos of partners/clients, short cases, a link to documentation or a demo video. On the inner panel - optional. |
 
-**Приоритет CMO:** 1, 2, 3 — усиление бренда при минимальных изменениях структуры.
+**CMO priority:** 1, 2, 3 - strengthening the brand with minimal changes to the structure.
 
 ---
 
-## 4. Риск-менеджер — ясность рисков и действий
+## 4. Risk manager - clarity of risks and actions
 
-### Что уже хорошо
-- Цвета рисков заданы (--risk-red, --risk-orange); в потоке аномалий «Норма» vs «Ошибка/Конфликт» визуально различаются.
-- В RCA есть блок «Важно» с подсказками по данным для причинно-следственного анализа.
-- Early Warning вынесен отдельным блоком на странице аномалий.
+### Which is already good
+- Risk colors are set (--risk-red, --risk-orange); in the anomaly stream, “Normal” vs “Error/Conflict” are visually distinguished.
+- RCA has an “Important” block with data tips for cause-and-effect analysis.
+- Early Warning is displayed as a separate block on the anomalies page.
 
-### Предложения по улучшению
+### Suggestions for improvement
 
-| № | Проблема | Решение |
+| No. | Problem | Solution |
 |---|----------|--------|
-| 1 | **Нет сводки рисков на верхнем уровне** — руководитель не видит «общую картину» без захода в модули. | Дашборд на главной или отдельная «Панель рисков»: счётчики (открытые инциденты, активные предупреждения, тренд за период), ссылки на RCA/аномалии/калькулятор. Цветовая индикация (зелёный/жёлтый/красный) по порогам. |
-| 2 | **Риск в таблицах не ранжирован** — в RCA и потоке аномалий нет явной severity/приоритета. | Добавить колонки «Критичность» / «Уровень риска» с бейджами (высокий/средний/низкий) и цветами (risk-red / risk-orange / нейтральный). Сортировка и фильтр по критичности. |
-| 3 | **Early Warning только списком** — нет приоритизации и связи с действиями. | Оформить как список с уровнем (высокий/средний/низкий), датой, ссылкой «Перейти к инциденту» или «Открыть RCA». Опционально: кнопка «Принять в работу» и статус. |
-| 4 | **Нет явного «что делать дальше» после анализа** — после просмотра инцидента или отчёта. | В карточках инцидентов и в боковой панели RCA: CTA «Назначить ответственного», «Добавить корректирующие мероприятия», «Связать с сценарием в Digital Twin». Сокращает разрыв между анализом и действием. |
-| 5 | **Документация и аудит** — кто и когда внёс данные, версии отчётов. | В перспективе: атрибуция (автор, дата) у ключевых сущностей; история изменений для критичных полей. В UI — подпись «Обновлено: дата» и ссылка «История» где уместно. |
+| 1 | **No summary of risks at the top level** - the manager does not see the “big picture” without going into the modules. | Dashboard on the main page or a separate “Risk Panel”: counters (open incidents, active warnings, trend for the period), links to RCA/anomalies/calculator. Color indication (green/yellow/red) by thresholds. |
+| 2 | **Risk is not ranked in the tables** - there is no explicit severity/priority in the RCA and anomaly flow. | Add columns “Criticality” / “Risk Level” with badges (high/medium/low) and colors (risk-red / risk-orange / neutral). Sorting and filtering by criticality. |
+| 3 | **Early Warning list only** - no prioritization and connection with actions. | Design it as a list with level (high/medium/low), date, “Go to incident” or “Open RCA” link. Optional: “Accept for work” button and status. |
+| 4 | **There is no obvious “what to do next” after analysis** - after viewing the incident or report. | In incident cards and in the RCA sidebar: CTA “Assign Responsible”, “Add Corrective Actions”, “Link to Scenario in Digital Twin”. Bridging the gap between analysis and action. |
+| 5 | **Documentation and audit** - who entered the data and when, report versions. | In the future: attribution (author, date) for key entities; history of changes for critical fields. In the UI - the signature “Updated: date” and the “History” link where appropriate. |
 
-**Приоритет риск-менеджера:** 1, 2, 3 — быстрая ориентация по рискам и приоритетам; 4 — для закрытия цикла «анализ → действие».
+**Priority of the risk manager:** 1, 2, 3 - quick orientation on risks and priorities; 4 - to close the “analysis → action” cycle.
 
 ---
 
-## Сводная таблица приоритетов
+## Summary table of priorities
 
-| Приоритет | Действие | Владелец фокуса |
+| Priority | Action | Focus Owner |
 |-----------|----------|------------------|
-| P0 | Унифицировать навигацию (названия, роли хедера/сайдбара) | CPO |
-| P0 | Единые UI-компоненты (Button, Card, Input, состояния загрузки/ошибки) | CTO |
-| P1 | Дашборд/сводка рисков на главной или отдельной странице | Риск-менеджер |
-| P1 | Усиление value proposition и бренда на первом экране | CMO |
-| P1 | Подключение данных через API, уход от захардкоженных массивов | CTO |
-| P2 | Ранжирование рисков (критичность, фильтры) в таблицах | Риск-менеджер |
-| P2 | Онбординг и «первые шаги» на главной | CPO |
-| P2 | Заполнение страниц Связь/Wiki скелетом и CTA | CPO |
-| P3 | Мобильное меню, доступность, сохранение состояния сайдбара | CPO/CTO |
-| P3 | Уникальный логотип и набор иконок модулей | CMO |
+| P0 | Unify navigation (titles, header/sidebar roles) | CPO |
+| P0 | Unified UI components (Button, Card, Input, loading/error states) | CTO |
+| P1 | Dashboard/risk summary on home page or separate page | Risk Manager |
+| P1 | Strengthening the value proposition and brand on the first screen | CMO |
+| P1 | Connecting data via API, avoiding hardcoded arrays | CTO |
+| P2 | Ranking of risks (criticality, filters) in tables | Risk Manager |
+| P2 | Onboarding and “first steps” on the main page | CPO |
+| P2 | Filling Communication/Wiki Pages with Skeleton and CTA | CPO |
+| P3 | Mobile menu, accessibility, saving sidebar state | CPO/CTO |
+| P3 | Unique logo and module icon set | CMO |
 
 ---
 
-## Рекомендуемый порядок внедрения
+## Recommended implementation order
 
-1. **Фаза 1 (1–2 спринта):** единые компоненты UI + состояния кнопок/форм; унификация навигации; дашборд рисков на главной.
-2. **Фаза 2:** API для данных RCA/аномалий/калькулятора; колонки критичности и фильтры; value proposition и визуальные акценты на главной.
-3. **Фаза 3:** онбординг, заполнение Связь/Wiki, мобильное меню, логотип и полировка доступности.
+1. **Phase 1 (1–2 sprints):** unified UI components + button/form states; unification of navigation; risk dashboard on the main page.
+2. **Phase 2:** RCA/Anomaly/Calculator Data API; criticality columns and filters; value proposition and visual accents on the main page.
+3. **Phase 3:** onboarding, filling out Communications/Wiki, mobile menu, logo and accessibility polish.
 
-Документ можно использовать как backlog для тикетов в Jira/Linear или как повестку для обсуждения с командой.
+The document can be used as a backlog for tickets in Jira/Linear or as an agenda for discussion with the team.

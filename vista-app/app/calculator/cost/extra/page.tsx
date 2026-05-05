@@ -19,39 +19,39 @@ export default function CalculatorCostExtraPage() {
   return (
     <div className="space-y-6">
       <Link href="/calculator/cost" className="text-sm text-[var(--accent)] hover:underline">
-        ← Расчёт стоимости
+        ← Cost Assessment
       </Link>
-      <h1 className="text-xl font-bold text-slate-800">Дополнительная информация</h1>
+      <h1 className="text-xl font-bold text-slate-800">Additional Information</h1>
       <p className="text-slate-600 text-sm">
-        Ответьте на дополнительные вопросы для уточнения контекста. Чем полнее данные, тем точнее анализ и рекомендации.
+        Answer a few extra questions to refine context. The more complete your data, the more accurate the analysis and recommendations.
       </p>
 
       <Card>
         <CardBody className="space-y-6">
-          <h2 className="text-sm font-semibold text-slate-700">Опросник 1: Контекст процессов</h2>
+          <h2 className="text-sm font-semibold text-slate-700">Questionnaire 1: Process context</h2>
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">
-              Как часто пересматриваются регламенты и инструкции?
+              How often are regulations and instructions reviewed?
             </label>
             <select className={selectClass} value={q1} onChange={(e) => setQ1(e.target.value)}>
-              <option value="">Выберите</option>
-              <option value="yearly">Раз в год</option>
-              <option value="halfyear">Раз в полгода</option>
-              <option value="quarterly">Раз в квартал</option>
-              <option value="on_change">По мере изменений</option>
-              <option value="rarely">Редко</option>
-              <option value="never">Не пересматриваются</option>
+              <option value="">Select</option>
+              <option value="yearly">Once a year</option>
+              <option value="halfyear">Twice a year</option>
+              <option value="quarterly">Quarterly</option>
+              <option value="on_change">Whenever changes occur</option>
+              <option value="rarely">Rarely</option>
+              <option value="never">Never reviewed</option>
             </select>
           </div>
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">
-              Есть ли практика разбора инцидентов (разбор полётов, разбор смен)?
+              Do you conduct incident debriefs (flight or shift debriefs)?
             </label>
             <select className={selectClass} value={q2} onChange={(e) => setQ2(e.target.value)}>
-              <option value="">Выберите</option>
-              <option value="yes">Да</option>
-              <option value="no">Нет</option>
-              <option value="partial">Частично</option>
+              <option value="">Select</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+              <option value="partial">Partially</option>
             </select>
           </div>
         </CardBody>
@@ -59,13 +59,13 @@ export default function CalculatorCostExtraPage() {
 
       <Card>
         <CardBody className="space-y-6">
-          <h2 className="text-sm font-semibold text-slate-700">Опросник 2: Ресурсы и нагрузка</h2>
+          <h2 className="text-sm font-semibold text-slate-700">Questionnaire 2: Resources and workload</h2>
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">
-              Средняя загрузка персонала в пиковые периоды
+              Average staff workload during peak periods
             </label>
             <select className={selectClass} value={q3} onChange={(e) => setQ3(e.target.value)}>
-              <option value="">Выберите</option>
+              <option value="">Select</option>
               <option value="0-50">0–50%</option>
               <option value="51-70">51–70%</option>
               <option value="71-90">71–90%</option>
@@ -73,12 +73,12 @@ export default function CalculatorCostExtraPage() {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Наличие резерва на критичных участках</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Reserve staffing in critical areas</label>
             <select className={selectClass} value={q4} onChange={(e) => setQ4(e.target.value)}>
-              <option value="">Выберите</option>
-              <option value="yes">Да</option>
-              <option value="no">Нет</option>
-              <option value="partial">Частично</option>
+              <option value="">Select</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+              <option value="partial">Partially</option>
             </select>
           </div>
         </CardBody>
@@ -86,29 +86,29 @@ export default function CalculatorCostExtraPage() {
 
       <Card>
         <CardBody className="space-y-6">
-          <h2 className="text-sm font-semibold text-slate-700">Опросник 3: Человеческий фактор</h2>
+          <h2 className="text-sm font-semibold text-slate-700">Questionnaire 3: Human factors</h2>
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">
-              Проводятся ли оценки уровня стресса/усталости?
+              Do you run stress/fatigue assessments?
             </label>
             <select className={selectClass} value={q5} onChange={(e) => setQ5(e.target.value)}>
-              <option value="">Выберите</option>
-              <option value="regular">Регулярно</option>
-              <option value="sometimes">Эпизодически</option>
-              <option value="no">Нет</option>
+              <option value="">Select</option>
+              <option value="regular">Regularly</option>
+              <option value="sometimes">Occasionally</option>
+              <option value="no">No</option>
             </select>
           </div>
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">
-              Дополнительные комментарии (риски, узкие места)
+              Additional comments (risks, bottlenecks)
             </label>
             <select className={selectClass} value={comments} onChange={(e) => setComments(e.target.value)}>
-              <option value="">Выберите или оставьте пустым</option>
-              <option value="high_risk">Высокие риски на ключевых участках</option>
-              <option value="bottlenecks">Есть узкие места по персоналу</option>
-              <option value="training_gaps">Дефицит обучения и инструктажей</option>
-              <option value="none">Существенных замечаний нет</option>
-              <option value="other">Другое (уточню отдельно)</option>
+              <option value="">Select or leave blank</option>
+              <option value="high_risk">High risks in key areas</option>
+              <option value="bottlenecks">Staffing bottlenecks exist</option>
+              <option value="training_gaps">Training and briefing gaps</option>
+              <option value="none">No significant remarks</option>
+              <option value="other">Other (will specify separately)</option>
             </select>
           </div>
         </CardBody>
@@ -116,9 +116,9 @@ export default function CalculatorCostExtraPage() {
 
       <div className="flex flex-wrap gap-3">
         <Link href="/calculator/cost">
-          <Button variant="secondary">Вернуться к расчёту стоимости</Button>
+          <Button variant="secondary">Back to Cost Assessment</Button>
         </Link>
-        <Button>Сохранить ответы</Button>
+        <Button>Save responses</Button>
       </div>
     </div>
   );

@@ -6,17 +6,17 @@ export default function CoPilotVoluntaryPage() {
   return (
     <div className="space-y-6">
       <Link href="/copilot" className="text-sm text-[var(--accent)] hover:underline">
-        ← CoPilot (ассистент) сотрудника
+        ← Employee CoPilot Assistant
       </Link>
-      <h1 className="text-xl font-bold text-slate-800">Добровольные сообщения</h1>
+      <h1 className="text-xl font-bold text-slate-800">Voluntary Safety Reporting System (VSRS)</h1>
       <Card accent>
         <CardBody>
           <p className="text-slate-600 text-sm mb-4">
-            Отправка сообщений о том, что мешает или препятствует выполнению рабочих процессов
-            (Just Culture & Hazard Reporting).
+            Submit reports about issues that hinder safe or efficient operations
+            (Just Culture and Hazard Reporting).
           </p>
           <Link href="/copilot/voluntary/new">
-            <Button>Отправить сообщение</Button>
+            <Button>Submit Message</Button>
           </Link>
         </CardBody>
       </Card>
@@ -24,9 +24,9 @@ export default function CoPilotVoluntaryPage() {
         <Link href="/copilot/voluntary/history">
           <Card className="h-full hover:border-[var(--accent)] transition-colors cursor-pointer">
             <CardBody>
-              <span className="font-medium text-slate-800">История</span>
+              <span className="font-medium text-slate-800">History</span>
               <p className="text-sm text-slate-600 mt-1">
-                Ранее отправленные сообщения и ответы на них.
+                Previously submitted messages and official responses.
               </p>
             </CardBody>
           </Card>

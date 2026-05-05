@@ -7,7 +7,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-// Палитра платформы (зелёные, teal, оранжевые тона)
+// Platform palette (green, teal, amber tones)
 const SIGNAL_COLORS = [
   "#638e59", // green-main
   "#79a471", // green-light
@@ -19,65 +19,65 @@ const SIGNAL_COLORS = [
   "#ca8a04", // risk-yellow
 ];
 
-// Сигналы/аномалии и их провоцирующие факторы (опасные факторы)
+// Signals/anomalies and their provoking factors
 const SIGNAL_META: {
   name: string;
   color: string;
   provokingFactors: string[];
 }[] = [
   {
-    name: "Ошибка в выполнении процедуры",
+    name: "Procedure Execution Error",
     color: SIGNAL_COLORS[0],
-    provokingFactors: ["Недостаток знаний", "Автоматизм", "Отвлечение", "Неясность инструкций"],
+    provokingFactors: ["Knowledge Deficit", "Autopilot Behavior", "Distraction", "Unclear Instructions"],
   },
   {
-    name: "Снижение внимания",
+    name: "Attention Drop",
     color: SIGNAL_COLORS[1],
-    provokingFactors: ["Усталость", "Монотония", "Перегрузка", "Внешние отвлекающие факторы"],
+    provokingFactors: ["Fatigue", "Monotony", "Overload", "External Distractors"],
   },
   {
-    name: "Пропуск",
+    name: "Omission",
     color: SIGNAL_COLORS[2],
-    provokingFactors: ["Дефицит времени", "Усталость", "Недостаток информации", "Привычка пропускать шаги"],
+    provokingFactors: ["Time Pressure", "Fatigue", "Information Deficit", "Habitual Step Skipping"],
   },
   {
-    name: "Изменение речи (голосовые)",
+    name: "Speech Pattern Change (Voice)",
     color: SIGNAL_COLORS[3],
-    provokingFactors: ["Стресс", "Эмоциональное напряжение", "Давление", "Конфликт"],
+    provokingFactors: ["Stress", "Emotional Tension", "Pressure", "Conflict"],
   },
   {
-    name: "Нарушение границ (видео)",
+    name: "Boundary Violation (Video)",
     color: SIGNAL_COLORS[4],
-    provokingFactors: ["Культурные различия", "Несоблюдение норм", "Игнорирование правил", "Групповое давление"],
+    provokingFactors: ["Cultural Differences", "Norm Violations", "Rule Ignoring", "Group Pressure"],
   },
   {
-    name: "Конфликт",
+    name: "Conflict",
     color: SIGNAL_COLORS[5],
-    provokingFactors: ["Давление сроков", "Конфликт целей", "Недостаток ресурсов", "Несогласованность ролей"],
+    provokingFactors: ["Deadline Pressure", "Goal Conflict", "Resource Shortage", "Role Misalignment"],
   },
   {
-    name: "Задержка в принятии решения",
+    name: "Decision Delay",
     color: SIGNAL_COLORS[6],
-    provokingFactors: ["Нехватка информации", "Стресс", "Давление", "Неопределённость ситуации"],
+    provokingFactors: ["Information Shortage", "Stress", "Pressure", "Situational Uncertainty"],
   },
   {
-    name: "Неверное решение",
+    name: "Incorrect Decision",
     color: SIGNAL_COLORS[7],
-    provokingFactors: ["Пробел знаний", "Самонадеянность", "Дефицит времени", "Недооценка рисков"],
+    provokingFactors: ["Knowledge Gap", "Overconfidence", "Time Pressure", "Risk Underestimation"],
   },
 ];
 
 const HF_COMPONENTS = [
-  "Пробел знаний",
-  "Давление",
-  "Самонадеянность",
-  "Нарушение во взаимодействии",
-  "Нехватка информации",
-  "Стресс",
-  "Усталость",
-  "Внешние факторы",
-  "Слепые зоны культуры",
-  "Несоблюдение правил",
+  "Knowledge Gap",
+  "Pressure",
+  "Overconfidence",
+  "Interaction Breakdown",
+  "Information Shortage",
+  "Stress",
+  "Fatigue",
+  "External Factors",
+  "Cultural Blind Spots",
+  "Rule Non-Compliance",
 ];
 
 const SIGNALS = SIGNAL_META.map((s) => s.name);
@@ -87,7 +87,7 @@ const NODES = [
   ...HF_COMPONENTS.map((name) => ({ name })),
 ];
 
-// Ссылки с sourceIndex для раскраски
+// Links with sourceIndex for coloring
 const LINKS: { source: number; target: number; value: number; sourceIndex: number }[] = [
   { source: 0, target: 8, value: 45, sourceIndex: 0 },
   { source: 0, target: 17, value: 55, sourceIndex: 0 },
@@ -128,12 +128,12 @@ function CustomTooltip({
     <div className="bg-white border border-slate-200 rounded-lg shadow-lg px-3 py-2 text-xs">
       <p className="text-slate-700 font-medium">{p.source.name}</p>
       <p className="text-slate-500">→ {p.target.name}</p>
-      <p className="text-slate-600 mt-1">Связей: {p.value}</p>
+      <p className="text-slate-600 mt-1">Connections: {p.value}</p>
     </div>
   );
 }
 
-// Кастомная отрисовка link с цветом по sourceIndex (используем тот же path, что и recharts)
+// Custom link rendering by sourceIndex color (same path logic as recharts)
 function CustomLink(props: {
   sourceX: number;
   targetX: number;
@@ -164,20 +164,20 @@ function CustomLink(props: {
   );
 }
 
-// Сводка «Текущее состояние» — фиксированные значения по данным мониторинга
+// "Current State" summary from monitoring baseline values
 const SUMMARY = {
   totalSignals: 825,
   topProvoking: [
-    { name: "Дефицит времени", count: 273 },
-    { name: "Давление", count: 253 },
-    { name: "Стресс", count: 187 },
-    { name: "Усталость", count: 112 },
+    { name: "Time Pressure", count: 273 },
+    { name: "Pressure", count: 253 },
+    { name: "Stress", count: 187 },
+    { name: "Fatigue", count: 112 },
   ],
   topHf: [
-    { name: "Пробел знаний", count: 175 },
-    { name: "Нехватка информации", count: 115 },
-    { name: "Нарушение во взаимодействии", count: 110 },
-    { name: "Слепые зоны культуры", count: 95 },
+    { name: "Knowledge Gap", count: 175 },
+    { name: "Information Shortage", count: 115 },
+    { name: "Interaction Breakdown", count: 110 },
+    { name: "Cultural Blind Spots", count: 95 },
   ],
 };
 
@@ -208,10 +208,10 @@ export default function AnomaliesSignalsSankey() {
 
   return (
     <div className="w-full">
-      {/* Легенда: слева — сигналы, справа — компоненты */}
+      {/* Legend: signals on left, components on right */}
       <div className="flex flex-wrap justify-between gap-4 mb-3">
         <div className="flex-1 min-w-[200px]">
-          <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wide mb-2">Аномалии и сигналы</p>
+          <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wide mb-2">Anomalies & Signals</p>
           <div className="flex flex-wrap gap-x-3 gap-y-1.5">
             {SIGNAL_META.map((s, i) => (
               <div key={i} className="flex items-center gap-1.5">
@@ -226,7 +226,7 @@ export default function AnomaliesSignalsSankey() {
           </div>
         </div>
         <div className="flex-1 min-w-[200px]">
-          <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wide mb-2">HF компоненты</p>
+          <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wide mb-2">HF Components</p>
           <div className="flex flex-wrap gap-x-3 gap-y-1.5">
             {HF_COMPONENTS.map((name, i) => (
               <div key={i} className="flex items-center gap-1.5">
@@ -238,7 +238,7 @@ export default function AnomaliesSignalsSankey() {
         </div>
       </div>
 
-      {/* График Sankey */}
+      {/* Sankey chart */}
       <div className="w-full h-[380px] min-h-[300px] border border-slate-200 rounded-lg overflow-hidden bg-white">
         <ResponsiveContainer width="100%" height="100%">
           <Sankey
@@ -258,9 +258,9 @@ export default function AnomaliesSignalsSankey() {
           </Sankey>
         </ResponsiveContainer>
       </div>
-      <p className="text-[10px] text-slate-400 mt-1 mb-2">Нажмите на поток, чтобы увидеть детали</p>
+      <p className="text-[10px] text-slate-400 mt-1 mb-2">Click a flow to view details</p>
 
-      {/* Модальное окно при клике на поток */}
+      {/* Flow details modal */}
       {modalLink && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/50" onClick={() => setModalLink(null)} aria-hidden />
@@ -271,64 +271,64 @@ export default function AnomaliesSignalsSankey() {
           >
             <div className="flex items-center justify-between mb-3">
               <h3 id="flow-modal-title" className="text-sm font-semibold text-slate-800">
-                Детали потока
+                Flow Details
               </h3>
               <button
                 type="button"
                 onClick={() => setModalLink(null)}
                 className="p-1.5 rounded hover:bg-slate-100 text-slate-500"
-                aria-label="Закрыть"
+                aria-label="Close"
               >
                 ×
               </button>
             </div>
             <div className="space-y-3 text-sm">
               <div>
-                <p className="text-xs font-medium text-slate-500 mb-0.5">Сигнал / аномалия</p>
+                <p className="text-xs font-medium text-slate-500 mb-0.5">Signal / Anomaly</p>
                 <p className="text-slate-800 font-medium">{modalLink.signal}</p>
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-500 mb-0.5">Отнесён к HF компоненту</p>
+                <p className="text-xs font-medium text-slate-500 mb-0.5">Mapped to HF Component</p>
                 <p className="text-slate-800">{modalLink.hfComponent}</p>
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-500 mb-0.5">Провоцирующие факторы (опасные факторы)</p>
+                <p className="text-xs font-medium text-slate-500 mb-0.5">Provoking Factors</p>
                 <ul className="list-disc list-inside text-slate-700 space-y-0.5">
                   {modalLink.provokingFactors.map((f, i) => (
                     <li key={i}>{f}</li>
                   ))}
                 </ul>
               </div>
-              <p className="text-xs text-slate-500">Количество связей: {modalLink.value}</p>
+              <p className="text-xs text-slate-500">Connection count: {modalLink.value}</p>
             </div>
           </div>
         </div>
       )}
 
-      {/* Сводка под графиком */}
+      {/* Summary under chart */}
       <div className="mt-4 p-4 rounded-lg bg-slate-50 border border-slate-200">
-        <h4 className="text-xs font-semibold text-slate-700 mb-3">Текущее состояние</h4>
+        <h4 className="text-xs font-semibold text-slate-700 mb-3">Current State</h4>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
           <div>
-            <p className="text-slate-500 mb-1">Всего сигналов и аномалий</p>
+            <p className="text-slate-500 mb-1">Total signals and anomalies</p>
             <p className="text-lg font-bold text-slate-800">{summary.totalSignals}</p>
           </div>
           <div>
-            <p className="text-slate-500 mb-1">В основном спровоцированы факторами</p>
+            <p className="text-slate-500 mb-1">Primarily triggered by factors</p>
             <ul className="text-slate-700 space-y-0.5">
               {summary.topProvoking.map((item, i) => (
                 <li key={i}>
-                  {item.name} — <span className="font-medium">{item.count}</span>
+                  {item.name} - <span className="font-medium">{item.count}</span>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <p className="text-slate-500 mb-1">Отнесены к компонентам HF</p>
+            <p className="text-slate-500 mb-1">Mapped to HF components</p>
             <ul className="text-slate-700 space-y-0.5">
               {summary.topHf.map((item, i) => (
                 <li key={i}>
-                  {item.name} — <span className="font-medium">{item.count}</span>
+                  {item.name} - <span className="font-medium">{item.count}</span>
                 </li>
               ))}
             </ul>

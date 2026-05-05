@@ -29,19 +29,19 @@ const MOCK_RISKS: RiskRow[] = [
   {
     id: "1",
     num: 1,
-    name: "Нехватка персонала УВД",
+    name: "Shortage of ATC personnel",
     riskNumber: "R-HF-001",
-    status: "Активен",
-    businessProcess: "Управление воздушным движением",
-    processGoal: "Безопасность и регулярность полётов",
-    riskFactor: "Человеческий фактор, укомплектованность",
-    impact: "Высокий",
-    likelihood: "Вероятно",
-    consequences: "Задержки, рост нагрузки на диспетчеров",
+    status: "Active",
+    businessProcess: "Air traffic control",
+    processGoal: "Safety and regularity of flights",
+    riskFactor: "Human factor, staffing",
+    impact: "High",
+    likelihood: "Probably",
+    consequences: "Delays, increased load on dispatchers",
     costImpact: "85 000",
-    owner: "Начальник Диспетчерской службы",
+    owner: "Head of Dispatch Service",
     relations: "R-HF-002, R-HF-005",
-    measures: "Ротация, мониторинг усталости, резерв",
+    measures: "Rotation, fatigue monitoring, reserve",
     initialRisk: 72,
     residualRisk: 35,
     dateModified: "10.02.2025",
@@ -50,19 +50,19 @@ const MOCK_RISKS: RiskRow[] = [
   {
     id: "2",
     num: 2,
-    name: "Усталость экипажа",
+    name: "Crew fatigue",
     riskNumber: "R-HF-002",
-    status: "Активен",
-    businessProcess: "Выполнение полетов",
-    processGoal: "Безопасность полётов",
-    riskFactor: "FRMS, графики смен",
-    impact: "Критический",
-    likelihood: "Редко",
-    consequences: "Ошибки, процедурные нарушения",
+    status: "Active",
+    businessProcess: "Flight operations",
+    processGoal: "Flight safety",
+    riskFactor: "FRMS, shift schedules",
+    impact: "Critical",
+    likelihood: "Rarely",
+    consequences: "Errors, procedural violations",
     costImpact: "120 000",
-    owner: "Начальник Летных операций",
+    owner: "Chief of Flight Operations",
     relations: "R-HF-001, R-HF-003",
-    measures: "FRMS, лимиты полётов, тренажёры",
+    measures: "FRMS, flight limits, simulators",
     initialRisk: 65,
     residualRisk: 28,
     dateModified: "08.02.2025",
@@ -71,19 +71,19 @@ const MOCK_RISKS: RiskRow[] = [
   {
     id: "3",
     num: 3,
-    name: "Сбои коммуникации между службами",
+    name: "Communication failures between services",
     riskNumber: "R-HF-003",
-    status: "В мониторинге",
-    businessProcess: "Оперативное управление полетами",
-    processGoal: "Своевременность вылетов",
-    riskFactor: "Координация, инструменты",
-    impact: "Средний",
-    likelihood: "Иногда",
-    consequences: "Задержки, дублирование запросов",
+    status: "In monitoring",
+    businessProcess: "Operational flight control",
+    processGoal: "Timeliness of departures",
+    riskFactor: "Coordination, tools",
+    impact: "Average",
+    likelihood: "Sometimes",
+    consequences: "Delays, duplicate requests",
     costImpact: "45 000",
     owner: "OCC",
     relations: "R-HF-001",
-    measures: "Единый канал, AI-ассистент",
+    measures: "Single channel, AI assistant",
     initialRisk: 48,
     residualRisk: 22,
     dateModified: "05.02.2025",
@@ -92,19 +92,19 @@ const MOCK_RISKS: RiskRow[] = [
   {
     id: "4",
     num: 4,
-    name: "Недостаточная квалификация наземного персонала",
+    name: "Insufficient qualifications of ground personnel",
     riskNumber: "R-HF-004",
-    status: "Активен",
-    businessProcess: "Наземное обслуживание ВС",
-    processGoal: "Своевременность и качество обслуживания",
-    riskFactor: "Обучение, ротация",
-    impact: "Средний",
-    likelihood: "Иногда",
-    consequences: "Ошибки при заправке, погрузке, задержки",
+    status: "Active",
+    businessProcess: "Aircraft ground handling",
+    processGoal: "Timeliness and quality of service",
+    riskFactor: "Training, rotation",
+    impact: "Average",
+    likelihood: "Sometimes",
+    consequences: "Errors during refueling, loading, delays",
     costImpact: "62 000",
-    owner: "Начальник наземной службы",
+    owner: "Head of ground service",
     relations: "R-HF-003, R-HF-007",
-    measures: "АТТ, тренажёры, наставничество",
+    measures: "ATT, simulators, mentoring",
     initialRisk: 42,
     residualRisk: 20,
     dateModified: "01.02.2025",
@@ -113,19 +113,19 @@ const MOCK_RISKS: RiskRow[] = [
   {
     id: "5",
     num: 5,
-    name: "Нарушение процедур безопасности при заправке",
+    name: "Violation of safety procedures during refueling",
     riskNumber: "R-HF-005",
-    status: "Активен",
-    businessProcess: "Управление авиатопливом",
-    processGoal: "Безопасность и учёт топлива",
-    riskFactor: "Человеческий фактор, контроль",
-    impact: "Высокий",
-    likelihood: "Редко",
-    consequences: "Разлив, пожар, травмы",
+    status: "Active",
+    businessProcess: "Aviation fuel management",
+    processGoal: "Safety and fuel accounting",
+    riskFactor: "Human factor, control",
+    impact: "High",
+    likelihood: "Rarely",
+    consequences: "Spill, fire, injuries",
     costImpact: "180 000",
-    owner: "Ответственный за топливо",
+    owner: "Responsible for fuel",
     relations: "R-HF-001, R-HF-004",
-    measures: "Чек-листы, контроль доступа, обучение",
+    measures: "Checklists, access control, training",
     initialRisk: 56,
     residualRisk: 28,
     dateModified: "09.02.2025",
@@ -134,19 +134,19 @@ const MOCK_RISKS: RiskRow[] = [
   {
     id: "6",
     num: 6,
-    name: "Ошибки при вводе данных в системы планирования",
+    name: "Errors when entering data into planning systems",
     riskNumber: "R-HF-006",
-    status: "В мониторинге",
-    businessProcess: "Оперативное управление полетами",
-    processGoal: "Корректность расписания и слотов",
-    riskFactor: "Внимательность, интерфейсы",
-    impact: "Средний",
-    likelihood: "Иногда",
-    consequences: "Задержки, дубли рейсов, неверные слоты",
+    status: "In monitoring",
+    businessProcess: "Operational flight control",
+    processGoal: "Correct schedule and slots",
+    riskFactor: "Mindfulness, interfaces",
+    impact: "Average",
+    likelihood: "Sometimes",
+    consequences: "Delays, duplicate flights, incorrect slots",
     costImpact: "38 000",
     owner: "OCC",
     relations: "R-HF-003",
-    measures: "Валидация, обучение, двойной ввод",
+    measures: "Validation, training, double entry",
     initialRisk: 35,
     residualRisk: 18,
     dateModified: "07.02.2025",
@@ -155,19 +155,19 @@ const MOCK_RISKS: RiskRow[] = [
   {
     id: "7",
     num: 7,
-    name: "Усталость диспетчеров в ночную смену",
+    name: "Fatigue of dispatchers on the night shift",
     riskNumber: "R-HF-007",
-    status: "Активен",
-    businessProcess: "Управление воздушным движением",
-    processGoal: "Безопасность и регулярность",
-    riskFactor: "FRMS, графики",
-    impact: "Критический",
-    likelihood: "Редко",
-    consequences: "Ошибки управления, конфликты эшелонов",
+    status: "Active",
+    businessProcess: "Air traffic control",
+    processGoal: "Safety and regularity",
+    riskFactor: "FRMS, graphics",
+    impact: "Critical",
+    likelihood: "Rarely",
+    consequences: "Management errors, echelon conflicts",
     costImpact: "250 000",
-    owner: "Начальник Диспетчерской службы",
+    owner: "Head of Dispatch Service",
     relations: "R-HF-001, R-HF-004",
-    measures: "Лимиты смен, мониторинг, ротация",
+    measures: "Shift limits, monitoring, rotation",
     initialRisk: 70,
     residualRisk: 32,
     dateModified: "11.02.2025",
@@ -176,19 +176,19 @@ const MOCK_RISKS: RiskRow[] = [
   {
     id: "8",
     num: 8,
-    name: "Несвоевременная передача смены экипажами",
+    name: "Late transfer of shifts by crews",
     riskNumber: "R-HF-008",
-    status: "Активен",
-    businessProcess: "Выполнение полетов",
-    processGoal: "Безопасность полётов",
-    riskFactor: "Коммуникация, чек-листы",
-    impact: "Высокий",
-    likelihood: "Иногда",
-    consequences: "Пропуск данных, ошибки в полёте",
+    status: "Active",
+    businessProcess: "Flight operations",
+    processGoal: "Flight safety",
+    riskFactor: "Communication, checklists",
+    impact: "High",
+    likelihood: "Sometimes",
+    consequences: "Missing data, in-flight errors",
     costImpact: "95 000",
-    owner: "Начальник Летных операций",
+    owner: "Chief of Flight Operations",
     relations: "R-HF-002",
-    measures: "Стандартизация брифингов, чек-листы",
+    measures: "Standardization of briefings, checklists",
     initialRisk: 50,
     residualRisk: 24,
     dateModified: "04.02.2025",
@@ -197,19 +197,19 @@ const MOCK_RISKS: RiskRow[] = [
   {
     id: "9",
     num: 9,
-    name: "Недостаток информации при принятии решений диспетчером",
+    name: "Lack of information when making decisions by the dispatcher",
     riskNumber: "R-HF-009",
-    status: "В мониторинге",
-    businessProcess: "Управление воздушным движением",
-    processGoal: "Безопасность движения",
-    riskFactor: "Информационные системы, обучение",
-    impact: "Средний",
-    likelihood: "Иногда",
-    consequences: "Задержки, неоптимальные маршруты",
+    status: "In monitoring",
+    businessProcess: "Air traffic control",
+    processGoal: "Traffic safety",
+    riskFactor: "Information systems, training",
+    impact: "Average",
+    likelihood: "Sometimes",
+    consequences: "Delays, suboptimal routes",
     costImpact: "52 000",
-    owner: "Начальник Диспетчерской службы",
+    owner: "Head of Dispatch Service",
     relations: "R-HF-001, R-HF-003",
-    measures: "Обучение, улучшение интерфейсов",
+    measures: "Training, interface improvement",
     initialRisk: 40,
     residualRisk: 22,
     dateModified: "06.02.2025",
@@ -218,19 +218,19 @@ const MOCK_RISKS: RiskRow[] = [
   {
     id: "10",
     num: 10,
-    name: "Самонадеянность при выполнении рутинных операций",
+    name: "Overconfidence in performing routine tasks",
     riskNumber: "R-HF-010",
-    status: "Активен",
-    businessProcess: "Техническое обслуживание ВС",
-    processGoal: "Надёжность и сроки ТО",
-    riskFactor: "Культура безопасности",
-    impact: "Высокий",
-    likelihood: "Иногда",
-    consequences: "Пропуск шагов, дефекты",
+    status: "Active",
+    businessProcess: "Aircraft maintenance",
+    processGoal: "Reliability and maintenance schedules",
+    riskFactor: "Safety culture",
+    impact: "High",
+    likelihood: "Sometimes",
+    consequences: "Skipped steps, defects",
     costImpact: "78 000",
-    owner: "Начальник ТО",
+    owner: "Head of Maintenance",
     relations: "R-HF-004",
-    measures: "Чек-листы, аудиты, Just Culture",
+    measures: "Checklists, audits, Just Culture",
     initialRisk: 48,
     residualRisk: 26,
     dateModified: "08.02.2025",
@@ -239,19 +239,19 @@ const MOCK_RISKS: RiskRow[] = [
   {
     id: "11",
     num: 11,
-    name: "Давление со стороны руководства на сокращение времени обслуживания",
+    name: "Pressure from management to reduce service time",
     riskNumber: "R-HF-011",
-    status: "Активен",
-    businessProcess: "Наземное обслуживание ВС",
-    processGoal: "Регулярность вылетов",
-    riskFactor: "Организационная культура",
-    impact: "Высокий",
-    likelihood: "Вероятно",
-    consequences: "Нарушения процедур, ошибки",
+    status: "Active",
+    businessProcess: "Aircraft ground handling",
+    processGoal: "Departure frequency",
+    riskFactor: "Organizational culture",
+    impact: "High",
+    likelihood: "Probably",
+    consequences: "Violations of procedures, errors",
     costImpact: "88 000",
-    owner: "Начальник наземной службы",
+    owner: "Head of ground service",
     relations: "R-HF-004, R-HF-005",
-    measures: "KPI по безопасности, отчётность",
+    measures: "Security KPIs, reporting",
     initialRisk: 55,
     residualRisk: 30,
     dateModified: "12.02.2025",
@@ -260,19 +260,19 @@ const MOCK_RISKS: RiskRow[] = [
   {
     id: "12",
     num: 12,
-    name: "Пробелы в знаниях при работе с новым оборудованием",
+    name: "Gaps in knowledge when working with new equipment",
     riskNumber: "R-HF-012",
-    status: "В мониторинге",
-    businessProcess: "Наземное обслуживание ВС",
-    processGoal: "Качество обслуживания",
-    riskFactor: "Обучение, изменения",
-    impact: "Средний",
-    likelihood: "Иногда",
-    consequences: "Поломки, задержки, травмы",
+    status: "In monitoring",
+    businessProcess: "Aircraft ground handling",
+    processGoal: "Quality of service",
+    riskFactor: "Training, changes",
+    impact: "Average",
+    likelihood: "Sometimes",
+    consequences: "Breakdowns, delays, injuries",
     costImpact: "44 000",
-    owner: "Начальник наземной службы",
+    owner: "Head of ground service",
     relations: "R-HF-004",
-    measures: "Обучение, инструкции, тренажёры",
+    measures: "Training, instructions, simulators",
     initialRisk: 36,
     residualRisk: 19,
     dateModified: "03.02.2025",
@@ -281,19 +281,19 @@ const MOCK_RISKS: RiskRow[] = [
   {
     id: "13",
     num: 13,
-    name: "Слепые зоны культуры при расследовании инцидентов",
+    name: "Cultural Blind Spots in Incident Investigations",
     riskNumber: "R-HF-013",
-    status: "Активен",
-    businessProcess: "Авиационная безопасность",
-    processGoal: "Снижение повторений",
-    riskFactor: "Just Culture, отчётность",
-    impact: "Средний",
-    likelihood: "Вероятно",
-    consequences: "Сокрытие, неполные отчёты",
+    status: "Active",
+    businessProcess: "Aviation security",
+    processGoal: "Reducing reps",
+    riskFactor: "Just Culture, accountability",
+    impact: "Average",
+    likelihood: "Probably",
+    consequences: "Concealment, incomplete reports",
     costImpact: "58 000",
-    owner: "Руководитель по безопасности",
+    owner: "Head of Security",
     relations: "R-HF-010",
-    measures: "Анонимные каналы, обучение",
+    measures: "Anonymous channels, training",
     initialRisk: 45,
     residualRisk: 24,
     dateModified: "05.02.2025",
@@ -302,19 +302,19 @@ const MOCK_RISKS: RiskRow[] = [
   {
     id: "14",
     num: 14,
-    name: "Неверные решения при нестандартных ситуациях",
+    name: "Wrong decisions in unusual situations",
     riskNumber: "R-HF-014",
-    status: "Активен",
-    businessProcess: "Выполнение полетов",
-    processGoal: "Безопасность полётов",
-    riskFactor: "Опыт, тренажёры, процедуры",
-    impact: "Критический",
-    likelihood: "Редко",
-    consequences: "Инциденты, аварии",
+    status: "Active",
+    businessProcess: "Flight operations",
+    processGoal: "Flight safety",
+    riskFactor: "Experience, simulators, procedures",
+    impact: "Critical",
+    likelihood: "Rarely",
+    consequences: "Incidents, accidents",
     costImpact: "320 000",
-    owner: "Начальник Летных операций",
+    owner: "Chief of Flight Operations",
     relations: "R-HF-002, R-HF-008",
-    measures: "CRM, симуляторы, сценарии",
+    measures: "CRM, simulators, scenarios",
     initialRisk: 68,
     residualRisk: 35,
     dateModified: "09.02.2025",
@@ -323,19 +323,19 @@ const MOCK_RISKS: RiskRow[] = [
   {
     id: "15",
     num: 15,
-    name: "Низкая доля добровольных сообщений об ошибках",
+    name: "Low proportion of voluntary bug reports",
     riskNumber: "R-HF-015",
-    status: "В мониторинге",
-    businessProcess: "Авиационная безопасность",
-    processGoal: "Раннее выявление рисков",
-    riskFactor: "Just Culture, доверие",
-    impact: "Средний",
-    likelihood: "Вероятно",
-    consequences: "Позднее выявление, повторения",
+    status: "In monitoring",
+    businessProcess: "Aviation security",
+    processGoal: "Early identification of risks",
+    riskFactor: "Just Culture, Trust",
+    impact: "Average",
+    likelihood: "Probably",
+    consequences: "Late detection, recurrences",
     costImpact: "41 000",
-    owner: "Руководитель по безопасности",
+    owner: "Head of Security",
     relations: "R-HF-013",
-    measures: "Кампании, анонимность, разбор без наказания",
+    measures: "Campaigns, anonymity, analysis without punishment",
     initialRisk: 42,
     residualRisk: 22,
     dateModified: "11.02.2025",
@@ -354,28 +354,28 @@ export default function RiskManagementPage() {
 
   return (
     <div className="space-y-4 w-full max-w-[100%]">
-      <h1 className="text-lg font-bold text-slate-800">Реестр рисков</h1>
+      <h1 className="text-lg font-bold text-slate-800">Registry risks</h1>
 
       <div className="overflow-x-auto w-full border border-slate-200 rounded-lg bg-white">
         <table className="w-full text-xs" style={{ minWidth: "960px" }}>
           <thead>
             <tr className="border-b border-slate-200 bg-slate-50">
               <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top w-8 min-w-[32px]">№</th>
-              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[100px]">Название риска</th>
-              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[72px]">Номер риска</th>
-              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[52px]">Статус</th>
-              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[90px]">Бизнес-процесс</th>
-              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[90px]">Цель бизнес-процесса</th>
-              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[70px]">Риск-фактор</th>
-              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[56px]">Влияние</th>
-              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[68px]">Вероятность</th>
-              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[80px]">Последствия</th>
-              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[72px]">Стоимость риска (т.р.)</th>
-              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[80px]">Владелец риска</th>
-              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[72px]">Мероприятия</th>
-              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[72px]">Первонач. риск %</th>
-              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[72px]">Остаточ. риск %</th>
-              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[64px]">Дата созд.</th>
+              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[100px]">Name the risk</th>
+              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[72px]">Number the risk</th>
+              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[52px]">Status</th>
+              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[90px]">Business-process</th>
+              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[90px]">Target business-process</th>
+              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[70px]">Risk-factor</th>
+              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[56px]">Influence</th>
+              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[68px]">Probability</th>
+              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[80px]">Consequences</th>
+              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[72px]">Price the risk ($)</th>
+              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[80px]">Owner the risk</th>
+              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[72px]">Events</th>
+              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[72px]">Original. risk %</th>
+              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[72px]">Remainder. risk %</th>
+              <th className="text-left py-2 px-1.5 font-semibold text-slate-700 text-[10px] leading-tight break-words whitespace-normal align-top min-w-[64px]">Date sod.</th>
             </tr>
           </thead>
           <tbody>
@@ -389,7 +389,7 @@ export default function RiskManagementPage() {
                 <td className="py-1.5 px-1.5 text-slate-700 font-medium text-[11px] leading-tight break-words whitespace-normal align-top" title={row.name}>{row.name}</td>
                 <td className="py-1.5 px-1.5 text-slate-600 text-[11px] break-words align-top">{row.riskNumber}</td>
                 <td className="py-1.5 px-1.5 align-top">
-                  <span className={`px-1.5 py-0.5 rounded text-[10px] ${row.status === "Активен" ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-700"}`}>
+                  <span className={`px-1.5 py-0.5 rounded text-[10px] ${row.status === "Active" ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-700"}`}>
                     {row.status}
                   </span>
                 </td>
@@ -410,9 +410,9 @@ export default function RiskManagementPage() {
           </tbody>
         </table>
       </div>
-      <p className="text-[10px] text-slate-500">Для просмотра деталей нажмите на строку.</p>
+      <p className="text-[10px] text-slate-500">For viewing details click on term.</p>
 
-      {/* Детальная информация о риске (модальное окно) */}
+      {/*Detailed risk information (modal window)*/}
       {showModal && selected && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40" onClick={() => setShowModal(false)}>
           <div
@@ -420,7 +420,7 @@ export default function RiskManagementPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex justify-between items-start mb-3">
-              <h3 className="text-base font-semibold text-slate-800">Детальная информация о риске</h3>
+              <h3 className="text-base font-semibold text-slate-800">Detailed information o risk</h3>
               <button
                 type="button"
                 className="text-slate-400 hover:text-slate-600 text-xl leading-none"
@@ -431,55 +431,55 @@ export default function RiskManagementPage() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
               <div>
-                <p className="text-slate-500 text-xs mb-0.5">Название</p>
+                <p className="text-slate-500 text-xs mb-0.5">Name</p>
                 <p className="font-medium text-slate-800">{selected.name}</p>
               </div>
               <div>
-                <p className="text-slate-500 text-xs mb-0.5">Номер риска</p>
+                <p className="text-slate-500 text-xs mb-0.5">Number the risk</p>
                 <p className="text-slate-700">{selected.riskNumber}</p>
               </div>
               <div>
-                <p className="text-slate-500 text-xs mb-0.5">Дата создания</p>
+                <p className="text-slate-500 text-xs mb-0.5">Date creation</p>
                 <p className="text-slate-700">{selected.dateCreated}</p>
               </div>
               <div>
-                <p className="text-slate-500 text-xs mb-0.5">Дата изменения</p>
+                <p className="text-slate-500 text-xs mb-0.5">Date changes</p>
                 <p className="text-slate-700">{selected.dateModified}</p>
               </div>
             </div>
-            <h4 className="text-sm font-semibold text-slate-700 mt-4 mb-2">Оценка риска</h4>
+            <h4 className="text-sm font-semibold text-slate-700 mt-4 mb-2">Assessment the risk</h4>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
-              <div><p className="text-slate-500 text-xs">Статус</p><p className="text-slate-700">{selected.status}</p></div>
-              <div><p className="text-slate-500 text-xs">Критичность</p><p className="text-slate-700">{selected.impact}</p></div>
-              <div><p className="text-slate-500 text-xs">Влияние</p><p className="text-slate-700">{selected.impact}</p></div>
-              <div><p className="text-slate-500 text-xs">Вероятность</p><p className="text-slate-700">{selected.likelihood}</p></div>
-              <div><p className="text-slate-500 text-xs">Первоначальный риск %</p><p className="text-slate-700">{selected.initialRisk}</p></div>
-              <div><p className="text-slate-500 text-xs">Остаточный риск %</p><p className="text-slate-700">{selected.residualRisk}</p></div>
+              <div><p className="text-slate-500 text-xs">Status</p><p className="text-slate-700">{selected.status}</p></div>
+              <div><p className="text-slate-500 text-xs">Criticality</p><p className="text-slate-700">{selected.impact}</p></div>
+              <div><p className="text-slate-500 text-xs">Influence</p><p className="text-slate-700">{selected.impact}</p></div>
+              <div><p className="text-slate-500 text-xs">Probability</p><p className="text-slate-700">{selected.likelihood}</p></div>
+              <div><p className="text-slate-500 text-xs">Initial risk %</p><p className="text-slate-700">{selected.initialRisk}</p></div>
+              <div><p className="text-slate-500 text-xs">Residual risk %</p><p className="text-slate-700">{selected.residualRisk}</p></div>
             </div>
-            <h4 className="text-sm font-semibold text-slate-700 mt-4 mb-2">Финансовая информация</h4>
+            <h4 className="text-sm font-semibold text-slate-700 mt-4 mb-2">Financial information</h4>
             <div className="grid grid-cols-2 gap-3 text-sm">
-              <div><p className="text-slate-500 text-xs">Стоимость риска (т.р.)</p><p className="text-slate-700">{selected.costImpact}</p></div>
+              <div><p className="text-slate-500 text-xs">Price the risk ($)</p><p className="text-slate-700">{selected.costImpact}</p></div>
             </div>
-            <h4 className="text-sm font-semibold text-slate-700 mt-4 mb-2">Ответственность</h4>
+            <h4 className="text-sm font-semibold text-slate-700 mt-4 mb-2">Responsibility</h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-              <div><p className="text-slate-500 text-xs">Владелец риска</p><p className="text-slate-700">{selected.owner}</p></div>
-              <div><p className="text-slate-500 text-xs">Бизнес-процесс</p><p className="text-slate-700">{selected.businessProcess}</p></div>
-              <div className="sm:col-span-2"><p className="text-slate-500 text-xs">Цель бизнес-процесса</p><p className="text-slate-700">{selected.processGoal}</p></div>
+              <div><p className="text-slate-500 text-xs">Owner the risk</p><p className="text-slate-700">{selected.owner}</p></div>
+              <div><p className="text-slate-500 text-xs">Business-process</p><p className="text-slate-700">{selected.businessProcess}</p></div>
+              <div className="sm:col-span-2"><p className="text-slate-500 text-xs">Target business-process</p><p className="text-slate-700">{selected.processGoal}</p></div>
             </div>
-            <h4 className="text-sm font-semibold text-slate-700 mt-4 mb-2">Детали риска</h4>
+            <h4 className="text-sm font-semibold text-slate-700 mt-4 mb-2">Details the risk</h4>
             <div className="space-y-2 text-sm">
-              <div><p className="text-slate-500 text-xs">Риск-фактор</p><p className="text-slate-700">{selected.riskFactor}</p></div>
-              <div><p className="text-slate-500 text-xs">Последствия</p><p className="text-slate-700">{selected.consequences}</p></div>
+              <div><p className="text-slate-500 text-xs">Risk-factor</p><p className="text-slate-700">{selected.riskFactor}</p></div>
+              <div><p className="text-slate-500 text-xs">Consequences</p><p className="text-slate-700">{selected.consequences}</p></div>
             </div>
-            <h4 className="text-sm font-semibold text-slate-700 mt-4 mb-2">Взаимосвязи</h4>
-            <p className="text-slate-700 text-sm">Связанные элементы: {selected.relations}</p>
-            <h4 className="text-sm font-semibold text-slate-700 mt-4 mb-2">Мероприятия по риску</h4>
-            <p className="text-slate-700 text-sm">Применяемые меры: {selected.measures}</p>
-            <h4 className="text-sm font-semibold text-slate-700 mt-4 mb-2">Реализация риска</h4>
-            <p className="text-slate-700 text-sm">Была ли реализация: Нет</p>
+            <h4 className="text-sm font-semibold text-slate-700 mt-4 mb-2">Relationships</h4>
+            <p className="text-slate-700 text-sm">Related elements: {selected.relations}</p>
+            <h4 className="text-sm font-semibold text-slate-700 mt-4 mb-2">Events by risk</h4>
+            <p className="text-slate-700 text-sm">Applicable measure: {selected.measures}</p>
+            <h4 className="text-sm font-semibold text-slate-700 mt-4 mb-2">Implementation the risk</h4>
+            <p className="text-slate-700 text-sm">Was whether realization: No</p>
             <div className="mt-5 flex gap-2">
-              <Button variant="secondary" onClick={() => setShowModal(false)}>Закрыть</Button>
-              <Button>Редактировать</Button>
+              <Button variant="secondary" onClick={() => setShowModal(false)}>Close</Button>
+              <Button>Edit</Button>
             </div>
           </div>
         </div>
