@@ -312,6 +312,7 @@ export function mergeBaselineIntoWorkspace(
   pilotUserId: string,
   reportById: (sessionId: string) => SessionReport | undefined
 ): Record<string, PilotSessionWorkspaceEntry> {
+  const hasCyrillic = (value: string) => /[А-Яа-яЁё]/.test(value);
   const out: Record<string, PilotSessionWorkspaceEntry> = { ...loaded };
   for (const s of sessions) {
     if (s.pilotUserId !== pilotUserId) continue;
@@ -321,6 +322,19 @@ export function mergeBaselineIntoWorkspace(
       const key = k as keyof PilotSessionWorkspaceEntry;
       const curVal = cur[key];
       if (curVal === undefined || curVal === "") {
+        (cur as Record<string, unknown>)[key] = v;
+        continue;
+      }
+      if (
+        typeof curVal === "string" &&
+        typeof v === "string" &&
+        hasCyrillic(curVal) &&
+        !hasCyrillic(v)
+      ) {
+        /**
+         * Legacy RU seed values can stay in localStorage forever because only empty fields are refreshed.
+         * If a field still has Cyrillic copy and baseline has current EN text, prefer baseline so cards stay native EN.
+         */
         (cur as Record<string, unknown>)[key] = v;
       }
     }
